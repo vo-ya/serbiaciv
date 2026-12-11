@@ -487,7 +487,10 @@ async function showEconomy(){
 }
 modal.addEventListener('close',()=>{
   const state=new URLSearchParams(location.hash.slice(1));
-  if(state.has('advisor')){state.delete('advisor');history.replaceState(null,'','#'+state);}
+  if(state.has('advisor')){
+    for(const key of ['advisor','view','year','a','b'])state.delete(key);
+    history.replaceState(null,'','#'+state);
+  }
 });
 $('#economy').onclick=showEconomy;$('#header-economy').onclick=showEconomy;
 window.addEventListener('keydown',e=>{if(e.key==='Escape' && !modal.open){closeDetail();$('#results').hidden=true;}if(e.key==='/'&&!modal.open&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#search').focus();}if(document.activeElement===canvas){if(e.key==='+'||e.key==='=')zoom(1.2);if(e.key==='-')zoom(1/1.2);const dir={ArrowLeft:[30,0],ArrowRight:[-30,0],ArrowUp:[0,30],ArrowDown:[0,-30]}[e.key];if(dir){e.preventDefault();cam.x+=dir[0];cam.y+=dir[1];requestDraw();}}});

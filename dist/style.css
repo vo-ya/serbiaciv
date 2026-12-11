@@ -176,3 +176,41 @@ main:not(:has(.serbian-city)) .legend { background:#f7f4e8ee; border:1px solid #
 @media(max-width:600px){ .econ-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .header-actions{gap:4px;} #header-economy { padding:6px; font-size:12px; } }
 
 .econ-flags{display:block;margin-top:6px;color:#5c6357;}
+.econ-views { display:flex; gap:16px; border-bottom:1px solid #c8cbb9; margin:0 0 17px; }
+.econ-views button { border:0; border-bottom:3px solid transparent; padding:6px 1px 9px; background:transparent; color:#586553; font-weight:600; font-size:14px; }
+.econ-views button[aria-pressed=true] { color:#233e32; border-bottom-color:#95703c; }
+.mun-pickers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.mun-pickers label { min-width:0; font-weight:650; font-size:14px; }
+.mun-pickers select { width:100%; margin:5px 0 12px; font-weight:500; text-overflow:ellipsis; }
+.mun-compare { table-layout:fixed; font-variant-numeric:tabular-nums; }
+.mun-compare th,.mun-compare td { padding:12px 9px; text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+.mun-compare th:nth-child(1) { width:30%; }
+.mun-compare thead { background:#e6ebdd; color:#294638; }
+.mun-compare thead th { font-size:14px; }
+.mun-compare tbody th { font-size:14px; font-weight:650; }
+.mun-compare tbody tr { border-bottom:1px solid #d0d3c3; }
+.mun-compare small { display:block; font-size:12px; font-weight:400; color:#53634f; line-height:1.4; }
+.mun-compare strong { display:block; font:600 clamp(17px,2.2vw,23px) Georgia,serif; }
+.mun-bar { display:block; height:4px; border-radius:2px; margin:5px 0 0; }
+.bar-0 { background:#477459; }.bar-1 { background:#a1753b; }
+.mun-benchmark { background:#eceee4; font-size:15px; font-weight:600; }
+.mun-rank { margin:16px 0; }
+.mun-rank summary { cursor:pointer; font-weight:650; font-size:15px; }
+.mun-rank label { display:block; margin:12px 0 0; }
+.mun-rank select { max-width:100%; margin-left:4px; }
+.mun-rank-table { max-height:235px; overflow:auto; border:1px solid #c9cdbd; }
+.mun-rank-table th,.mun-rank-table td { text-align:left; padding:5px 12px; }
+.mun-rank-table thead th { position:sticky; top:0; background:#e6ebdd; }
+.mun-rank-table tbody th { font-weight:500; }
+.mun-rank-table :is(th,td):last-child { text-align:right; font-variant-numeric:tabular-nums; }
+.mun-rank-table p { padding:0 12px; }
+#econ-municipal .mun-method { font-size:13px; line-height:1.55; margin:12px 0 6px; }
+#econ-municipal .mun-sources { margin:0; font-size:13px; }
+@media(max-width:600px){
+  .mun-pickers { gap:8px; }
+  .mun-pickers select { padding:7px 3px; }
+  .mun-compare th,.mun-compare td { padding:9px 3px; }
+  .mun-compare thead th,.mun-compare tbody th,.mun-benchmark { font-size:13px; }
+  .mun-compare th:first-child { width:27%; }
+  .mun-compare strong { font-size:16px; }
+}

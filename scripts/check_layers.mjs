@@ -146,3 +146,22 @@ assert.equal(extra.series.investment.records.at(-1).flag,'p');
 assert.equal(extra.series.employment.filters.age,'Y20-64');
 assert.equal(extra.series.unemployment.filters.age,'Y15-74');
 console.log('Verified WorldCover coverage, local forest shares, boundary topology and four extra Eurostat series.');
+const {loadMunicipalEconomy} = await import('../dist/municipal-economy.js');
+const comparison = await loadMunicipalEconomy();
+assert.deepEqual(comparison.years,extra.years);
+assert.deepEqual(new Set(comparison.areas.map(a=>a.id)),new Set(atlas.profiles.map(p=>p.id)));
+assert.equal(comparison.areas.filter(a=>!a.aggregate).length,168);
+for(const a of comparison.areas){
+  for(const field of ['net','gross','employed']){
+    assert.equal(a[field].length,4,a.name);
+    assert.ok(a[field].every(v=>Number.isInteger(v)&&v>0),a.name);
+  }
+  assert.ok(a.net.every((v,i)=>v<a.gross[i]),a.name);
+}
+for(const [name,net,gross,employed] of [['Prijepolje',81878,113198,8863],['Nova Varoš',85760,118811,3752]]){
+  const row=comparison.areas.find(a=>a.name===name);
+  assert.deepEqual([row.net.at(-1),row.gross.at(-1),row.employed.at(-1)],[net,gross,employed]);
+}
+assert.deepEqual(comparison.national.net,[74933,86007,98143,109462]);
+assert.deepEqual(comparison.national.employed,[2310035,2360588,2368948,2364301]);
+console.log('Verified four years of RZS salaries and resident employment for 173 local areas.');

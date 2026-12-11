@@ -1,4 +1,5 @@
 import {esc} from './usaciv/format.js';
+import {createMunicipalComparison,loadMunicipalEconomy} from './municipal-economy.js';
 
 const labels={
   gdp:['Gross domestic product','Serbia’s total economic output at current market prices. Values are in billions of euros.'],
@@ -42,10 +43,16 @@ function trend(key,records,year,label) {
 export function openEconomy(openModal,economy,additional) {
   const all={...economy.series,...additional.series};
   const years=additional.years;
-  let active='gdp', year=years.at(-1);
+  const initial=new URLSearchParams(location.hash.slice(1));
+  const requestedYear=Number(initial.get('year'));
+  let active='gdp', year=years.includes(requestedYear)?requestedYear:years.at(-1);
+  let municipalView=initial.get('view')==='municipalities', updateMunicipal, loadingMunicipal=false;
+  let picked=[initial.get('a'),initial.get('b')];
   const title=k=>all[k].label || labels[k][0];
-  openModal('<div class="eyebrow">THE ECONOMY ADVISOR · SERBIA</div><div class="econ-heading"><h2>Serbia’s economy</h2><label>Year <select id="economy-year">'+years.map(y=>'<option>'+y+'</option>').join('')+'</select></label></div><div id="economy-cards"></div><section id="economy-trend"></section>');
+  openModal('<div class="eyebrow">THE ECONOMY ADVISOR · SERBIA</div><div class="econ-heading"><h2>Serbia’s economy</h2><label>Year <select id="economy-year">'+years.map(y=>'<option>'+y+'</option>').join('')+'</select></label></div><div class="econ-views" role="group" aria-label="Economic geography"><button type="button" id="econ-national-view">National overview</button><button type="button" id="econ-municipal-view">Compare municipalities</button></div><div id="econ-national"><div id="economy-cards"></div><section id="economy-trend"></section></div><section id="econ-municipal" aria-label="Municipal comparison" hidden></section>');
   const cards=document.querySelector('#economy-cards'),chart=document.querySelector('#economy-trend'),selector=document.querySelector('#economy-year');
+  const panel=document.querySelector('#econ-municipal'),national=document.querySelector('#econ-national');
+  const localButton=document.querySelector('#econ-municipal-view'),nationalButton=document.querySelector('#econ-national-view');
   selector.value=String(year);
   function render(){
     cards.innerHTML=groups.map(([name,keys])=>'<h3>'+name+'</h3><div class="econ-grid">'+keys.map(key=>{
@@ -64,6 +71,38 @@ export function openEconomy(openModal,economy,additional) {
     if(!button)return;
     active=button.dataset.series;render();cards.querySelector('[data-series="'+active+'"]').focus({preventScroll:true});
   };
-  selector.onchange=()=>{year=Number(selector.value);render();};
-  render();
+  function saveView(){
+    const state=new URLSearchParams(location.hash.slice(1));
+    for(const key of ['view','year','a','b'])state.delete(key);
+    if(municipalView){
+      state.set('view','municipalities');
+      if(picked.every(Boolean)){state.set('a',picked[0]);state.set('b',picked[1]);}
+    }
+    if(year!==years.at(-1))state.set('year',String(year));
+    history.replaceState(null,'','#'+state);
+  }
+  async function showView(){
+    national.hidden=municipalView;
+    panel.hidden=!municipalView;
+    localButton.setAttribute('aria-pressed',String(municipalView));
+    nationalButton.setAttribute('aria-pressed',String(!municipalView));
+    if(!municipalView){render();return;}
+    if(updateMunicipal){updateMunicipal(year);return;}
+    if(loadingMunicipal)return;
+    loadingMunicipal=true;
+    panel.innerHTML='<p role="status">Loading RZS municipal data…</p>';
+    try{
+      const local=await loadMunicipalEconomy();
+      if(!panel.isConnected)return;
+      updateMunicipal=createMunicipalComparison(panel,local,initial,ids=>{picked=ids;saveView();});
+      updateMunicipal(year);
+    }catch{
+      panel.innerHTML='<p role="status">Could not load the RZS comparison.</p><button type="button">Try again</button>';
+      panel.querySelector('button').onclick=showView;
+    }finally{loadingMunicipal=false;}
+  }
+  nationalButton.onclick=()=>{municipalView=false;saveView();showView();};
+  localButton.onclick=()=>{municipalView=true;saveView();showView();};
+  selector.onchange=()=>{year=Number(selector.value);saveView();showView();};
+  showView();
 }
