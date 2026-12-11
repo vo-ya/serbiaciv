@@ -18,9 +18,20 @@ Drag the map with one finger to pan. Spread two fingers to zoom in around the po
 
 ## Find a map lens
 
-Open **Lenses** in the lower-right dock, or press **L**. The picker groups all 19 lenses by subject. Each tile previews its map colours. Terrain and your three most recent lenses stay in the dock between visits. **Key** shows the active legend and its controls. Search in the top bar, or open **Advisors** for Economy, Explorer and the place directory. Click the overview map to recenter. [Open the lens picker](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#menu=lenses)
+Open **Lenses** in the lower-right dock, or press **L**. The picker groups all 20 lenses by subject. Each tile previews its map colours. Terrain and your three most recent lenses stay in the dock between visits. **Key** shows the active legend and its controls. Search in the top bar, or open **Advisors** for Economy, Explorer and the place directory. Click the overview map to recenter. [Open the lens picker](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#menu=lenses)
 
 ![Serbia Civ’s grouped lens picker with terrain, people, economy, workforce, resources, and culture and travel](dist/screenshots/lens-picker.jpg)
+
+## Inside Belgrade, Niš and Novi Sad
+
+Open **Lenses → People → Inside cities** or follow the link in City View. Select a city in the key, then click a municipality on the map or choose its name from the list.
+
+- **Belgrade (17 municipalities) and Niš (5).** Boundary colours show average net monthly pay in 2025. Each profile includes pay and employed residents from 2022 through 2025, workplace industries, and occupations from the 2022 Census. Choose **Compare with the whole city** on a profile to open both areas in the Economy advisor. Vračar averaged 181,664 RSD a month and Niška Banja averaged 86,426 RSD. [Explore Belgrade](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=city-detail&area=Belgrade) · [Explore Niš](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=city-detail&area=Ni%C5%A1)
+- **Novi Sad (16 settlements).** Markers show the 2022 census population of each settlement. The Novi Sad settlement counted 260,438 residents, within a city-wide total of 368,967. Pay and employment are available for the city as a whole. **Show 1 km² grid** requests population counts from RZS GeoCensus. If the service is unavailable, the settlement map stays usable. [Explore Novi Sad](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=city-detail&area=Novi+Sad) · [RZS census tables](https://publikacije.stat.gov.rs/G2023/Pdf/G20234003.pdf#page=110)
+
+![The five Niš municipalities shaded by average net monthly pay, with a municipality selector in the map key](dist/screenshots/nis-municipalities.jpg)
+
+Novi Sad settlement centres are credited to GeoNames (CC BY 4.0) and Wikidata (CC0). Municipal outlines come from Eurostat GISCO’s 2022 boundaries at 1:1 million scale. © EuroGeographics for the administrative boundaries. [GISCO reuse terms](https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units)
 
 ## Where did pay rise while employment fell?
 
@@ -72,7 +83,7 @@ Districts use a second measure, **registered jobs by workplace**. A sector quali
 
 ## Compare municipalities
 
-The atlas has 19 lenses for terrain, settlements, population, the economy, agricultural resources, tourism and heritage. Choose **Population density** and select a municipality to see its population, area and residents per km². The calculation uses RZS’s 2022 annual-average population and the area of the simplified 2017 municipal polygon. Densities are approximate. [Open the density map](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=density)
+The atlas has 20 lenses for terrain, settlements, population, the economy, agricultural resources, tourism and heritage. Choose **Population density** and select a municipality to see its population, area and residents per km². The calculation uses RZS’s 2022 annual-average population and the area of the simplified 2017 municipal polygon. Densities are approximate. [Open the density map](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=density)
 
 ![Serbian municipalities coloured by residents per square kilometre, with the five density bands and no-data key](dist/screenshots/population-density.jpg)
 
