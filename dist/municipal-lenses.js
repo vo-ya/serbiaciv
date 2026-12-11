@@ -5,6 +5,18 @@ const noData = '#b9bdb5';
 const fraction = (count, total) => Number.isFinite(count) && total > 0 ? 100*count/total : null;
 
 export const municipalLenses = {
+  'salary-growth':{label:'Net salary growth',unit:'%',thresholds:[0,20,35,50],
+    colors:['#f3ead1','#d6dfa9','#a8c49b','#729f83','#386b59'],bins:['Below 0%','0–<20%','20–<35%','35–<50%','50%+'],
+    note:'Change in average net monthly pay by residence, in current dinars. Colour bands divide municipalities into approximately equal groups for the selected period.'},
+  'employment-growth':{label:'Employment growth',unit:'%',thresholds:[-5,0,3,8],
+    colors:['#9a5553','#dca68c','#eddfba','#95b59b','#3c7564'],bins:['Below −5%','−5–<0%','0–<3%','3–<8%','8%+'],
+    note:'Percentage change in registered employed residents between two annual averages.'},
+  workplace:{label:'Where people work',unit:'jobs per 100 employed residents',thresholds:[75,90,100,115],
+    colors:['#96594f','#d3a385','#ebddb5','#a5c3a3','#4c8274'],bins:['<75','75–<90','90–<100','100–<115','115+'],
+    note:'Compare jobs by workplace with employed residents, then select a municipality to see its census commuting figures.'},
+  tourism:{label:'Tourist overnight stays',unit:'nights',thresholds:[1000,5000,20000,50000],
+    colors:['#f2ecd1','#d4daba','#95bcb5','#558c94','#2c576a'],bins:['<1k','1k–<5k','5k–<20k','20k–<50k','50k+'],
+    note:'Monthly overnight stays in registered accommodation. Choose a month and visitor group.'},
   employment: {label:'Registered employment', unit:'jobs', thresholds:[5000,15000,50000],
     colors:['#dae5c4','#a7c68f','#6d9f77','#376a59'], bins:['<5k','5k–<15k','15k–<50k','50k+'],
     note:'Annual-average registered jobs by workplace, 2022.'},
@@ -66,6 +78,7 @@ export function metricLabel(lens,p) {
   if (!Number.isFinite(n)) return 'Data unavailable';
   if (lens==='specialization') return n ? p.metrics.district.plaque+' · '+format(n,2)+'×' : 'Diversified economy';
   const unit=municipalLenses[lens].unit;
+  if(lens.endsWith('-growth'))return (n>0?'+':'')+format(n,1)+'%';
   return format(n,unit==='jobs'?0:1)+(unit==='%'?'':' ')+unit;
 }
 
