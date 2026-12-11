@@ -6,9 +6,33 @@ Explore Serbia through the terrain renderer and City View from Andrej Karpathy�
 
 ![Terrain map of Serbia with city banners, rivers and the lens selector](dist/screenshots/terrain.jpg)
 
+## Where did pay rise while employment fell?
+
+The **Explorer** compares all 145 mapped municipalities and whole cities for any pair of years from 2022 through 2025. Each dot is one area. Drag a rectangle across the chart to highlight those areas on the map and filter the table. Click a dot, a table row or a municipality to see the underlying figures and open its City View. You can also sort the table, change either axis, or colour the map by either growth measure. [Open the municipal Explorer](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#advisor=explorer)
+
+Choose **Pay up, employment down** for 2022–2025 to find 65 areas. In Nova Varoš, average net monthly pay rose from 57,704 to 85,760 RSD (+48.6%), while registered employed residents fell from 3,835 to 3,752 (−2.2%). Pay is measured in current dinars and employment is by residence. The salary map groups places into fifths for each selected period. [RZS earnings](https://data.stat.gov.rs/Home/Result/2403040403?languageCode=en-US) · [RZS employment](https://data.stat.gov.rs/Home/Result/24021105?languageCode=en-US)
+
+![The original USA Civ scatter plot, the filtered municipal ranking and the highlighted employment-growth map](dist/screenshots/growth-explorer.jpg)
+
+## What grows around Arilje?
+
+The **Farm resources** lens assigns an emblem to every mapped municipality using the 2023 agricultural census. For each of nine products, it calculates the municipality’s share of Serbia’s recorded area or livestock count. The largest share determines the emblem. Arilje accounted for **1,567.28 hectares of raspberries**, 8.41% of the nationwide raspberry area. Open a card to see all nine values. The marker sits at the municipal seat and the figures cover its whole territory. [Open Arilje’s raspberries](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=farms&resource=raspberries&place=Arilje&kind=farm) · [RZS agriculture census workbooks](https://popispoljoprivrede.stat.gov.rs/en-US/tabele/)
+
+![Arilje and neighbouring raspberry-growing municipalities with the 2023 agricultural census card](dist/screenshots/arilje-raspberries.jpg)
+
+## Commuting, tourism and national parks
+
+- **Where people work** compares local registered jobs with registered employed residents in 2022. A card shows census counts of workers and students travelling to another settlement, with destinations grouped by municipality, district or abroad. Prijepolje recorded 3,541 workers and 2,258 students making these journeys. [Prijepolje on the map](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=workplace&place=Prijepolje&kind=municipality) · [RZS daily migrations](https://www.stat.gov.rs/en-US/vesti/20240719-dnevne-migracije)
+- **Seasonal tourism** maps monthly registered overnight stays in 2025. Total stays are available for 132–140 of 145 areas in any given month and 142 across the year. The domestic and foreign split is verified for 12 whole areas. Cards show separately published resorts such as Zlatar under their own names. The 12 monthly municipal sums reconcile to **12,282,212** national overnight stays. Municipal totals come from a republication of RZS data, cross-checked against its monthly releases. [July in Nova Varoš](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=tourism&month=7&place=Nova%20Varo%C5%A1&kind=municipality) · [RZS tourism table](https://data.stat.gov.rs/Home/Result/220205?languageCode=en-US) · [Municipal extract](https://epreduzetnik.rs/statistika-turizam/)
+- **Natural wonders** gives Fruška gora, Đerdap, Tara, Kopaonik and Šar-planina individual illustrated markers. Each card links its landscape, representative coordinates, designation year and protected area to published sources. [Open Tara](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=parks&place=Tara&kind=park) · [RZS national parks table](https://publikacije.stat.gov.rs/G2025/pdf/G20252058.pdf#page=291)
+
+![July overnight stays in Nova Varoš and the separately reported guest breakdown for Zlatar](dist/screenshots/seasonal-tourism.jpg)
+
+![Tara’s national park marker, illustrated landscape and protected area](dist/screenshots/tara-national-park.jpg)
+
 ## Zoom into a town
 
-The national view marks all 145 city and municipal seats in the RZS reporting area. Seven additional cities in Kosovo i Metohija have Serbian map labels and open a **No data** card. Search accepts both `Priština` and `Приштина`. Labels share the available space, and the Explorer lists every seat even when its map label is hidden. Search accepts spellings such as `Nova Varos` and `Pozarevac`.
+The national view marks all 145 city and municipal seats in the RZS reporting area. Seven additional cities in Kosovo i Metohija have Serbian map labels and open a **No data** card. Search accepts both `Priština` and `Приштина`. Labels share the available space, and the Explorer’s place directory lists every seat even when its map label is hidden. Search accepts spellings such as `Nova Varos` and `Pozarevac`.
 
 Zoom toward western Serbia to see Prijepolje and Nova Varoš. Regional zoom reveals more town banners and main roads. Closer views add railway lines, smaller roads, power and mine symbols, village names and detailed terrain art. Game pieces occupy the 8 km grid. Forests, fields, built-up areas and water follow the satellite classification inside each hex. Road and rail lines follow generalized Natural Earth geometry. [Open Prijepolje](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#place=Prijepolje&kind=town&lens=terrain)
 
@@ -32,7 +56,7 @@ Districts use a second measure, **registered jobs by workplace**. A sector quali
 
 ## Compare municipalities
 
-The 13 lenses cover terrain, land cover, elevation, cities, city population, municipal employment, population density, manufacturing, agricultural workers, professionals, industry specialization, industrial sites and heritage. Choose **Population density** and select a municipality to see its population, area and residents per km². The calculation uses RZS’s 2022 annual-average population and the area of the simplified 2017 municipal polygon. Densities are approximate. [Open the density map](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=density)
+The atlas has 19 lenses for terrain, settlements, population, the economy, agricultural resources, tourism and heritage. Choose **Population density** and select a municipality to see its population, area and residents per km². The calculation uses RZS’s 2022 annual-average population and the area of the simplified 2017 municipal polygon. Densities are approximate. [Open the density map](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=density)
 
 ![Serbian municipalities coloured by residents per square kilometre, with the five density bands and no-data key](dist/screenshots/population-density.jpg)
 
@@ -85,4 +109,4 @@ The checks cover grid geometry, official-data joins, national occupation totals,
 - The [municipal seat importer](scripts/build_towns.py) reads the [GeoNames Serbia extract](https://download.geonames.org/export/dump/RS.zip). It joins each RZS municipality to its corresponding administrative unit and seat. Inđija, Brus and Babušnica use unique same-name populated-place records within their units. Seat banners use whole-area RZS populations. Locations share the hex grid, and a few seats use a neighbouring hex to stay distinct at this resolution.
 - The [transport importer](scripts/build_transport.py) clips [Natural Earth roads](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/roads/) and [railways](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/railroads/) to the map boundary. Source scale rank controls the zoom at which each segment appears.
 - Municipal geometry comes from geoBoundaries SRB ADM2 (2017), © OpenStreetMap contributors, ODbL 1.0. Settlement records come from GeoNames cities500, CC BY 4.0. [Municipal boundaries](dist/data/boundaries.geojson) · [GeoNames](https://www.geonames.org/)
-- USA Civ supplies the hex grid, terrain and city renderer, banners, district plaques, citizen artwork and City View components under the MIT license. [USA Civ](https://karpathy.ai/usaciv/) · [Bundled license](dist/usaciv/LICENSE)
+- USA Civ supplies the hex grid, terrain and city renderer, banners, district plaques, citizen artwork, City View components and the Explorer scatter plot under the MIT license. [USA Civ](https://karpathy.ai/usaciv/) · [Bundled license](dist/usaciv/LICENSE)

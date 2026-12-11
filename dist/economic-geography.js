@@ -1,5 +1,5 @@
 import {loadMunicipalEconomy} from './municipal-economy.js';
-import {municipalLenses} from './municipal-lenses.js';
+import {municipalLenses} from './municipal-lenses.js?v=3f6f2e278e';
 import {esc} from './usaciv/format.js';
 
 export const growthKeys = ['salary-growth','employment-growth'];

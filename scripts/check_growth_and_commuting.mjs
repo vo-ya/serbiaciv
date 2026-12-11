@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {loadLayers} from '../dist/provinces.js';
+import {loadLayers,drawProvinces} from '../dist/provinces.js';
 import {change,changeLabel,loadEconomicGeography,setGrowthPeriod,workplaceDetails} from '../dist/economic-geography.js';
-import {metricColor,municipalLenses} from '../dist/municipal-lenses.js';
 
 globalThis.fetch = async url => ({
   ok: true,
@@ -36,9 +35,11 @@ for(const start of years)for(const end of years.filter(y=>y>start)){
       assert.ok(Math.abs(p.metrics[metric]-100*(p.annual[k][j]/p.annual[k][i]-1))<1e-9,p.name);
     }
   }
-  assert.equal(new Set(atlas.provinces.map(p=>metricColor('salary-growth',p.metrics['salary-growth']))).size,5);
+  const colors=new Set();
+  const context={fill(){colors.add(this.fillStyle);},stroke(){}};
+  drawProvinces(context,atlas.provinces,1,'salary-growth');
+  assert.equal(colors.size,5);
 }
-assert.equal(municipalLenses['salary-growth'].bins.length,5);
 setGrowthPeriod(atlas,2025,2022);
 assert.deepEqual(atlas.growthPeriod,[2022,2025]);
 const commute=await (await fetch('data/commuting.json')).json();

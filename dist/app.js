@@ -1,8 +1,8 @@
 import {loadFarmResources,farmCategories,farmDetails} from './farm-resources.js';
 import {naturalWonders,parkDetails} from './natural-wonders.js';
 import {drawDiscoveryPlaces} from './discovery-places.js';
-import {mountGrowthExplorer} from './growth-explorer.js';
-import {growthKeys,setGrowthPeriod,loadEconomicGeography,growthDetail,workplaceDetails} from './economic-geography.js';
+import {mountGrowthExplorer} from './growth-explorer.js?v=fc6775efdd';
+import {growthKeys,setGrowthPeriod,loadEconomicGeography,growthDetail,workplaceDetails} from './economic-geography.js?v=baa9c5d8c3';
 let tourism;
 import {openEconomy} from './economy.js?v=d42f04976a';
 import {kosovoCities,drawKosovoCities} from './kosovo-cities.js';
@@ -10,7 +10,7 @@ import {loadLandCover} from './land-cover.js?v=acb2fc090c';
 import {territoryPaths,drawTerritory,statusExplanation,statusSources} from './territory.js?v=47cd5ae719';
 import {mapDetail,placeCentres,prepareTransport,drawTransport} from './map-detail.js';
 import {drawIcon,hasIcon} from './usaciv/icons.js';
-import {municipalLenses,metricDetail,metricLabel,legendItems} from './municipal-lenses.js';
+import {municipalLenses,metricDetail,metricLabel,legendItems} from './municipal-lenses.js?v=3f6f2e278e';
 import {drawMappedTree} from './usaciv/render/art/terrain.js?v=07dbc195d9';
 import {drawBanners} from './usaciv/render/banners.js';
 import {drawCityTile} from './usaciv/render/art/city.js';
@@ -21,7 +21,7 @@ let growthExplorer=null,highlightedIds=null,highlightedId=null;
 let farmCategory='all',tourMonth=1,tourGroup='total',tourPending=null,tourError=false;
 const months=Array.from({length:12},(_,i)=>new Intl.DateTimeFormat('en-GB',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2025,i,1))));
 let landCover, coverFocus=null, artWorld, cityFocus=null, atlasCamera=null, selectedRegion=null;
-import {loadLayers, drawProvinces, provinceForName} from './provinces.js';
+import {loadLayers, drawProvinces, provinceForName} from './provinces.js?v=17b0d4f604';
 import {makeGrid} from './vendor/hex.js';
 const $=s=>document.querySelector(s), canvas=$('#map'), ctx=canvas.getContext('2d');
 const fmt=n=>n==null?'Not available':new Intl.NumberFormat('en-GB').format(n);
@@ -510,7 +510,7 @@ function closeGrowthExplorer(){
 
 function ensureTourism(){
   if(data.tourism || tourPending || tourError)return;
-  tourPending=import('./tourism.js').then(module=>{
+  tourPending=import('./tourism.js?v=6072f66295').then(module=>{
     tourism=module;
     return tourism.loadTourism(data);
   }).then(dataset=>{

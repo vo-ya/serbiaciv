@@ -43,3 +43,7 @@ main:has(#growth-explorer:not([hidden])) .legend{left:auto;right:82px;max-width:
 #tour-card-controls select{font:inherit;background:#f5f1e5;border:1px solid #bbc2b0;border-radius:4px}
 
 .gx-active small{display:block;font-size:12px}.gx-active button{margin-block:4px}.gx-active:not(:empty){margin-bottom:7px}.gx-table tbody tr:hover{background:#e2e8d7}
+@media(min-width:901px){
+ main:has(#detail:not([hidden])):not(:has(.serbian-city)) .legend{right:328px;left:auto;max-width:230px}
+ main:has(#tour-card-controls) .legend #lens-controls{display:none}
+}

@@ -1,4 +1,4 @@
-import {prepareMetrics, metricColor} from './municipal-lenses.js';
+import {prepareMetrics, metricColor} from './municipal-lenses.js?v=3f6f2e278e';
 const key = name => name.toLowerCase().replaceAll('đ','dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^(grad|city) /,'').replace(/ (city|municipal.*)$/,'').replace(/[^a-z]/g,'').replace(/^beograd$/,'belgrade');
 
 export async function loadLayers(atlas, project) {

@@ -1,6 +1,6 @@
 import {createScatter} from './usaciv/ext/advisors/core/scatter.js';
 import {esc} from './usaciv/format.js';
-import {changeLabel,growthKeys} from './economic-geography.js';
+import {changeLabel,growthKeys} from './economic-geography.js?v=baa9c5d8c3';
 
 const measures={
   'salary-growth':{label:'Net salary growth',fmt:changeLabel},
