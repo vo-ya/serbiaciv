@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist",
-    "check": "node --check dist/app.js && node scripts/validate.mjs && node scripts/check_layers.mjs && node scripts/check_kosovo_cities.mjs && node scripts/check_growth_and_commuting.mjs && node scripts/check_farm_resources.mjs && node scripts/check_tourism.mjs",
+    "check": "node --check dist/app.js && node scripts/validate.mjs && node scripts/check_layers.mjs && node scripts/check_kosovo_cities.mjs && node scripts/check_growth_and_commuting.mjs && node scripts/check_farm_resources.mjs && node scripts/check_tourism.mjs && node scripts/check_map_gestures.mjs",
     "data": "python3 scripts/build_data.py && python3 scripts/integrate_rzs.py && python3 scripts/integrate_eurostat.py && python3 scripts/build_municipalities.py && python3 scripts/build_occupations.py && python3 scripts/build_economy_indicators.py && python3 scripts/import_municipal_employment.py && python3 scripts/build_municipal_economy.py && python3 scripts/build_farm_resources.py && python3 scripts/build_commuting.py && python3 scripts/build_tourism.py"
   }
 }

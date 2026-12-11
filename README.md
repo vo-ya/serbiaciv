@@ -8,6 +8,8 @@ Explore Serbia through the terrain renderer and City View from Andrej Karpathyâ€
 
 ## Find a map lens
 
+On a touchscreen, drag with one finger to pan, pinch with two fingers to zoom, and tap a city for City View. You can lift one finger after a pinch and keep dragging with the other.
+
 Open **Lenses** in the lower-right dock, or press **L**. The picker groups all 19 lenses by subject. Each tile previews its map colours. Terrain and your three most recent lenses stay in the dock between visits. **Key** shows the active legend and its controls. Search in the top bar, or open **Advisors** for Economy, Explorer and the place directory. Click the overview map to recenter. [Open the lens picker](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#menu=lenses)
 
 ![Serbia Civâ€™s grouped lens picker with terrain, people, economy, workforce, resources, and culture and travel](dist/screenshots/lens-picker.jpg)

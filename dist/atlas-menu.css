@@ -159,3 +159,8 @@ main:has(#detail:not([hidden])) .map-label{display:none}
 }
 @media(max-width:365px){#ribbon h1 a>span{display:none}.key-label{display:none}}
 @media(max-height:495px) and (min-width:701px){#overview{height:76px;width:116px}#lens-catalogue{max-height:calc(100dvh - 105px)}}
+
+@media (pointer:coarse){
+  main .controls button{width:44px;height:44px;touch-action:manipulation}
+  #map{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+}
