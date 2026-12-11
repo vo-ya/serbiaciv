@@ -2,13 +2,21 @@
 
 Explore Serbia through the terrain renderer and City View from Andrej Karpathy’s USA Civ. The atlas places 28 administrative cities and 117 municipal seats on an 8 km hex grid. Click a city or town to see what its residents do for work and which industries concentrate there.
 
-[Open the atlas](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/) · [Illustrated guide](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/readme.html) · [Original USA Civ](https://karpathy.ai/usaciv/)
+[Open the atlas](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/) · [Phone controls](#try-city-view-on-your-phone) · [Illustrated guide](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/readme.html) · [Run locally](#run-locally) · [Original USA Civ](https://karpathy.ai/usaciv/)
 
 ![Terrain map of Serbia with city banners, rivers and the lens selector](dist/screenshots/terrain.jpg)
 
-## Find a map lens
+## Try City View on your phone
 
-On a touchscreen, drag with one finger to pan, pinch with two fingers to zoom, and tap a city for City View. You can lift one finger after a pinch and keep dragging with the other.
+Drag the map with one finger to pan. Spread two fingers to zoom in around the point between them, or pinch them together to zoom out. Lift one finger to keep panning with the other.
+
+1. Tap a town banner to open City View. To follow the example in the screenshot, [open Prijepolje](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#place=Prijepolje&kind=town&lens=terrain).
+2. Choose **Workforce**, then **Hide details**. The card folds down to the town name, leaving its district plaques visible.
+3. Tap **Show details** to resume reading Workforce, or tap the **Logistics ×1.9** plaque to see its 865 registered transport and storage jobs in 2022. The sector’s share of classified jobs was about 1.9 times the national share. Tap **×** to leave City View.
+
+<img src="dist/screenshots/prijepolje-mobile.jpg" width="260" alt="Prijepolje on a phone with four district plaques around the town banner and the folded Show details card below">
+
+## Find a map lens
 
 Open **Lenses** in the lower-right dock, or press **L**. The picker groups all 19 lenses by subject. Each tile previews its map colours. Terrain and your three most recent lenses stay in the dock between visits. **Key** shows the active legend and its controls. Search in the top bar, or open **Advisors** for Economy, Explorer and the place directory. Click the overview map to recenter. [Open the lens picker](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#menu=lenses)
 
@@ -55,10 +63,6 @@ Both Prijepolje and Nova Varoš have built-up centres. Tree cover occupies 74.9%
 ![Satellite-derived land cover around Prijepolje and Nova Varoš](dist/screenshots/land-cover.jpg)
 
 ## Explore a city
-
-On a phone, **Hide details** folds the card down to the city name. Tap **Show details** to return to your place in the card, or tap a district plaque to open its figures.
-
-<img src="dist/screenshots/prijepolje-mobile.jpg" width="260" alt="Folded City View on a phone with Prijepolje’s logistics, medical, government and builders’ plaques visible">
 
 In Sremska Mitrovica, the 2022 census counted **27,322 working residents**. Of those, **4,559 worked in service and sales** (16.7%). City View represents them with three of its 20 citizen figures. Select a figure for its count and percentage, or expand **All occupation groups** for the full breakdown. Whole figures are allocated by largest remainder, so small groups can appear only in the breakdown. [Open Sremska Mitrovica](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#place=Sremska%20Mitrovica&kind=city&lens=terrain)
 
