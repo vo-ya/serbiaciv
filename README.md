@@ -6,6 +6,12 @@ Explore Serbia through the terrain renderer and City View from Andrej Karpathy�
 
 ![Terrain map of Serbia with city banners, rivers and the lens selector](dist/screenshots/terrain.jpg)
 
+## Find a map lens
+
+Open **Lenses** in the lower-right dock, or press **L**. The picker groups all 19 lenses by subject. Each tile previews its map colours. Terrain and your three most recent lenses stay in the dock between visits. **Key** shows the active legend and its controls. Search in the top bar, or open **Advisors** for Economy, Explorer and the place directory. Click the overview map to recenter. [Open the lens picker](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#menu=lenses)
+
+![Serbia Civ’s grouped lens picker with terrain, people, economy, workforce, resources, and culture and travel](dist/screenshots/lens-picker.jpg)
+
 ## Where did pay rise while employment fell?
 
 The **Explorer** compares all 145 mapped municipalities and whole cities for any pair of years from 2022 through 2025. Each dot is one area. Drag a rectangle across the chart to highlight those areas on the map and filter the table. Click a dot, a table row or a municipality to see the underlying figures and open its City View. You can also sort the table, change either axis, or colour the map by either growth measure. [Open the municipal Explorer](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#advisor=explorer)
@@ -32,7 +38,7 @@ The **Farm resources** lens assigns an emblem to every mapped municipality using
 
 ## Zoom into a town
 
-The national view marks all 145 city and municipal seats in the RZS reporting area. Seven additional cities in Kosovo i Metohija have Serbian map labels and open a **No data** card. Search accepts both `Priština` and `Приштина`. Labels share the available space, and the Explorer’s place directory lists every seat even when its map label is hidden. Search accepts spellings such as `Nova Varos` and `Pozarevac`.
+The national view marks all 145 city and municipal seats in the RZS reporting area. Seven additional cities in Kosovo i Metohija have Serbian map labels and open a **No data** card. Search accepts both `Priština` and `Приштина`. Labels share the available space, and the place directory lists every seat even when its map label is hidden. Search accepts spellings such as `Nova Varos` and `Pozarevac`.
 
 Zoom toward western Serbia to see Prijepolje and Nova Varoš. Regional zoom reveals more town banners and main roads. Closer views add railway lines, smaller roads, power and mine symbols, village names and detailed terrain art. Game pieces occupy the 8 km grid. Forests, fields, built-up areas and water follow the satellite classification inside each hex. Road and rail lines follow generalized Natural Earth geometry. [Open Prijepolje](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#place=Prijepolje&kind=town&lens=terrain)
 

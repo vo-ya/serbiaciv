@@ -46,7 +46,7 @@ export function createAtlasMenu({chooseLens,showEconomy,showExplorer,showDirecto
   const catalogue=q('#lens-catalogue'),key=q('#map-key'),advisors=q('#advisors-panel'),share=q('#share-panel');
   const panels=new Map([[catalogue,q('#lenses-button')],[key,q('#key-button')],[advisors,q('#advisors-button')],[share,q('#share-button')]]);
   const quick=q('#quick-lenses'),tiles=q('#lens-groups');
-  let active='terrain',recent=recentLenses(),keyWanted=false,ready=false;
+  let active='terrain',recent=recentLenses(),keyWanted=false,manualKey=false,ready=false;
   const iconHosts=document.querySelectorAll('[data-icon]');
   for(const host of iconHosts)host.innerHTML=icon(host.dataset.icon);
 
@@ -59,7 +59,7 @@ export function createAtlasMenu({chooseLens,showEconomy,showExplorer,showDirecto
     showPanel(key,keyWanted);
   }
   function dismiss(panel,focus=true){
-    if(panel===key)keyWanted=false;
+    if(panel===key){keyWanted=false;manualKey=false;}
     closeMenus();
     if(focus)panels.get(panel).focus({preventScroll:true});
   }
@@ -67,7 +67,7 @@ export function createAtlasMenu({chooseLens,showEconomy,showExplorer,showDirecto
     if(!panel.hidden){dismiss(panel);return;}
     for(const p of panels.keys())showPanel(p,p===panel);
     q('#results').hidden=true;
-    if(panel===key){keyWanted=true;return;}
+    if(panel===key){keyWanted=true;manualKey=true;return;}
     if(panel===catalogue)(tiles.querySelector('[aria-pressed=true]')||tiles.querySelector('button'))?.focus({preventScroll:true});
     if(panel===advisors)q('#header-economy').focus({preventScroll:true});
     if(panel===share){
@@ -78,6 +78,9 @@ export function createAtlasMenu({chooseLens,showEconomy,showExplorer,showDirecto
   for(const [panel,button] of panels){
     button.onclick=()=>toggle(panel);
     panel.querySelector('[data-dismiss]').onclick=()=>dismiss(panel);
+    if(panel!==key)panel.addEventListener('focusout',e=>{
+      if(!panel.hidden && e.relatedTarget && !panel.contains(e.relatedTarget) && e.relatedTarget!==button)dismiss(panel,false);
+    });
   }
   function drawQuick(){
     quick.innerHTML=['terrain',...recent].map(id=>{
@@ -104,7 +107,7 @@ export function createAtlasMenu({chooseLens,showEconomy,showExplorer,showDirecto
   quick.onclick=tiles.onclick=pick;
   function setLens(id){
     if(!items.has(id)||active===id)return;
-    if(id!==active)keyWanted=id!=='terrain';
+    keyWanted=id!=='terrain';manualKey=false;
     active=id;
     if(id!=='terrain' && recent[0]!==id){
       recent=[id,...recent.filter(x=>x!==id)].slice(0,3);
@@ -132,7 +135,7 @@ export function createAtlasMenu({chooseLens,showEconomy,showExplorer,showDirecto
       const open=[catalogue,advisors,share].find(p=>!p.hidden);
       if(open){e.preventDefault();e.stopPropagation();dismiss(open);}
       else if(!q('#results').hidden){e.stopPropagation();q('#results').hidden=true;q('#search').focus();}
-      else if(key.contains(document.activeElement)){e.stopPropagation();dismiss(key);}
+      else if(!key.hidden && (manualKey||key.contains(document.activeElement))){e.stopPropagation();dismiss(key);}
       return;
     }
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();closeMenus();q('#search').focus();return;}
@@ -152,6 +155,7 @@ export function createAtlasMenu({chooseLens,showEconomy,showExplorer,showDirecto
   const media=matchMedia('(max-width:700px)');
   let overviewVisible=!media.matches;
   function overviewVisibility(){
+    q('#search').placeholder=media.matches?'Search…':'Search Serbia…';
     q('#overview-content').hidden=!overviewVisible;
     q('#overview-toggle').setAttribute('aria-expanded',String(overviewVisible));
   }
@@ -165,7 +169,7 @@ export function createAtlasMenu({chooseLens,showEconomy,showExplorer,showDirecto
     const totals=[
       ['pop','6.65M','6,647,003 residents in the 2022 census. Open population lens.',()=>chooseLens('population')],
       ['y-production',(employment/1e6).toFixed(2)+'M',employment.toLocaleString('en-GB')+' registered employed residents in '+lastYear+'. Open the municipal Explorer.',showExplorer],
-      ['y-gold','€'+(gdp.value/1000).toFixed(1)+'B',gdp.year+' GDP at current prices'+(gdp.flag?' (provisional)':'')+'. Open the Economy advisor.',showEconomy],
+      ['y-gold','€'+(gdp.value/1000).toFixed(1)+'B',gdp.year+' GDP of €'+(gdp.value/1000).toFixed(1)+' billion at current prices'+(gdp.flag?' (provisional)':'')+'. Open the Economy advisor.',showEconomy],
       ['w-park',String(data.parks.length),data.parks.length+' mapped national parks. Open Natural wonders.',()=>chooseLens('parks')]
     ];
     for(const [glyph,value,title,fn] of totals){
@@ -173,6 +177,6 @@ export function createAtlasMenu({chooseLens,showEconomy,showExplorer,showDirecto
       b.innerHTML=icon(glyph,18)+'<span>'+value+'</span>';action(b,fn);q('#national-totals').append(b);
     }
   }
-  function makeRoomForDetail(){if(media.matches){keyWanted=false;showPanel(key,false);}}
-  return {setLens,enable,makeRoomForDetail};
+  function makeRoomForDetail(){if(media.matches){keyWanted=false;manualKey=false;showPanel(key,false);}}
+  return {setLens,enable,makeRoomForDetail,openCatalogue:()=>toggle(catalogue)};
 }

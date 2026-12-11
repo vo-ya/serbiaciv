@@ -8,7 +8,7 @@
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: #f5f2e7; color: #223d33; font: 17px/1.6 system-ui,sans-serif; }
-    nav { background: #182c2a; border-bottom: 3px solid #b0945e; color: #f4e9ce; }
+    nav { background: linear-gradient(#2b3c50,#172330); border-bottom: 2px solid #b0945e; color: #f4e9ce; }
     nav div, main { max-width: 990px; margin: auto; padding: 0 24px; }
     nav div { display: flex; justify-content: space-between; align-items: baseline; padding-block: 17px; gap: 20px; }
     nav strong { font: 700 23px Georgia,serif; letter-spacing: .09em; }
@@ -22,11 +22,14 @@
   </style>
 </head>
 <body>
-<nav aria-label="Atlas navigation"><div><strong>SERBIA CIV</strong><a href="./">Open the atlas →</a></div></nav>
+<nav aria-label="Atlas navigation"><div><strong>SERBIA CIV</strong><a href="./">Open the atlas</a></div></nav>
 <main>
   <h1>Atlas guide</h1>
   <p>Explore Serbia’s cities, workplaces and landscapes on an 8 km hex map. Search for a place or select a city banner. You can share the address of any selected city or lens.</p>
   <figure><a href="./#lens=terrain"><img src="screenshots/terrain.jpg" alt="Terrain map with city banners stretching from Subotica to Vranje" width="1280" height="720"></a><figcaption>Upland contours are spaced 200 m apart. Zoom in for forest symbols, mountain peaks and hatched cropland.</figcaption></figure>
+  <h2>Choose a lens</h2>
+  <p>Open <strong>Lenses</strong> in the lower-right corner, or press <kbd>L</kbd>. The 19 tiles are grouped by subject and preview their map colours. Terrain and the last three lenses you used stay in the dock. Select <strong>Key</strong> for the legend and any filters. In the opposite corner, the overview map lets you jump to another part of Serbia.</p>
+  <figure><a href="./#menu=lenses"><img src="screenshots/lens-picker.jpg" alt="The grouped lens picker open above the quick-access dock" width="1280" height="720" loading="lazy"></a><figcaption>Open the lens picker. Press Escape to return to the map.</figcaption></figure>
   <h2>Where did pay rise while employment fell?</h2>
   <p><a href="./#advisor=explorer">Open the municipal Explorer</a> and choose two years from 2022 to 2025. Drag a rectangle across the scatter plot to highlight the matching municipalities on the map. Select a municipality, row or dot for its pay and employment figures. Choose <strong>Open City View</strong> for the workforce and districts.</p>
   <figure><a href="./#advisor=explorer&amp;lens=employment-growth"><img src="screenshots/growth-explorer.jpg" width="1280" height="800" alt="Municipal growth Explorer with the linked map highlighting 65 areas" loading="lazy"></a><figcaption>From 2022 to 2025, nominal net pay rose while registered employment fell in 65 of the 145 mapped areas. Nova Varoš recorded +48.6% pay and −2.2% employment.</figcaption></figure>
@@ -40,28 +43,28 @@
   <figure><a href="./#lens=parks&amp;kind=park&amp;place=Tara"><img src="screenshots/tara-national-park.jpg" alt="Tara national park with an illustrated grove of Serbian spruce and its 1981 designation" width="1280" height="800" loading="lazy"></a><figcaption>Tara is one of five national parks illustrated on the natural wonders map.</figcaption></figure>
   <h2>Zoom into western Serbia</h2>
   <p>All 28 administrative cities and 117 other municipal seats have a map marker. Zoom in to reveal more town names and main roads, then smaller settlements, railway lines and industrial sites. The Explorer lists every city and town seat at any zoom. Search also accepts spellings such as <strong>Nova Varos</strong>.</p>
-  <figure><a href="./#place=Prijepolje&amp;kind=town&amp;lens=terrain"><img src="screenshots/western-serbia.jpg" alt="Close zoom showing Prijepolje, Nova Varoš, railway lines and hydropower stations" width="1280" height="720" loading="lazy"></a><figcaption>Prijepolje and Nova Varoš in western Serbia. The banners show the populations of their whole municipalities.</figcaption></figure>
+  <figure><a href="./#place=Prijepolje&amp;kind=town&amp;lens=terrain"><img src="screenshots/western-serbia.jpg" alt="Close zoom showing Prijepolje, Nova Varoš, railway lines and hydropower stations" width="1280" height="800" loading="lazy"></a><figcaption>Prijepolje and Nova Varoš in western Serbia. The banners show the populations of their whole municipalities.</figcaption></figure>
   <h2>Inspect land cover</h2>
   <p>Choose <strong>Land cover</strong> or select <strong>See local land cover</strong> from City View. Select a point to read its 2021 satellite classification and the mix of classes in its surrounding hex. The town centres of Prijepolje and Nova Varoš are built-up. Tree cover accounts for about 75% and 64% of their respective map hexes.</p>
-  <figure><a href="./#place=Prijepolje&amp;kind=town&amp;lens=landcover"><img src="screenshots/land-cover.jpg" alt="Classified forest, grassland, cropland, water and built-up areas around Prijepolje and Nova Varoš" width="1280" height="720" loading="lazy"></a><figcaption>ESA WorldCover 2021 v200. Each displayed cell groups 10 × 10 native pixels, approximately 65–93 m across.</figcaption></figure>
+  <figure><a href="./#place=Prijepolje&amp;kind=town&amp;lens=landcover"><img src="screenshots/land-cover.jpg" alt="Classified forest, grassland, cropland, water and built-up areas around Prijepolje and Nova Varoš" width="1280" height="800" loading="lazy"></a><figcaption>ESA WorldCover 2021 v200. Each displayed cell groups 10 × 10 native pixels, approximately 65–93 m across.</figcaption></figure>
   <h2>Read a city</h2>
   <p>In Sremska Mitrovica, 4,559 of 27,322 working residents reported service or sales occupations in the 2022 census. Select a citizen to see the count and share. Expand <strong>All occupation groups</strong> to find groups too small to receive a figure.</p>
-  <figure><a href="./#place=Sremska%20Mitrovica&amp;kind=city&amp;lens=terrain"><img src="screenshots/city-view.jpg" alt="City View with a 20-figure occupation roster and district plaques around Sremska Mitrovica" width="1280" height="720" loading="lazy"></a><figcaption>Open Sremska Mitrovica. Select a district plaque for its local jobs and its specialization relative to Serbia.</figcaption></figure>
+  <figure><a href="./#place=Sremska%20Mitrovica&amp;kind=city&amp;lens=terrain"><img src="screenshots/city-view.jpg" alt="City View with a 20-figure occupation roster and district plaques around Sremska Mitrovica" width="1280" height="800" loading="lazy"></a><figcaption>Open Sremska Mitrovica. Select a district plaque for its local jobs and its specialization relative to Serbia.</figcaption></figure>
   <p>The census groups residents by the work they do. Districts group registered jobs by the employer’s industry and workplace. A district earns a plaque when its industry contributes at least 5% of local classified jobs and exceeds the national share. Plaque positions are schematic.</p>
   <h2>Compare population density</h2>
   <p>Choose <strong>Population density</strong> and select a municipality. The panel divides its 2022 annual-average resident count by the area of its mapped boundary. Simplification of the 2017 polygons makes the result approximate. Other municipal lenses show manufacturing, agricultural workers, professionals and industry specialization.</p>
-  <figure><a href="./#lens=density"><img src="screenshots/population-density.jpg" alt="Municipal density map with a legend in residents per square kilometre" width="1280" height="720" loading="lazy"></a><figcaption>Open the density lens. Darker areas have more residents per square kilometre.</figcaption></figure>
+  <figure><a href="./#lens=density"><img src="screenshots/population-density.jpg" alt="Municipal density map with a legend in residents per square kilometre" width="1280" height="800" loading="lazy"></a><figcaption>Open the density lens. Darker areas have more residents per square kilometre.</figcaption></figure>
   <h2>Explore Serbia’s economy</h2>
-  <p>Open <strong>Economy</strong> and choose a year from 2022 to 2025. Select one of the seven indicators for a definition, a four-year trend and its Eurostat source. An asterisk identifies a provisional observation.</p>
-  <figure><a href="./#advisor=economy"><img src="screenshots/economy.jpg" alt="Economy advisor showing four years of consumer price inflation" width="780" height="704" loading="lazy"></a><figcaption>Annual-average inflation fell from 12.1% in 2023 to 4.1% in 2025.</figcaption></figure>
+  <p>Open <strong>Advisors</strong>, select <strong>Economy</strong> and choose a year from 2022 to 2025. Select one of the seven indicators for a definition, a four-year trend and its Eurostat source. An asterisk identifies a provisional observation.</p>
+  <figure><a href="./#advisor=economy"><img src="screenshots/economy.jpg" alt="Economy advisor showing four years of consumer price inflation" width="780" height="680" loading="lazy"></a><figcaption>Annual-average inflation fell from 12.1% in 2023 to 4.1% in 2025.</figcaption></figure>
   <h2>Compare municipal salaries and employment</h2>
   <p>Under <strong>Compare municipalities</strong>, choose two places and a year. Read average net and gross monthly pay in dinars alongside the number of registered employed residents. All three figures use the employee’s place of residence. The national column shows the RZS benchmark. The ranking covers 168 non-overlapping local areas.</p>
   <figure><a href="./#advisor=economy&amp;view=municipalities"><img src="screenshots/municipal-economy.jpg" alt="Average net and gross pay and registered employment in Prijepolje and Nova Varoš in 2025" width="780" height="657" loading="lazy"></a><figcaption>In 2025, net monthly pay averaged 81,878 RSD in Prijepolje and 85,760 RSD in Nova Varoš.</figcaption></figure>
   <h2>Read the disputed boundary</h2>
   <p>The outer line follows the territory claimed by Serbia, including Kosovo and Metohija. A dashed line marks Kosovo’s disputed boundary. Kosovo declared independence in 2008. RZS did not conduct the 2022 census there. Select <strong>Disputed boundary · Kosovo</strong> on the map for the sources.</p>
   <p>Priština, Prizren, Peć, Kosovska Mitrovica, Đakovica, Uroševac and Gnjilane have searchable map markers. Their cards display <strong>No data</strong> because the municipal RZS series have no observations there.</p>
-  <figure><a href="./#place=Pri%C5%A1tina&amp;kind=city&amp;lens=cities"><img src="screenshots/kosovo-cities.jpg" alt="Priština city card with No data and nearby cities labelled in Serbian" width="1280" height="720" loading="lazy"></a><figcaption>The markers identify city locations. Open a marker for its data coverage.</figcaption></figure>
-  <footer><p>In <strong>Explorer</strong>, choose <strong>Browse place directory</strong> for settlements, municipalities, UNESCO locations and industrial sites. Open <strong>About &amp; sources</strong> on the map for data credits.</p><a href="https://github.com/vo-ya/serbiaciv#readme">Repository README and local setup</a> · <a href="./">Return to the atlas</a></footer>
+  <figure><a href="./#place=Pri%C5%A1tina&amp;kind=city&amp;lens=cities"><img src="screenshots/kosovo-cities.jpg" alt="Priština city card with No data and nearby cities labelled in Serbian" width="1280" height="800" loading="lazy"></a><figcaption>The markers identify city locations. Open a marker for its data coverage.</figcaption></figure>
+  <footer><p>Under <strong>Advisors</strong>, choose <strong>Place directory</strong> for settlements, municipalities, UNESCO locations and industrial sites. Open <strong>Almanac</strong> on the map for data credits.</p><a href="https://github.com/vo-ya/serbiaciv#readme">Repository README and local setup</a> · <a href="./">Return to the atlas</a></footer>
 </main>
 </body>
 </html>
