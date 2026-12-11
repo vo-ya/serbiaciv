@@ -1,10 +1,10 @@
 import {bindMapPointers,zoomCamera} from './map-gestures.js?v=93dbb8ba12';
-import {createAtlasMenu} from './atlas-menu.js?v=18ed32ef31';
+import {createAtlasMenu} from './atlas-menu.js?v=7720836fed';
 import {createOverview} from './overview-map.js?v=e8ccde47ce';
 import {loadFarmResources,farmCategories,farmDetails} from './farm-resources.js';
 import {naturalWonders,parkDetails} from './natural-wonders.js';
 import {drawDiscoveryPlaces} from './discovery-places.js';
-import {mountGrowthExplorer} from './growth-explorer.js?v=fc6775efdd';
+import {mountGrowthExplorer} from './growth-explorer.js?v=abd6ff8cdf';
 import {growthKeys,setGrowthPeriod,loadEconomicGeography,growthDetail,workplaceDetails} from './economic-geography.js?v=baa9c5d8c3';
 let tourism;
 import {openEconomy} from './economy.js?v=d42f04976a';
@@ -18,7 +18,8 @@ import {drawMappedTree} from './usaciv/render/art/terrain.js?v=07dbc195d9';
 import {drawBanners} from './usaciv/render/banners.js';
 import {drawCityTile} from './usaciv/render/art/city.js';
 import {districtHexes,drawDistricts} from './city-plaques.js';
-import {cityView,cityModel} from './city-view.js?v=cacb8f0253';
+import {cityAreas,geoCensus,loadCityDetail,fitExtent,gridLegend,prepareGrid,drawGridCells,gridReading,drawCityBoundaries,drawLocalPlaces,cityDetailLegend,localCard,boundaryCredit} from './city-detail.js?v=0638085ea0';
+import {cityView,cityModel,citizenRow} from './city-view.js?v=cacb8f0253';
 let selectedLocation=null, overview;
 let growthExplorer=null,highlightedIds=null,highlightedId=null;
 let farmCategory='all',tourMonth=1,tourGroup='total',tourPending=null,tourError=false;
@@ -29,11 +30,14 @@ import {makeGrid} from './vendor/hex.js';
 const $=s=>document.querySelector(s), canvas=$('#map'), ctx=canvas.getContext('2d');
 const fmt=n=>n==null?'Not available':new Intl.NumberFormat('en-GB').format(n);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cityDetail,localCity='Belgrade';
+let censusGrid=null,gridWanted=false,gridPending=null,gridFailed=false,activeCell=null;
+const viewingGrid=()=>lens==='city-detail'&&localCity==='Novi Sad'&&gridWanted&&censusGrid?.length;
 let data,grid,W,H,dpr,cam={x:0,y:0,s:1},lens='terrain',selected=-1,markers=[],dirty=false;
 const project=(lon,lat)=>[(lon-18)*79.9,(46.5-lat)*111.2];
 const screen=(x,y)=>[x*cam.s+cam.x,y*cam.s+cam.y];
 const relief=e=>e<200?'Lowland':e<650?'Hills':e<1200?'Highlands':'Mountains';
-function resize(){W=canvas.clientWidth;H=canvas.clientHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;if(cityFocus)frameCity(selected);else if(coverFocus)focusCover(coverFocus);else reset();}
+function resize(){W=canvas.clientWidth;H=canvas.clientHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;if(lens==='city-detail' && cityDetail)frameLocal(selectedLocation);else if(cityFocus)frameCity(selected);else if(coverFocus)focusCover(coverFocus);else reset();}
 function reset(){
   if(!artWorld)return;
   const mobile=W<=600,b=artWorld.borders.bounds;
@@ -56,12 +60,13 @@ function frameCity(cell) {
 
 function closeDetail() {
   if (cityFocus && atlasCamera) cam = {...atlasCamera};
-  atlasCamera = null;
+  atlasCamera = null;activeCell=null;
   selectedLocation = null;
   cityFocus = null;
   selected = -1;
   selectedRegion = null;
   $('#detail').hidden = true;
+  if(lens==='city-detail' && $('#local-place'))$('#local-place').value='';
   $('#tooltip').hidden = true;
   history.replaceState(null, '', '#'+mapState({},true));
   requestDraw();
@@ -77,7 +82,7 @@ function draw(){
  ctx.save();ctx.translate(cam.x,cam.y);ctx.scale(cam.s,cam.s);
  const r=grid.R, detail=mapDetail(r*cam.s);
  const view={left:-cam.x/cam.s,top:-cam.y/cam.s,right:(W-cam.x)/cam.s,bottom:(H-cam.y)/cam.s,scale:cam.s};
- const mappedCover=['terrain','cities','landcover','heritage','industry','farms','parks'].includes(lens);
+ const mappedCover=['terrain','cities','city-detail','landcover','heritage','industry','farms','parks'].includes(lens);
  if(mappedCover && lens!=='landcover')landCover.paintContext(ctx);
  if(data.adriatic){pathGeo(data.adriatic);ctx.fillStyle='#afccd0';ctx.fill();}
  if(mappedCover)landCover.paint(ctx,view,lens!=='landcover',drawMappedTree);
@@ -90,7 +95,7 @@ function draw(){
      ctx.fillStyle=lens==='elevation'?`hsl(${105-75*t},${25+10*t}%,${73-27*t}%)`:'#cad1bc';
      ctx.fill();
    }
-   if(lens!=='landcover' && cam.s>2.5){
+   if(lens!=='landcover' && lens!=='city-detail' && cam.s>2.5){
      ctx.strokeStyle='rgba(56,69,38,.16)';ctx.lineWidth=.55/cam.s;ctx.stroke();
    }
  }
@@ -108,6 +113,13 @@ for(const c of data.countries){
   pathGeo(c.geometry);ctx.strokeStyle='#788567';ctx.lineWidth=Math.min(.55,1.3/cam.s);ctx.stroke();
 }
 drawTerritory(ctx,artWorld.borders,cam.s,Boolean(municipalLenses[lens])||lens==='population');
+if(lens==='city-detail'){
+  if(localCity==='Novi Sad'){
+    if(viewingGrid())drawGridCells(ctx,censusGrid,cam.s,activeCell);
+    const city=data.centres.find(p=>p.name==='Novi Sad')?.region;
+    if(city){ctx.strokeStyle='#647765';ctx.lineWidth=1.5/cam.s;ctx.setLineDash([5/cam.s,3/cam.s]);ctx.stroke(city.path);ctx.setLineDash([]);}
+  }else drawCityBoundaries(ctx,cityDetail.groups.get(localCity).places,selectedLocation,cam.s);
+}
 if(lens!=='landcover')for(const river of data.rivers){ctx.beginPath();river.points.forEach((p,i)=>{const a=project(...p);i?ctx.lineTo(...a):ctx.moveTo(...a)});ctx.strokeStyle='#518e9b';ctx.lineWidth=/Danube|Dunav/.test(river.name)?Math.min(1.8,5/cam.s):Math.min(.8,2.5/cam.s);ctx.lineJoin='round';ctx.stroke();ctx.strokeStyle='#b8d8d0';ctx.lineWidth=Math.min(.3,.9/cam.s);ctx.stroke();}
 if (['terrain','cities','industry'].includes(lens)) drawTransport(ctx,artWorld.routes,detail,cam.s);
 if(selected>=0 && !municipalLenses[lens] && lens!=='landcover'){hex(grid.cx(selected),grid.cy(selected),r);ctx.fillStyle='#f9e3a443';ctx.fill();ctx.strokeStyle='#fff2b8';ctx.lineWidth=Math.min(1.2,2.8/cam.s);ctx.stroke();}
@@ -255,6 +267,7 @@ if(!cityFocus && (lens==='farms'||lens==='parks'||lens==='terrain'&&cam.s>=3)){
   else places=cam.s>=6?[...naturalWonders,...data.farms]:naturalWonders;
   drawDiscoveryPlaces(ctx,places,{screenPoint:p=>screen(...project(p.lon,p.lat)),width:W,height:H,scale:cam.s,focused:places.includes(selectedLocation)?selectedLocation:null,occupied,markers,dedicated:lens!=='terrain'});
 }
+if(lens==='city-detail' && !viewingGrid())drawLocalPlaces(ctx,cityDetail.groups.get(localCity).places,selectedLocation,p=>screen(...project(p.lon,p.lat)),W,H,markers);
 const routeKey=$('#route-key');
 const routeLayer=['terrain','cities','industry'].includes(lens) && !cityFocus;
 routeKey.hidden=!routeLayer || !detail.roadRank;
@@ -279,10 +292,100 @@ function focusCover(place) {
   history.replaceState(null,'','#'+new URLSearchParams({place:place.name,kind:place.kind,lens}));
   requestDraw();
 }
+function frameLocal(place){
+  const extent=cityDetail.groups.get(localCity).extent;
+  if(place){
+    let bounds=place.extent;
+    if(!bounds){
+      const [x,y]=project(place.lon,place.lat);
+      bounds=[x-8,y-6,x+8,y+6];
+    }
+    cam=fitExtent(bounds,W,H,true);
+  }else cam=fitExtent(extent,W,H);
+  requestDraw();
+}
+function openLocalCity(city){
+  if(!cityDetail.groups.has(city))return;
+  closeDetail();
+  localCity=city;gridWanted=false;gridFailed=false;activeCell=null;
+  setLens('city-detail');
+  history.replaceState(null,'','#'+mapState({},true));
+  frameLocal();
+  atlasMenu.showKey();
+}
+function bindCitizens(){
+  const ranks=$('.citizen-ranks');
+  if(!ranks)return;
+  const selectFigure=event=>{
+    const button=event.target.closest('.citizen-slot');
+    if(!button || ranks.dataset.family===button.dataset.family)return;
+    ranks.dataset.family=button.dataset.family;
+    for(const slot of ranks.children)slot.classList.toggle('chosen',slot.dataset.family===button.dataset.family);
+    $('.citizen-readout').textContent=button.dataset.description;
+  };
+  ranks.onpointerover=selectFigure;ranks.onfocusin=selectFigure;ranks.onclick=selectFigure;
+}
+function updateGridControls(){
+  if(lens!=='city-detail'||localCity!=='Novi Sad')return;
+  const button=$('#local-grid'),status=$('#local-grid-status');
+  if(!button)return;
+  button.textContent=gridPending?'Loading grid…':viewingGrid()?'Show settlements':gridFailed?'Retry 1 km² grid':'Show 1 km² grid';
+  button.disabled=Boolean(gridPending);
+  status.textContent=gridPending?'Requesting census cells from RZS.':viewingGrid()?'Select a cell for its published count.':gridFailed?'RZS grid unavailable. The map shows census settlements.':'';
+  $('#legend-items').innerHTML=viewingGrid()?gridLegend():cityDetailLegend(localCity);
+}
+async function toggleGrid(){
+  if(gridPending)return;
+  closeDetail();gridFailed=false;
+  if(viewingGrid()){gridWanted=false;}else{
+    gridWanted=true;
+    if(!censusGrid){
+      gridPending=import('./novi-sad-grid.js?v=061f4946fa').then(m=>m.loadNoviSadGrid()).then(rows=>{censusGrid=prepareGrid(rows,project);});
+      updateGridControls();
+      try{await gridPending;}catch{gridFailed=true;}finally{gridPending=null;}
+    }
+  }
+  updateGridControls();requestDraw();
+  if(lens==='city-detail'&&localCity==='Novi Sad')history.replaceState(null,'','#'+mapState());
+}
+function gridCellAt(x,y){
+  return viewingGrid()&&censusGrid.find(c=>hitContext.isPointInPath(c.path,(x-cam.x)/cam.s,(y-cam.y)/cam.s,'evenodd'));
+}
+function showGridCell(cell){
+  selected=-1;
+  showDetail('<div class="tag">Novi Sad · 2022 census</div><h2>1 km² cell</h2><div class="value">'+esc(gridReading(cell))+'</div><p>'+esc(cell.id)+'</p><small>The count covers the full cell, including any part outside the city boundary.</small><p><a href="'+geoCensus+'" target="_blank" rel="noreferrer">RZS GeoCensus</a></p>');
+  activeCell=cell;history.replaceState(null,'','#'+mapState({},true));requestDraw();
+}
+function selectLocal(p){
+  gridWanted=false;gridFailed=false;activeCell=null;
+  const changed=localCity!==p.localParent || lens!=='city-detail';
+  if(cityFocus)closeDetail();
+  localCity=p.localParent;
+  setLens('city-detail');
+  selected=-1;atlasCamera=null;
+  showDetail(localCard(p,data.municipalEconomy)+(p.localPath?citizenRow(p.occupations)+municipalDetails(p):''));
+  selectedLocation=p;
+  $('#local-all').onclick=()=>openLocalCity(localCity);
+  const parent=data.centres.find(c=>c.name===localCity);
+  $('#local-parent').onclick=()=>selectPlace(parent);
+  if(p.localPath)$('#local-compare').onclick=()=>{
+    history.replaceState(null,'','#'+mapState({view:'municipalities',a:p.id,b:parent.region.id}));
+    showEconomy();
+  };
+  bindCitizens();
+  $('#local-place').value=p.name;
+  history.replaceState(null,'','#'+mapState({place:p.name,kind:p.kind},true));
+  return changed;
+}
 function selectPlace(p,fly=true){
  if(growthExplorer){
    if(p.kind==='municipality'){growthExplorer.pick(p.id);return;}
    closeGrowthExplorer();
+ }
+ if(p.localPath || p.kind==='census-settlement'){
+   const changed=selectLocal(p);
+   if(fly || changed)frameLocal(p);else requestDraw();
+   return;
  }
  if(p.kind==='farm'||p.kind==='park'){
    const target=p.kind==='farm'?'farms':'parks';
@@ -352,16 +455,13 @@ if(p.kind==='city'||p.kind==='town'||p.kind==='settlement'){
     const toggle=$('.city-details-toggle');
     toggle.onclick=()=>setCityDetailsExpanded(toggle.getAttribute('aria-expanded')==='false');
     $('.cover-link').onclick=()=>focusCover(p);
-    const ranks=$('.citizen-ranks');
-    if(ranks){
-      const selectFigure=event=>{
-        const button=event.target.closest('.citizen-slot');
-        if(!button || ranks.dataset.family===button.dataset.family)return;
-        ranks.dataset.family=button.dataset.family;
-        for(const slot of ranks.children)slot.classList.toggle('chosen',slot.dataset.family===button.dataset.family);
-        $('.citizen-readout').textContent=button.dataset.description;
-      };
-      ranks.onpointerover=selectFigure;ranks.onfocusin=selectFigure;ranks.onclick=selectFigure;
+    bindCitizens();
+    if(cityAreas.includes(p.name)){
+      const button=document.createElement('button');
+      button.type='button';button.className='cover-link local-link';
+      button.textContent=p.name==='Novi Sad'?'Explore 16 census settlements':'Explore '+cityDetail.groups.get(p.name).places.length+' city municipalities';
+      button.onclick=()=>openLocalCity(p.name);
+      $('.cover-link').after(button);
     }
     $('#detail .close').setAttribute('aria-label','Return to atlas');
     $('#detail .close').title='Return to atlas';
@@ -424,7 +524,7 @@ function municipalDetails(p){
    +district+(rows?'<p>Largest sector · <b>'+esc(sectorNames[sectors[0][0]])+'</b></p><details><summary>Workforce by industry</summary><table><thead><tr><th>Industry</th><th>Jobs</th><th>Share</th></tr></thead><tbody>'+rows+'</tbody></table><small>Shares use employment classified by industry. Separately registered farmers: '+fmt(p.registeredFarmers)+'.</small></details>':'')
    +'<small>RZS annual-average population and registered employment by workplace. Employment release uses preliminary figures.</small>'
    +(p.sourceUrl?'<p><a href="'+esc(p.sourceUrl)+'" target="_blank" rel="noreferrer">RZS employment</a> · <a href="'+esc(p.populationSourceUrl)+'" target="_blank" rel="noreferrer">RZS population</a></p>':'')
-   +'<small>2017 boundaries · © OpenStreetMap contributors via geoBoundaries, ODbL.</small>';
+   +(p.localPath?'<small>'+boundaryCredit+'</small>':'<small>2017 boundaries · © OpenStreetMap contributors via geoBoundaries, ODbL.</small>');
 }
 const hitContext=document.createElement('canvas').getContext('2d');
 function selectHex(i,point){
@@ -472,6 +572,15 @@ function markerAt(x,y){
 }
 function hoverMap(x,y){
   if(!artWorld)return;
+  if(lens==='city-detail'){
+    const cell=gridCellAt(x,y),place=cell||localPlaceAt(x,y),tooltip=$('#tooltip');
+    canvas.style.cursor=place?'pointer':'grab';tooltip.hidden=!place;
+    if(place){
+      tooltip.textContent=cell?gridReading(cell):place.name+' · '+(place.localPath?fmt(place.annual?.net.at(-1))+' RSD net / month':fmt(place.population)+' residents');
+      tooltip.style.left=Math.max(4,Math.min(W-220,x+14))+'px';tooltip.style.top=Math.max(4,y-35)+'px';
+    }
+    return;
+  }
   const i=at(x,y),marker=markerAt(x,y);
   const region=municipalLenses[lens]?regionAt(x,y):null;
   if(growthExplorer)growthExplorer.hover(region?.id);
@@ -483,8 +592,17 @@ function hoverMap(x,y){
   tooltip.style.top=Math.max(5,y-35)+'px';
   tooltip.hidden=false;
 }
+function localPlaceAt(x,y){
+  return markerAt(x,y)?.place || cityDetail.groups.get(localCity).places.find(p=>p.localPath&&hitContext.isPointInPath(p.localPath,(x-cam.x)/cam.s,(y-cam.y)/cam.s,'evenodd'));
+}
 function tapMap(x,y){
   if(!artWorld)return;
+  if(lens==='city-detail'){
+    const cell=gridCellAt(x,y);if(cell){showGridCell(cell);return;}
+    const place=localPlaceAt(x,y);
+    if(place)selectPlace(place,false);
+    return;
+  }
   const place=markerAt(x,y)?.place;
   if(growthExplorer){
     const region=regionAt(x,y);
@@ -502,8 +620,9 @@ bindMapPointers(canvas,{
   getCamera:()=>cam,draw:requestDraw,tap:tapMap,hover:hoverMap,
   clearHover:()=>{$('#tooltip').hidden=true;if(growthExplorer)growthExplorer.hover(null);}
 });
-$('#zoom-in').onclick=()=>zoom(1.3);$('#zoom-out').onclick=()=>zoom(1/1.3);$('#reset').onclick=()=>{if(growthExplorer){reset();return;}selectedLocation=null;coverFocus=null;selectedRegion=null;cityFocus=null;$('#detail').hidden=true;selected=-1;history.replaceState(null,'','#'+mapState({},true));reset();};
+$('#zoom-in').onclick=()=>zoom(1.3);$('#zoom-out').onclick=()=>zoom(1/1.3);$('#reset').onclick=()=>{if(lens==='city-detail'){openLocalCity(localCity);return;}if(growthExplorer){reset();return;}selectedLocation=null;coverFocus=null;selectedRegion=null;cityFocus=null;$('#detail').hidden=true;selected=-1;history.replaceState(null,'','#'+mapState({},true));reset();};
 const mapNotes = {
+  'city-detail':'Select a municipality or census settlement.',
   farms:'Select an emblem to see the 2023 agricultural census figures for its municipality.',
   parks:'Select a national park to explore its landscape, protected area and designation.',
   landcover:'Select a point for its 2021 satellite land cover and the mix across its hex.',
@@ -520,10 +639,11 @@ function lensPeriod(){
 function mapState(overrides={},clean=false){
   const state=new URLSearchParams(clean?'':location.hash.slice(1));
   state.set('lens',lens);
-  for(const key of ['from','to','resource','month','group'])state.delete(key);
+  for(const key of ['from','to','resource','month','group','area','grid'])state.delete(key);
   if(growthKeys.includes(lens) && data?.growthPeriod){
     state.set('from',data.growthPeriod[0]);state.set('to',data.growthPeriod[1]);
   }
+  if(lens==='city-detail'){state.set('area',localCity);if(localCity==='Novi Sad'&&gridWanted)state.set('grid','1km');}
   if(lens==='farms' && farmCategory!=='all')state.set('resource',farmCategory);
   if(lens==='tourism'){state.set('month',tourMonth);state.set('group',tourGroup);}
   for(const [key,value] of Object.entries(overrides))state.set(key,value);
@@ -545,6 +665,8 @@ function openGrowthExplorer(){
     save:(x,y)=>history.replaceState(null,'','#'+mapState({advisor:'explorer',x,y},true)),
     highlight:(ids,id)=>{highlightedIds=ids;highlightedId=id;requestDraw();},
     directory:()=>{closeGrowthExplorer();explorer();},
+    localCity:p=>data.centres.find(c=>c.region===p && cityAreas.includes(c.name))?.name,
+    inside:city=>{closeGrowthExplorer();openLocalCity(city);},
     city:p=>{closeGrowthExplorer();selectPlace(data.centres.find(c=>c.region===p)||p);},
     close:closeGrowthExplorer
   });
@@ -580,6 +702,29 @@ function renderLensControls(){
   const controls=$('#lens-controls');
   controls.replaceChildren();
   controls.hidden=false;
+  if(lens==='city-detail'){
+    const census=localCity==='Novi Sad';
+    controls.innerHTML='<label>City <select id="local-city"></select></label><label>'+(census?'Settlement':'Municipality')+' <select id="local-place"></select></label>';
+    const cities=$('#local-city'),places=$('#local-place');
+    for(const city of cityAreas)cities.add(new Option(city,city));
+    cities.value=localCity;cities.onchange=()=>openLocalCity(cities.value);
+    const rows=cityDetail.groups.get(localCity).places;
+    places.add(new Option('All '+rows.length,''));
+    for(const p of rows)places.add(new Option(p.name,p.name));
+    places.value=selectedLocation?.localParent===localCity?selectedLocation.name:'';
+    places.onchange=()=>places.value?selectPlace(rows.find(p=>p.name===places.value)):openLocalCity(localCity);
+    if(census){
+      const button=document.createElement('button'),status=document.createElement('small');
+      button.type='button';button.id='local-grid';button.onclick=toggleGrid;
+      status.id='local-grid-status';status.setAttribute('role','status');
+      controls.append(button,status);
+      updateGridControls();
+      const guide=document.createElement('small');
+      guide.innerHTML='For the official 1 km² population grid, open <a href="'+geoCensus+'" target="_blank" rel="noreferrer">RZS GeoCensus ↗</a> and choose Territory → Grids, 1 km².';
+      controls.append(guide);
+    }
+    return;
+  }
   if(lens==='farms'){
     const label=document.createElement('label'),select=document.createElement('select');
     label.textContent='Signature resource';select.id='farm-category';
@@ -648,6 +793,7 @@ function setLens(l){
   if(l!=='landcover')coverFocus=null;
   if(cityFocus && !['terrain','cities','population'].includes(l))closeDetail();
   lens=l;
+  document.querySelector('main').classList.toggle('local-map',l==='city-detail');
   history.replaceState(null,'','#'+mapState());
   atlasMenu.setLens(l);
   $('#lens-note').textContent=municipalLenses[l]?.note ?? mapNotes[l];
@@ -658,9 +804,10 @@ function setLens(l){
     $('#legend-title').textContent=(metric.label+' · '+metric.unit+' · '+lensPeriod()).toUpperCase();
     legend.innerHTML=legendItems(l);
   }else{
-    const title={farms:'Farm resources · RZS 2023',parks:'Natural wonders · National parks',terrain:'Terrain · WorldCover 2021',landcover:'Land cover · WorldCover 2021',cities:'Cities and towns',industry:'Industry',elevation:'Elevation · metres',heritage:'Cultural heritage',population:'Population · RZS 2022 estimate'};
+    const title={'city-detail':localCity+' · '+(localCity==='Novi Sad'?'census settlements':'city municipalities'),farms:'Farm resources · RZS 2023',parks:'Natural wonders · National parks',terrain:'Terrain · WorldCover 2021',landcover:'Land cover · WorldCover 2021',cities:'Cities and towns',industry:'Industry',elevation:'Elevation · metres',heritage:'Cultural heritage',population:'Population · RZS 2022 estimate'};
     $('#legend-title').textContent=(title[l]||'Terrain').toUpperCase();
     const items={
+      'city-detail':cityDetailLegend(localCity,data.municipalEconomy.years.at(-1)),
       farms:'<span>Municipal agricultural specialities</span>',parks:'<span>Five designated national parks</span>',terrain:coverLegend(),landcover:coverLegend(),cities:coverLegend(),
       industry:'<span>Power stations by fuel</span><span>Mines by commodity</span>',
       population:'<span>○ Circle area = city or municipal population</span>',
@@ -678,15 +825,18 @@ function switchLens(next){
   if(growthExplorer)closeGrowthExplorer();
   if(next===lens)return;
   const currentPlace=cityFocus?.model.place;
+  if(next==='city-detail'){openLocalCity(cityAreas.includes(currentPlace?.name)?currentPlace.name:localCity);return;}
+  const leaveLocal=lens==='city-detail';
   if(next==='landcover' && currentPlace){focusCover(currentPlace);return;}
   const region=selectedRegion || cityFocus?.model.region;
   if(!$('#detail').hidden || coverFocus)closeDetail();
   setLens(next);
+  if(leaveLocal)reset();
   if(region && municipalLenses[next])showRegion(region);
 }
 const normalize=s=>s.toLowerCase().replaceAll('đ','dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-$('#search').oninput=()=>{if(!artWorld)return;const q=normalize($('#search').value.trim()),out=$('#results');out.hidden=!q;if(!q)return;const matches=[...(lens==='farms'?data.farms:[]),...data.centres,...kosovoCities,...(lens==='farms'?[]:data.farms),...naturalWonders,...data.wonders,...data.otherSettlements,...data.industry,...data.profiles].filter(p=>normalize(p.name).includes(q)||p.cyrillic?.toLowerCase().includes(q)||(p.name==='Belgrade'&&'beograd београд'.includes(q)));out.innerHTML=matches.length?'':'<p>No matching places.</p>';if(matches.length>60){const note=document.createElement('p');note.textContent='Showing the first 60 results. Type more to narrow the list.';out.append(note);}
-for(const p of matches.slice(0,60)){const b=document.createElement('button');b.textContent=`${p.kind==='wonder'?'◇':p.kind} ${p.name}`;b.onclick=()=>{selectPlace(p);out.hidden=true;$('#search').value='';};out.append(b);}};
+$('#search').oninput=()=>{if(!artWorld)return;const q=normalize($('#search').value.trim()),out=$('#results');out.hidden=!q;if(!q)return;const matches=[...(lens==='farms'?data.farms:[]),...data.centres,...kosovoCities,...(lens==='farms'?[]:data.farms),...naturalWonders,...data.wonders,...cityDetail.settlements,...data.otherSettlements,...data.industry,...data.profiles].filter(p=>normalize(p.name).includes(q)||p.cyrillic?.toLowerCase().includes(q)||(p.name==='Belgrade'&&'beograd београд'.includes(q)));out.innerHTML=matches.length?'':'<p>No matching places.</p>';if(matches.length>60){const note=document.createElement('p');note.textContent='Showing the first 60 results. Type more to narrow the list.';out.append(note);}
+for(const p of matches.slice(0,60)){const b=document.createElement('button');b.textContent=`${p.kind==='wonder'?'◇':p.kind==='census-settlement'?'Census settlement ·':p.kind==='local-unit'?'City municipality ·':p.kind} ${p.name}`;b.onclick=()=>{selectPlace(p);out.hidden=true;$('#search').value='';};out.append(b);}};
 $('#search').onkeydown=e=>{if(e.key==='Enter'&&!$('#results').hidden)$('#results button')?.click();if(e.key==='ArrowDown'&&!$('#results').hidden){e.preventDefault();$('#results button')?.focus();}};
 $('#results').onkeydown=e=>{
   const buttons=[...$('#results').querySelectorAll('button')],index=buttons.indexOf(e.target);
@@ -699,7 +849,7 @@ $('#results').parentElement.addEventListener('focusout',e=>{
 });
 const modal=$('#modal');$('#modal>.close').onclick=()=>modal.close();modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
 function openModal(html){$('#modal-body').innerHTML=html;modal.showModal();}
-function sources(){openModal(`<div class="eyebrow">SERBIA CIV</div><h2>Atlas almanac</h2><p>Serbia Civ is an explorable, Civilization-inspired atlas. It draws on the MIT-licensed hex grid, terrain and city art, and City View components of <a href="https://karpathy.ai/usaciv/" target="_blank" rel="noreferrer">Andrej Karpathy’s USA Civ</a>. Each layer identifies its data source and geographic coverage.</p><p><a href="readme.html">Atlas guide and screenshots</a></p><h3>Where the data comes from</h3><p><a href="https://esa-worldcover.org/en/data-access">ESA WorldCover 2021 v200</a> classifies the surface from 10 m satellite observations. The map uses the most frequent class in each ten-by-ten block of source pixels. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p><p>Citizen figures use all eleven published occupation categories, including unknown occupations, from the <a href="https://data.stat.gov.rs/Home/Result/3104020803?languageCode=en-US">RZS 2022 census occupation table</a>. The 28 city seats cover the RZS reporting area. The <a href="https://www.stat.gov.rs/en-us/oblasti/registar-prostornih-jedinica-i-gis/administrativno-teritorijalna-podela-i-nstj-nivoi-1-2-3/">official administrative register</a> lists 29 cities including Priština, outside this census coverage.</p><p>The map also shows the seats of all 117 municipalities in the RZS reporting area. Seat coordinates come from GeoNames. Roads and railways at closer zooms are generalized Natural Earth 1:10m routes.</p><p>Additional settlements from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Municipal polygons from <a href="data/boundaries.geojson">geoBoundaries SRB ADM2, 2017</a>, © OpenStreetMap contributors, ODbL 1.0. Industry and municipal statistics link to their sources on each record.</p><div class="source-row"><a href="https://popis2022.stat.gov.rs/sr-Latn/popisni-podaci-eksel-tabele" target="_blank" rel="noreferrer">Republički zavod za statistiku — Census 2022</a><small>National total: 6,647,003 from the final 2022 census. All 28 city populations use the separate RZS 2022 annual-average estimates (release G20231179, Table 4). These describe administrative city areas including surrounding settlements; they are not census settlement counts.</small><a href="https://publikacije.stat.gov.rs/G2023/HtmlE/G20231179.html" target="_blank" rel="noreferrer">City estimates: RZS Table 4 ↗</a></div><div class="source-row"><a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth · public domain</a><small>1:10m country boundaries, rivers and seven city locations. Eighteen locations are curated approximations. The seats of Pančevo, Loznica and Prokuplje come from GeoNames.</small></div><div class="source-row"><a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noreferrer">Mapzen Terrain Tiles · open elevation data</a><small>Terrarium tiles at zoom 7. Each hex uses a single raster pixel at its center, approximately 0.9 km resolution here. Elevation is not a hex mean. Contains SRTM and other open terrain sources; see the linked dataset’s attribution.</small></div><div class="source-row"><a href="https://whc.unesco.org/en/statesparties/rs" target="_blank" rel="noreferrer">UNESCO World Heritage Centre</a><small>Component records link to their UNESCO property. Each designation appears on its place card.</small></div><div class="source-row"><a href="https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=en" target="_blank" rel="noreferrer">Eurostat · national accounts</a><small>GDP at current prices and real annual growth: nama_10_gdp. GDP per person: nama_10_pc. The advisor also includes inflation, labour force indicators and gross fixed capital formation. Serbia (RS), 2022–2025; 2024 and 2025 flagged provisional in this snapshot. Retrieved 11 December 2026. National figures are not allocated to cities or hexes.</small></div><h3>Municipal resources and growth</h3><p>The Explorer links the USA Civ scatter plot to RZS earnings and registered employment by residence, 2022–2025. Farm emblems use nine products from the <a href="https://popispoljoprivrede.stat.gov.rs/en-US/tabele/">2023 agricultural census</a>. The workplace lens links <a href="https://www.stat.gov.rs/en-US/vesti/20240719-dnevne-migracije">2022 census commuting tables</a> to the municipal map. The tourism lens uses RZS monthly registered stays and identifies which places have a verified visitor-origin breakdown. Natural wonders use the <a href="https://publikacije.stat.gov.rs/G2025/pdf/G20252058.pdf#page=291">RZS national parks table</a>. Each place card links its underlying source.</p><h3>How to read this world</h3><p>The grid uses 4 km radius hexes and a local equirectangular approximation. Terrain classes follow elevation thresholds. Terrain colours show the 2021 satellite classification. Game trees and city emblems are symbols. The Land cover lens shows the underlying classification and reports a sample when you select a point. No GDP, employment or resource yields have been invented.</p><p>${statusExplanation} The map traces the extent claimed by Serbia and marks the shared boundary with dashes. RZS did not conduct the 2022 census in Kosovo. ${statusSources}</p><p>On a touchscreen, drag with one finger to pan, pinch with two fingers to zoom, and tap a city or hex to inspect it. With a mouse, drag to pan and scroll to zoom. Press / to search or L to choose a lens. Terrain and your three recent lenses appear in the bottom dock. Choose Advisors for the Economy advisor, Explorer or place directory. Escape closes the open menu or place card.</p><small>Dataset assembled 11 December 2026 · <a href="vendor/LICENSE">Original code license</a></small>`);}
+function sources(){openModal(`<div class="eyebrow">SERBIA CIV</div><h2>Atlas almanac</h2><p>Serbia Civ is an explorable, Civilization-inspired atlas. It draws on the MIT-licensed hex grid, terrain and city art, and City View components of <a href="https://karpathy.ai/usaciv/" target="_blank" rel="noreferrer">Andrej Karpathy’s USA Civ</a>. Each layer identifies its data source and geographic coverage.</p><p><a href="readme.html">Atlas guide and screenshots</a></p><h3>Where the data comes from</h3><p>Inside cities uses Eurostat GISCO’s 2022 municipal outlines for Belgrade and Niš. © EuroGeographics for the administrative boundaries. <a href="https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units">GISCO reuse terms</a>. Novi Sad settlement counts come from the <a href="https://publikacije.stat.gov.rs/G2023/Pdf/G20234003.pdf#page=110">2022 RZS census</a>. Locations come from GeoNames (CC BY 4.0) and Wikidata (CC0).</p><p><a href="https://esa-worldcover.org/en/data-access">ESA WorldCover 2021 v200</a> classifies the surface from 10 m satellite observations. The map uses the most frequent class in each ten-by-ten block of source pixels. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p><p>Citizen figures use all eleven published occupation categories, including unknown occupations, from the <a href="https://data.stat.gov.rs/Home/Result/3104020803?languageCode=en-US">RZS 2022 census occupation table</a>. The 28 city seats cover the RZS reporting area. The <a href="https://www.stat.gov.rs/en-us/oblasti/registar-prostornih-jedinica-i-gis/administrativno-teritorijalna-podela-i-nstj-nivoi-1-2-3/">official administrative register</a> lists 29 cities including Priština, outside this census coverage.</p><p>The map also shows the seats of all 117 municipalities in the RZS reporting area. Seat coordinates come from GeoNames. Roads and railways at closer zooms are generalized Natural Earth 1:10m routes.</p><p>Additional settlements from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Municipal polygons from <a href="data/boundaries.geojson">geoBoundaries SRB ADM2, 2017</a>, © OpenStreetMap contributors, ODbL 1.0. Industry and municipal statistics link to their sources on each record.</p><div class="source-row"><a href="https://popis2022.stat.gov.rs/sr-Latn/popisni-podaci-eksel-tabele" target="_blank" rel="noreferrer">Republički zavod za statistiku — Census 2022</a><small>National total: 6,647,003 from the final 2022 census. All 28 city populations use the separate RZS 2022 annual-average estimates (release G20231179, Table 4). These describe administrative city areas including surrounding settlements; they are not census settlement counts.</small><a href="https://publikacije.stat.gov.rs/G2023/HtmlE/G20231179.html" target="_blank" rel="noreferrer">City estimates: RZS Table 4 ↗</a></div><div class="source-row"><a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth · public domain</a><small>1:10m country boundaries, rivers and seven city locations. Eighteen locations are curated approximations. The seats of Pančevo, Loznica and Prokuplje come from GeoNames.</small></div><div class="source-row"><a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noreferrer">Mapzen Terrain Tiles · open elevation data</a><small>Terrarium tiles at zoom 7. Each hex uses a single raster pixel at its center, approximately 0.9 km resolution here. Elevation is not a hex mean. Contains SRTM and other open terrain sources; see the linked dataset’s attribution.</small></div><div class="source-row"><a href="https://whc.unesco.org/en/statesparties/rs" target="_blank" rel="noreferrer">UNESCO World Heritage Centre</a><small>Component records link to their UNESCO property. Each designation appears on its place card.</small></div><div class="source-row"><a href="https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=en" target="_blank" rel="noreferrer">Eurostat · national accounts</a><small>GDP at current prices and real annual growth: nama_10_gdp. GDP per person: nama_10_pc. The advisor also includes inflation, labour force indicators and gross fixed capital formation. Serbia (RS), 2022–2025; 2024 and 2025 flagged provisional in this snapshot. Retrieved 11 December 2026. National figures are not allocated to cities or hexes.</small></div><h3>Municipal resources and growth</h3><p>The Explorer links the USA Civ scatter plot to RZS earnings and registered employment by residence, 2022–2025. Farm emblems use nine products from the <a href="https://popispoljoprivrede.stat.gov.rs/en-US/tabele/">2023 agricultural census</a>. The workplace lens links <a href="https://www.stat.gov.rs/en-US/vesti/20240719-dnevne-migracije">2022 census commuting tables</a> to the municipal map. The tourism lens uses RZS monthly registered stays and identifies which places have a verified visitor-origin breakdown. Natural wonders use the <a href="https://publikacije.stat.gov.rs/G2025/pdf/G20252058.pdf#page=291">RZS national parks table</a>. Each place card links its underlying source.</p><h3>How to read this world</h3><p>The grid uses 4 km radius hexes and a local equirectangular approximation. Terrain classes follow elevation thresholds. Terrain colours show the 2021 satellite classification. Game trees and city emblems are symbols. The Land cover lens shows the underlying classification and reports a sample when you select a point. No GDP, employment or resource yields have been invented.</p><p>${statusExplanation} The map traces the extent claimed by Serbia and marks the shared boundary with dashes. RZS did not conduct the 2022 census in Kosovo. ${statusSources}</p><p>On a touchscreen, drag with one finger to pan, pinch with two fingers to zoom, and tap a city or hex to inspect it. With a mouse, drag to pan and scroll to zoom. Press / to search or L to choose a lens. Terrain and your three recent lenses appear in the bottom dock. Choose Advisors for the Economy advisor, Explorer or place directory. Escape closes the open menu or place card.</p><small>Dataset assembled 11 December 2026 · <a href="vendor/LICENSE">Original code license</a></small>`);}
 $('#territory-key').onclick=()=>openModal('<div class="eyebrow">BOUNDARIES</div><h2>Kosovo i Metohija</h2><p>'+statusExplanation+'</p><p>The solid outer line follows the territory claimed by Serbia. The dashed line marks the disputed boundary. RZS municipal statistics cover the area surveyed in the 2022 census.</p><p>'+statusSources+'</p>');
 
 function explorer(){if(!data)return;openModal('<div class="eyebrow">SERBIA CIV</div><h2>Place directory</h2><p>Select a place to locate it on the map. City and town population figures cover the whole administrative area, including surrounding settlements. RZS annual-average estimates, 2022; these are not census counts.</p><label>Show <select id="explorer-type"><option value="centres">Cities and towns · population</option><option value="cities">Administrative cities only</option><option value="settlements">Settlement gazetteer</option><option value="profiles">Municipalities · employment</option><option value="plants">Power stations · mapped MW</option><option value="mines">Mines · commodity</option><option value="wonders">Cultural wonders</option><option value="farms">Agricultural resources</option><option value="parks">National parks</option></select></label> <label>Sort <select id="explorer-sort"><option value="pop">Population</option><option value="name">Name</option><option value="elevation">Elevation</option></select></label><div id="explorer-table"></div>');const render=()=>{const type=$('#explorer-type').value,sort=$('#explorer-sort').value,places=type==='centres'?[...data.centres,...kosovoCities]:[...data[type]];const primary=$('#explorer-sort option[value=pop]');primary.textContent=({plants:'Mapped output',mines:'Commodity',profiles:'Employment',cities:'Population',centres:'Population',settlements:'Gazetteer rank',wonders:'Designation',farms:'Resource',parks:'Designation'})[type];const elev=p=>{if(!Number.isFinite(p.lon))return null;const a=project(p.lon,p.lat);return data.cells[grid.cellAt(...a)]?.e||0;};places.sort(sort==='name'?(a,b)=>a.name.localeCompare(b.name):sort==='elevation'?(a,b)=>elev(b)-elev(a):(a,b)=>type==='mines'?(a.commodity||'').localeCompare(b.commodity||''):type==='farms'?a.label.localeCompare(b.label):type==='parks'?a.year-b.year:type==='wonders'?a.tag.localeCompare(b.tag):(b.employment||b.capacityMW||b.population||b.rank||0)-(a.employment||a.capacityMW||a.population||a.rank||0));$('#explorer-table').innerHTML=`<table><thead><tr><th>PLACE</th><th>${(type==='cities'||type==='centres')?'ESTIMATE · 2022':type==='profiles'?'EMPLOYMENT':type==='plants'?'OUTPUT · MW':type==='mines'?'COMMODITY':type==='farms'?'RESOURCE':type==='parks'?'DESIGNATED':'TYPE'}</th><th>HEX ELEV.</th></tr></thead><tbody>${places.map((p,i)=>`<tr><td><button data-place="${i}">${esc(p.name)}</button></td><td>${(type==='cities'||type==='centres')?(p.hasStatistics===false?'No data':fmt(p.population)):type==='profiles'?fmt(p.employment):type==='plants'?fmt(p.capacityMW):type==='mines'?esc(p.commodity||'Unspecified'):type==='farms'?esc(p.label):type==='parks'?esc(p.year):esc(p.tag||p.kind)}</td><td>${p.hasStatistics===false?'—':elev(p)==null?'—':fmt(elev(p))+' m'}</td></tr>`).join('')}</tbody></table>`;document.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{modal.close();selectPlace(places[Number(b.dataset.place)]);});};$('#explorer-type').onchange=render;$('#explorer-sort').onchange=render;render();}
@@ -735,7 +885,11 @@ const atlasMenu=createAtlasMenu({chooseLens:switchLens,showEconomy,showExplorer:
 window.addEventListener('keydown',e=>{if(e.key==='Escape' && !modal.open){if(growthExplorer){closeGrowthExplorer();return;}closeDetail();$('#results').hidden=true;}if(e.key==='/'&&!modal.open&&document.activeElement.tagName!=='INPUT'){e.preventDefault();(growthExplorer?$('#gx-search'):$('#search')).focus();}if(document.activeElement===canvas){if(e.key==='+'||e.key==='=')zoom(1.2);if(e.key==='-')zoom(1/1.2);const dir={ArrowLeft:[30,0],ArrowRight:[-30,0],ArrowUp:[0,30],ArrowDown:[0,-30]}[e.key];if(dir){e.preventDefault();cam.x+=dir[0];cam.y+=dir[1];requestDraw();}}});
 try{const [response,cover]=await Promise.all([fetch('data/atlas.json'),loadLandCover(project,requestDraw)]);landCover=cover;if(!response.ok)throw Error(`Data request failed (${response.status})`);data=await response.json();await loadLayers(data,project);
 const initial=new URLSearchParams(location.hash.slice(1));
-const [farms]=await Promise.all([loadFarmResources(data),loadEconomicGeography(data)]);
+const [farms,,localDetail]=await Promise.all([loadFarmResources(data),loadEconomicGeography(data),loadCityDetail(data,project)]);
+cityDetail=localDetail;
+const annualById=new Map(data.municipalEconomy.areas.map(a=>[a.id,a]));
+for(const p of data.profiles)if(p.localPath)p.annual=annualById.get(p.id);
+if(cityAreas.includes(initial.get('area')))localCity=initial.get('area');
 data.farms=farms;data.parks=naturalWonders;
 setGrowthPeriod(data,Number(initial.get('from')),Number(initial.get('to')));
 if(Object.hasOwn(farmCategories,initial.get('resource')))farmCategory=initial.get('resource');
@@ -771,7 +925,7 @@ atlasMenu.enable(data);
 $('#loading').remove();resize();const params=new URLSearchParams(location.hash.slice(1));
 const openLensMenu=params.get('menu')==='lenses';
 if(params.has('menu')){params.delete('menu');history.replaceState(null,'','#'+params);}
-setLens(Object.hasOwn(mapNotes,params.get('lens'))||Object.hasOwn(municipalLenses,params.get('lens'))?params.get('lens'):'terrain');const place=[...data.centres,...kosovoCities,...data.farms,...naturalWonders,...data.wonders,...data.settlements,...data.industry,...data.profiles].find(p=>params.has('place') && (normalize(p.name)===normalize(params.get('place'))||p.kind==='farm'&&normalize(p.municipality)===normalize(params.get('place')))&&(!params.get('kind')||p.kind===params.get('kind')));if(place){
+setLens(Object.hasOwn(mapNotes,params.get('lens'))||Object.hasOwn(municipalLenses,params.get('lens'))?params.get('lens'):'terrain');if(lens==='city-detail'){frameLocal();if(localCity==='Novi Sad' && params.get('grid')==='1km' && !params.has('place'))toggleGrid();}const place=[...data.centres,...kosovoCities,...data.farms,...naturalWonders,...data.wonders,...cityDetail.settlements,...data.settlements,...data.industry,...data.profiles].find(p=>params.has('place') && (normalize(p.name)===normalize(params.get('place'))||p.kind==='farm'&&normalize(p.municipality)===normalize(params.get('place')))&&(!params.get('kind')||p.kind===params.get('kind')));if(place){
   const municipality=municipalLenses[lens] && place.region;
   selectPlace(municipality || place);
 }if(params.get('advisor')==='explorer')openGrowthExplorer();else if(params.get('advisor')==='economy')showEconomy();else if(openLensMenu)atlasMenu.openCatalogue();window.addEventListener('resize',resize);

@@ -10,7 +10,8 @@ const groups=[
   ['People','g-people',[
     ['cities','Cities & towns','l-developed',['#c8cfa0','#9bab86','#678485']],
     ['population','Population','pop',['#dfd5ab','#b8a46c','#896b38']],
-    ['density','Population density','l-density']
+    ['density','Population density','l-density'],
+    ['city-detail','Inside cities','d-government-plaza',['#e3d5ab','#bdc69c','#85af98','#4a8d88']]
   ]],
   ['Economy','g-prosperity',[
     ['employment','Registered jobs','i-management'],['salary-growth','Net salary growth','l-income'],
@@ -178,5 +179,5 @@ export function createAtlasMenu({chooseLens,showEconomy,showExplorer,showDirecto
     }
   }
   function makeRoomForDetail(){if(media.matches){keyWanted=false;manualKey=false;showPanel(key,false);}}
-  return {setLens,enable,makeRoomForDetail,openCatalogue:()=>toggle(catalogue)};
+  return {setLens,enable,makeRoomForDetail,showKey:()=>{keyWanted=true;closeMenus();},openCatalogue:()=>toggle(catalogue)};
 }

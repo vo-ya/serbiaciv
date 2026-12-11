@@ -66,6 +66,12 @@ export function mountGrowthExplorer(panel,atlas,actions){
       summary.innerHTML='<strong>'+esc(p.name)+'</strong><small>Average monthly net pay · '+number.format(p.annual.net[i])+' → '+number.format(p.annual.net[j])+' RSD ('+changeLabel(p.metrics['salary-growth'])+')</small>'+
         '<small>Registered employed residents · '+number.format(p.annual.employed[i])+' → '+number.format(p.annual.employed[j])+' ('+changeLabel(p.metrics['employment-growth'])+')</small><button type="button" id="gx-city">Open City View</button>';
       get('#gx-city').onclick=()=>actions.city(p);
+      const city=actions.localCity(p);
+      if(city){
+        const button=document.createElement('button');button.type='button';
+        button.textContent=city==='Novi Sad'?'Explore census settlements':'Explore city municipalities';
+        button.onclick=()=>actions.inside(city);summary.append(button);
+      }
     }
   }
   function pick(id){

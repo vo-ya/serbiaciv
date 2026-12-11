@@ -195,3 +195,14 @@ main:has(#detail:not([hidden])) .map-label{display:none}
 @media (min-width: 701px) and (max-height: 500px) and (pointer: coarse) {
   #detail:has(.serbian-city) { top: auto; bottom: calc(58px + env(safe-area-inset-bottom)); }
 }
+
+.local-map .map-label,.local-map #territory-key{display:none}
+.local-map #map-key #legend-items small{display:block;width:100%;font-size:10px}
+.local-map #legend-items small a,.local-map #lens-controls small a{color:var(--hud-gold)}
+.local-map #detail .citizen-panel{margin:14px 0;padding:0}
+.local-map #detail .citizen-ranks{display:flex;flex-wrap:wrap}
+.local-map #detail .citizen-ranks button{padding:0}
+.local-map #detail .citizen-panel li{display:flex;align-items:center;gap:7px}
+.local-map #detail .citizen-panel li b{margin-left:auto}
+.local-map #detail .local-actions{line-height:1.9}
+#detail .local-link{display:block;margin-top:5px}
