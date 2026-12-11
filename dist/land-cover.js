@@ -1,3 +1,5 @@
+import {drawMappedSummit} from './usaciv/render/art/terrain.js';
+
 // All image bounds are WGS84. The atlas uses an affine equirectangular
 // projection, so each north-up tile maps to an axis-aligned rectangle.
 function pixelAt(tile,lon,lat) {
@@ -13,9 +15,11 @@ function loadImage(file) {
 }
 
 export async function loadLandCover(project,redraw) {
-  const response=await fetch('data/landcover.json');
-  if(!response.ok)throw new Error('Could not load land cover');
-  const meta=await response.json();
+  const [meta,art]=await Promise.all(['landcover.json','terrain-art.json'].map(async file=>{
+    const response=await fetch('data/'+file);
+    if(!response.ok)throw new Error('Could not load '+file);
+    return response.json();
+  }));
   const classes=new Map(meta.classes.map(item=>[item.code,item]));
   const colors=new Map(meta.classes.map(item=>[parseInt(item.color.slice(1),16),item]));
   function withPosition(tile) {
@@ -23,7 +27,13 @@ export async function loadLandCover(project,redraw) {
     return {...tile,x,y,w:right-x,h:bottom-y};
   }
   const overview=withPosition(meta.overview),tiles=meta.tiles.map(withPosition);
-  const [overviewImage,shade]=await Promise.all([loadImage(overview.image),loadImage('terrain-shade.png')]);
+  const context=withPosition(art.context);
+  const summits=art.summits.map(([lon,lat,elevation,cover,level])=>({
+    xy:project(lon,lat),elevation,wooded:cover===10,level
+  }));
+  const [overviewImage,terrainOverview,regionalRelief]=await Promise.all([
+    loadImage(overview.image),loadImage('terrain-shade.png'),loadImage(context.image)
+  ]);
   const cache=new Map();
   const scratch=document.createElement('canvas');
   scratch.width=scratch.height=1;
@@ -34,11 +44,16 @@ export async function loadLandCover(project,redraw) {
     const [r,g,b,a]=pick.getImageData(0,0,1,1).data;
     return a===255 ? colors.get(r*65536+g*256+b) : undefined;
   }
-  function getTile(tile) {
+  function entryFor(tile) {
     const existing=cache.get(tile);
     if(existing){cache.delete(tile);cache.set(tile,existing);return existing;}
-    const entry={bitmap:null,trees:[]};
+    const entry={trees:[]};
     cache.set(tile,entry);
+    if(cache.size>16)cache.delete(cache.keys().next().value);
+    return entry;
+  }
+  function loadCover(tile,entry) {
+    if(entry.ready)return entry.ready;
     entry.ready=loadImage(tile.image).then(img=>{
       entry.bitmap=img;
       // Sample on a stable lattice. A tree symbol needs tree cover at its
@@ -67,27 +82,44 @@ export async function loadLandCover(project,redraw) {
       // Keep the georeferenced overview visible if a detail tile cannot load.
       return null;
     });
-    if(cache.size>16)cache.delete(cache.keys().next().value);
-    return entry;
+    return entry.ready;
+  }
+  function loadTerrain(tile,entry) {
+    if(entry.artReady)return;
+    const name=tile.image.split('/').pop().replace('.png','.webp');
+    entry.artReady=loadImage(art.tileDirectory+'/'+name).then(img=>{
+      entry.art=img;
+      redraw();
+    }).catch(()=>null);
+  }
+  function paintContext(ctx) {
+    ctx.drawImage(regionalRelief,context.x,context.y,context.w,context.h);
   }
   function paint(ctx,view,terrain,drawTree) {
     ctx.save();
     ctx.imageSmoothingEnabled=true;
-    ctx.drawImage(overviewImage,overview.x,overview.y,overview.w,overview.h);
+    ctx.drawImage(terrain?terrainOverview:overviewImage,overview.x,overview.y,overview.w,overview.h);
     const visible=[];
     if(view.scale>=4){
-      ctx.imageSmoothingEnabled=false;
+      ctx.imageSmoothingEnabled=terrain;
       for(const t of tiles){
         if(t.x>view.right||t.x+t.w<view.left||t.y>view.bottom||t.y+t.h<view.top)continue;
-        const entry=getTile(t);
-        if(entry.bitmap){ctx.drawImage(entry.bitmap,t.x,t.y,t.w,t.h);visible.push(entry);}
+        const entry=entryFor(t);
+        if(terrain)loadTerrain(t,entry);
+        if(!terrain||view.scale>=7)loadCover(t,entry);
+        const bitmap=terrain?entry.art:entry.bitmap;
+        if(bitmap)ctx.drawImage(bitmap,t.x,t.y,t.w,t.h);
+        if(terrain&&view.scale>=7)visible.push(entry);
       }
     }
+    for(const entry of visible)for(const [x,y,v] of entry.trees){
+      if(x>=view.left-2&&x<=view.right+2&&y>=view.top-2&&y<=view.bottom+2)drawTree(ctx,x,y,view.scale,v);
+    }
     if(terrain){
-      ctx.imageSmoothingEnabled=true;
-      ctx.drawImage(shade,overview.x,overview.y,overview.w,overview.h);
-      if(view.scale>=7)for(const entry of visible)for(const [x,y,v] of entry.trees){
-        if(x>=view.left-2&&x<=view.right+2&&y>=view.top-2&&y<=view.bottom+2)drawTree(ctx,x,y,view.scale,v);
+      const level=view.scale<2.8?0:view.scale<6?1:2;
+      for(const {xy:[x,y],elevation,wooded,level:rank} of summits){
+        if(rank>level||x<view.left-10||x>view.right+10||y<view.top-10||y>view.bottom+10)continue;
+        drawMappedSummit(ctx,x,y,view.scale,wooded,elevation);
       }
     }
     ctx.restore();
@@ -95,9 +127,9 @@ export async function loadLandCover(project,redraw) {
   async function classAt(lon,lat) {
     const tile=tiles.find(t=>pixelAt(t,lon,lat));
     if(!tile)return null;
-    const image=await getTile(tile).ready;
+    const image=await loadCover(tile,entryFor(tile));
     if(!image)return null;
     return sample(image,...pixelAt(tile,lon,lat)) ?? null;
   }
-  return {meta,classes,paint,classAt};
+  return {meta,classes,terrainColors:art.colors,paint,paintContext,classAt};
 }

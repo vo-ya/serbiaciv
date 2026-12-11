@@ -55,6 +55,7 @@ function draw(){
  const r=grid.R, detail=mapDetail(r*cam.s);
  const view={left:-cam.x/cam.s,top:-cam.y/cam.s,right:(W-cam.x)/cam.s,bottom:(H-cam.y)/cam.s,scale:cam.s};
  const mappedCover=['terrain','cities','landcover','heritage','industry'].includes(lens);
+ if(mappedCover && lens!=='landcover')landCover.paintContext(ctx);
  if(data.adriatic){pathGeo(data.adriatic);ctx.fillStyle='#afccd0';ctx.fill();}
  if(mappedCover)landCover.paint(ctx,view,lens!=='landcover',drawMappedTree);
  for(let i=0;i<data.cells.length;i++){
@@ -396,7 +397,7 @@ canvas.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const r=canvas.get
 $('#zoom-in').onclick=()=>zoom(1.3);$('#zoom-out').onclick=()=>zoom(1/1.3);$('#reset').onclick=()=>{selectedLocation=null;coverFocus=null;selectedRegion=null;cityFocus=null;$('#detail').hidden=true;selected=-1;history.replaceState(null,'','#lens='+lens);reset();};
 const mapNotes = {
   landcover:'Select a point for its 2021 satellite land cover and the mix across its hex.',
-  terrain:'Measured land cover and relief. Select a city for its districts or a patch of land for its cover.', elevation:'Height above sea level at each hex centre.',
+  terrain:'Ridges are shaded from the northwest. Zoom in for woodland and 200 m elevation contours.', elevation:'Height above sea level at each hex centre.',
   cities:'Explore city and town seats. Zoom in for more names or search for any place.', industry:'Explore power stations and mineral resources.',
   heritage:'UNESCO properties and their mapped locations.', population:'Circle area represents the 2022 population of each city or municipality.'
 };
@@ -404,7 +405,8 @@ function coverLegend(){
   const codes=lens==='landcover'?[10,30,40,50,80,20,60,90,100]:[10,30,40,50,80];
   return codes.map(code=>{
     const item=landCover.classes.get(code);
-    return '<span><i style="background:'+item.color+'"></i>'+esc(item.name)+'</span>';
+    const color=lens==='landcover'?item.color:landCover.terrainColors[code];
+    return '<span><i style="background:'+color+'"></i>'+esc(item.name)+'</span>';
   }).join('');
 }
 function setLens(l){

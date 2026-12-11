@@ -2393,3 +2393,14 @@ export function drawMappedTree(ctx,x,y,scale,variant) {
   const tree=getSprite('mapped-tree:'+v,pixels,spec.box,(g,p)=>spec.paint(g,p,v,style));
   drawSprite(ctx,tree,x,y,size);
 }
+
+// Local DEM maxima anchor the same mountain artwork used in the source atlas.
+export function drawMappedSummit(ctx,x,y,scale,wooded,elevation) {
+  const size=Math.min(8.4, (19+Math.min(6,elevation/360))/scale);
+  const style=wooded?'green':'rock';
+  const key=elevation%9;
+  const spec=SPRITES.mtn;
+  const pixels=bucketPx(deviceScale(ctx)*size,{min:8,max:96});
+  const symbol=getSprite('mapped-summit:'+style+':'+key,pixels,spec.box,(g,p)=>spec.paint(g,p,key,style));
+  drawSprite(ctx,symbol,x,y,size);
+}
