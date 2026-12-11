@@ -135,3 +135,7 @@ main:has(.detail:not([hidden]) .serbian-city) .tools > .lens-picker { display: f
 .legend #route-key[hidden], #route-key [hidden] { display: none; }
 #route-key span::before { content: ''; width: 16px; height: 3px; border: 1px solid #75694e; background: #f2dfae; }
 #route-key .rail-key::before { border-color: #48483e; background: repeating-linear-gradient(90deg,#ded7c3 0 3px,#48483e 3px 6px); }
+
+#territory-key { display: flex; pointer-events: auto; align-items: center; gap: 6px; margin: 5px 0 8px; padding: 3px 6px; color: #4e4436; border: 1px solid #aeaa92; border-radius: 3px; background: #faf6e9f2; font-size: 11px; }
+#territory-key[hidden] { display: none; }
+#territory-key::before { content: ''; width: 20px; border-top: 2px dashed #745335; }
