@@ -7,8 +7,8 @@ export async function loadLayers(atlas, project) {
     if (!response.ok) throw new Error('Could not load ' + file);
     return response.json();
   }
-  const [settlements, industry, heritage, municipalities, boundaries, meta, occupations] = await Promise.all(
-    ['settlements.json','industry.json','heritage.json','municipalities.json','boundaries.geojson','municipalities-meta.json','occupations.json'].map(read)
+  const [settlements, industry, heritage, municipalities, boundaries, meta, occupations, seats] = await Promise.all(
+    ['settlements.json','industry.json','heritage.json','municipalities.json','boundaries.geojson','municipalities-meta.json','occupations.json','municipal-seats.json'].map(read)
   );
   const stats = new Map();
   for (const row of municipalities) {
@@ -39,7 +39,18 @@ export async function loadLayers(atlas, project) {
     if (match) return match;
     return {...row,kind:'local-unit',tag:'City municipality'};
   });
-  Object.assign(atlas,{plants:industry.filter(p=>p.kind==="plant"),mines:industry.filter(p=>p.kind==="mine"),settlements,industry,wonders:heritage,provinces,profiles,nationalJobs:meta.national});
+  const regionsById = new Map(provinces.map(p=>[p.id,p]));
+  const towns = seats.map(seat => {
+    const region = regionsById.get(seat.regionId);
+    if (!region) throw new Error('Missing municipal boundary for '+seat.name);
+    return {...seat, kind:'town', tag:'Municipal seat', population:region.population,
+      url:'https://www.geonames.org/'+seat.id+'/', region};
+  });
+  const centres = [...(atlas.cities || []), ...towns].sort((a,b)=>b.population-a.population);
+  const townIds = new Set(towns.map(p=>p.id));
+  const otherSettlements = settlements.filter(s=>!townIds.has(s.id) &&
+    !atlas.cities?.some(c=>key(c.name)===key(s.name) && Math.hypot(c.lon-s.lon,c.lat-s.lat)<.1));
+  Object.assign(atlas,{centres,towns,otherSettlements,plants:industry.filter(p=>p.kind==="plant"),mines:industry.filter(p=>p.kind==="mine"),settlements,industry,wonders:heritage,provinces,profiles,nationalJobs:meta.national});
 }
 
 export function drawProvinces(ctx, provinces, scale, lens, selectedRegion) {

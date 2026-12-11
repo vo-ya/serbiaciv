@@ -1,0 +1,1055 @@
+[
+  {
+    "name": "Ada",
+    "regionId": "rzs-name-ada",
+    "id": "793171",
+    "gazetteerName": "Ada",
+    "featureCode": "PPLA3",
+    "lat": 45.8025,
+    "lon": 20.12583
+  },
+  {
+    "name": "Aleksandrovac",
+    "regionId": "rzs-name-aleksandrovac",
+    "id": "793142",
+    "gazetteerName": "Aleksandrovac",
+    "featureCode": "PPLA3",
+    "lat": 43.45861,
+    "lon": 21.0525
+  },
+  {
+    "name": "Aleksinac",
+    "regionId": "rzs-name-aleksinac",
+    "id": "793138",
+    "gazetteerName": "Aleksinac",
+    "featureCode": "PPLA3",
+    "lat": 43.54167,
+    "lon": 21.70778
+  },
+  {
+    "name": "Alibunar",
+    "regionId": "rzs-name-alibunar",
+    "id": "793134",
+    "gazetteerName": "Alibunar",
+    "featureCode": "PPLA3",
+    "lat": 45.08083,
+    "lon": 20.96583
+  },
+  {
+    "name": "Apatin",
+    "regionId": "rzs-name-apatin",
+    "id": "3204793",
+    "gazetteerName": "Apatin",
+    "featureCode": "PPLA3",
+    "lat": 45.6726,
+    "lon": 18.978
+  },
+  {
+    "name": "Aranđelovac",
+    "regionId": "rzs-name-aranelovac",
+    "id": "793111",
+    "gazetteerName": "Aranđelovac",
+    "featureCode": "PPLA3",
+    "lat": 44.30694,
+    "lon": 20.56
+  },
+  {
+    "name": "Arilje",
+    "regionId": "rzs-name-arilje",
+    "id": "793093",
+    "gazetteerName": "Arilje",
+    "featureCode": "PPLA3",
+    "lat": 43.75306,
+    "lon": 20.09556
+  },
+  {
+    "name": "Babušnica",
+    "regionId": "rzs-name-babusnica",
+    "id": "793034",
+    "gazetteerName": "Babušnica",
+    "featureCode": "PPL",
+    "lat": 43.06412,
+    "lon": 22.41383
+  },
+  {
+    "name": "Bajina Bašta",
+    "regionId": "rzs-name-bajina-basta",
+    "id": "3204623",
+    "gazetteerName": "Bajina Bašta",
+    "featureCode": "PPLA3",
+    "lat": 43.97083,
+    "lon": 19.5675
+  },
+  {
+    "name": "Batočina",
+    "regionId": "rzs-name-batocina",
+    "id": "792830",
+    "gazetteerName": "Batočina",
+    "featureCode": "PPLA3",
+    "lat": 44.15361,
+    "lon": 21.08167
+  },
+  {
+    "name": "Bač",
+    "regionId": "rzs-name-bac",
+    "id": "3204692",
+    "gazetteerName": "Bač",
+    "featureCode": "PPLA3",
+    "lat": 45.39194,
+    "lon": 19.23667
+  },
+  {
+    "name": "Bačka Palanka",
+    "regionId": "rzs-name-backa-palanka",
+    "id": "3204674",
+    "gazetteerName": "Bačka Palanka",
+    "featureCode": "PPLA3",
+    "lat": 45.24966,
+    "lon": 19.39664
+  },
+  {
+    "name": "Bačka Topola",
+    "regionId": "rzs-name-backa-topola",
+    "id": "3204672",
+    "gazetteerName": "Bačka Topola",
+    "featureCode": "PPLA3",
+    "lat": 45.81516,
+    "lon": 19.6318
+  },
+  {
+    "name": "Bački Petrovac",
+    "regionId": "rzs-name-backi-petrovac",
+    "id": "3204665",
+    "gazetteerName": "Bački Petrovac",
+    "featureCode": "PPLA3",
+    "lat": 45.36056,
+    "lon": 19.59167
+  },
+  {
+    "name": "Bela Crkva",
+    "regionId": "rzs-name-bela-crkva",
+    "id": "792794",
+    "gazetteerName": "Bela Crkva",
+    "featureCode": "PPLA3",
+    "lat": 44.8975,
+    "lon": 21.41722
+  },
+  {
+    "name": "Bela Palanka",
+    "regionId": "rzs-name-bela-palanka",
+    "id": "792784",
+    "gazetteerName": "Bela Palanka",
+    "featureCode": "PPLA3",
+    "lat": 43.21833,
+    "lon": 22.31111
+  },
+  {
+    "name": "Beočin",
+    "regionId": "rzs-name-beocin",
+    "id": "3204289",
+    "gazetteerName": "Beočin",
+    "featureCode": "PPLA3",
+    "lat": 45.20829,
+    "lon": 19.72063
+  },
+  {
+    "name": "Bečej",
+    "regionId": "rzs-name-becej",
+    "id": "792814",
+    "gazetteerName": "Bečej",
+    "featureCode": "PPLA3",
+    "lat": 45.61632,
+    "lon": 20.03331
+  },
+  {
+    "name": "Blace",
+    "regionId": "rzs-name-blace",
+    "id": "792564",
+    "gazetteerName": "Blace",
+    "featureCode": "PPLA3",
+    "lat": 43.29528,
+    "lon": 21.28583
+  },
+  {
+    "name": "Bogatić",
+    "regionId": "rzs-name-bogatic",
+    "id": "3203840",
+    "gazetteerName": "Bogatić",
+    "featureCode": "PPLA3",
+    "lat": 44.8375,
+    "lon": 19.48056
+  },
+  {
+    "name": "Bojnik",
+    "regionId": "rzs-name-bojnik",
+    "id": "792481",
+    "gazetteerName": "Bojnik",
+    "featureCode": "PPLA3",
+    "lat": 43.01224,
+    "lon": 21.721
+  },
+  {
+    "name": "Boljevac",
+    "regionId": "rzs-name-boljevac",
+    "id": "792470",
+    "gazetteerName": "Boljevac",
+    "featureCode": "PPLA3",
+    "lat": 43.83028,
+    "lon": 21.95306
+  },
+  {
+    "name": "Bosilegrad",
+    "regionId": "rzs-name-bosilegrad",
+    "id": "792421",
+    "gazetteerName": "Bosilegrad",
+    "featureCode": "PPLA3",
+    "lat": 42.5011,
+    "lon": 22.47238
+  },
+  {
+    "name": "Brus",
+    "regionId": "rzs-name-brus",
+    "id": "792241",
+    "gazetteerName": "Brus",
+    "featureCode": "PPL",
+    "lat": 43.3846,
+    "lon": 21.02888
+  },
+  {
+    "name": "Bujanovac",
+    "regionId": "rzs-name-bujanovac",
+    "id": "792173",
+    "gazetteerName": "Bujanovac",
+    "featureCode": "PPLA3",
+    "lat": 42.45917,
+    "lon": 21.76667
+  },
+  {
+    "name": "Crna Trava",
+    "regionId": "rzs-name-crna-trava",
+    "id": "791840",
+    "gazetteerName": "Crna Trava",
+    "featureCode": "PPLA3",
+    "lat": 42.80988,
+    "lon": 22.29881
+  },
+  {
+    "name": "Despotovac",
+    "regionId": "rzs-name-despotovac",
+    "id": "791516",
+    "gazetteerName": "Despotovac",
+    "featureCode": "PPLA3",
+    "lat": 44.0925,
+    "lon": 21.44694
+  },
+  {
+    "name": "Dimitrovgrad",
+    "regionId": "rzs-name-dimitrovgrad",
+    "id": "791487",
+    "gazetteerName": "Dimitrovgrad",
+    "featureCode": "PPLA3",
+    "lat": 43.01417,
+    "lon": 22.77556
+  },
+  {
+    "name": "Doljevac",
+    "regionId": "rzs-name-doljevac",
+    "id": "791373",
+    "gazetteerName": "Doljevac",
+    "featureCode": "PPLA3",
+    "lat": 43.19817,
+    "lon": 21.83258
+  },
+  {
+    "name": "Gadžin Han",
+    "regionId": "rzs-name-gadzin-han",
+    "id": "790795",
+    "gazetteerName": "Gadžin Han",
+    "featureCode": "PPLA3",
+    "lat": 43.22278,
+    "lon": 22.03194
+  },
+  {
+    "name": "Golubac",
+    "regionId": "rzs-name-golubac",
+    "id": "790560",
+    "gazetteerName": "Golubac",
+    "featureCode": "PPLA3",
+    "lat": 44.65296,
+    "lon": 21.63199
+  },
+  {
+    "name": "Gornji Milanovac",
+    "regionId": "rzs-name-gornji-milanovac",
+    "id": "790367",
+    "gazetteerName": "Gornji Milanovac",
+    "featureCode": "PPLA3",
+    "lat": 44.02603,
+    "lon": 20.46152
+  },
+  {
+    "name": "Inđija",
+    "regionId": "rzs-name-inija",
+    "id": "790015",
+    "gazetteerName": "Inđija",
+    "featureCode": "PPL",
+    "lat": 45.04816,
+    "lon": 20.08165
+  },
+  {
+    "name": "Irig",
+    "regionId": "rzs-name-irig",
+    "id": "3199103",
+    "gazetteerName": "Irig",
+    "featureCode": "PPLA3",
+    "lat": 45.10111,
+    "lon": 19.85833
+  },
+  {
+    "name": "Ivanjica",
+    "regionId": "rzs-name-ivanjica",
+    "id": "789988",
+    "gazetteerName": "Ivanjica",
+    "featureCode": "PPLA3",
+    "lat": 43.58028,
+    "lon": 20.23111
+  },
+  {
+    "name": "Kanjiža",
+    "regionId": "rzs-name-kanjiza",
+    "id": "789600",
+    "gazetteerName": "Kanjiža",
+    "featureCode": "PPLA3",
+    "lat": 46.06667,
+    "lon": 20.05
+  },
+  {
+    "name": "Kladovo",
+    "regionId": "rzs-name-kladovo",
+    "id": "789485",
+    "gazetteerName": "Kladovo",
+    "featureCode": "PPLA3",
+    "lat": 44.61147,
+    "lon": 22.60955
+  },
+  {
+    "name": "Knić",
+    "regionId": "rzs-name-knic",
+    "id": "862831",
+    "gazetteerName": "Knić",
+    "featureCode": "PPLA3",
+    "lat": 43.92694,
+    "lon": 20.71889
+  },
+  {
+    "name": "Knjaževac",
+    "regionId": "rzs-name-knjazevac",
+    "id": "6619277",
+    "gazetteerName": "Knjazevac",
+    "featureCode": "PPLA3",
+    "lat": 43.56634,
+    "lon": 22.25701
+  },
+  {
+    "name": "Koceljeva",
+    "regionId": "rzs-name-koceljeva",
+    "id": "3197946",
+    "gazetteerName": "Koceljeva",
+    "featureCode": "PPLA3",
+    "lat": 44.47361,
+    "lon": 19.81167
+  },
+  {
+    "name": "Kosjerić",
+    "regionId": "rzs-name-kosjeric",
+    "id": "3197622",
+    "gazetteerName": "Kosjerić",
+    "featureCode": "PPLA3",
+    "lat": 43.99611,
+    "lon": 19.90694
+  },
+  {
+    "name": "Kovačica",
+    "regionId": "rzs-name-kovacica",
+    "id": "789178",
+    "gazetteerName": "Kovačica",
+    "featureCode": "PPLA3",
+    "lat": 45.11167,
+    "lon": 20.62139
+  },
+  {
+    "name": "Kovin",
+    "regionId": "rzs-name-kovin",
+    "id": "789168",
+    "gazetteerName": "Kovin",
+    "featureCode": "PPLA3",
+    "lat": 44.7475,
+    "lon": 20.97611
+  },
+  {
+    "name": "Krupanj",
+    "regionId": "rzs-name-krupanj",
+    "id": "3197111",
+    "gazetteerName": "Krupanj",
+    "featureCode": "PPLA3",
+    "lat": 44.36556,
+    "lon": 19.36194
+  },
+  {
+    "name": "Kula",
+    "regionId": "rzs-name-kula",
+    "id": "3196973",
+    "gazetteerName": "Kula",
+    "featureCode": "PPLA3",
+    "lat": 45.60889,
+    "lon": 19.52639
+  },
+  {
+    "name": "Kuršumlija",
+    "regionId": "rzs-name-kursumlija",
+    "id": "788852",
+    "gazetteerName": "Kuršumlija",
+    "featureCode": "PPLA3",
+    "lat": 43.13826,
+    "lon": 21.27339
+  },
+  {
+    "name": "Kučevo",
+    "regionId": "rzs-name-kucevo",
+    "id": "788937",
+    "gazetteerName": "Kučevo",
+    "featureCode": "PPLA3",
+    "lat": 44.4775,
+    "lon": 21.67
+  },
+  {
+    "name": "Lajkovac",
+    "regionId": "rzs-name-lajkovac",
+    "id": "788812",
+    "gazetteerName": "Lajkovac",
+    "featureCode": "PPLA3",
+    "lat": 44.36944,
+    "lon": 20.16528
+  },
+  {
+    "name": "Lapovo",
+    "regionId": "rzs-name-lapovo",
+    "id": "788792",
+    "gazetteerName": "Lapovo",
+    "featureCode": "PPLA3",
+    "lat": 44.18424,
+    "lon": 21.09727
+  },
+  {
+    "name": "Lebane",
+    "regionId": "rzs-name-lebane",
+    "id": "788762",
+    "gazetteerName": "Lebane",
+    "featureCode": "PPLA3",
+    "lat": 42.92389,
+    "lon": 21.7375
+  },
+  {
+    "name": "Ljig",
+    "regionId": "rzs-name-ljig",
+    "id": "788584",
+    "gazetteerName": "Ljig",
+    "featureCode": "PPLA3",
+    "lat": 44.23007,
+    "lon": 20.23819
+  },
+  {
+    "name": "Ljubovija",
+    "regionId": "rzs-name-ljubovija",
+    "id": "3196331",
+    "gazetteerName": "Ljubovija",
+    "featureCode": "PPLA3",
+    "lat": 44.18944,
+    "lon": 19.37667
+  },
+  {
+    "name": "Lučani",
+    "regionId": "rzs-name-lucani",
+    "id": "788452",
+    "gazetteerName": "Lučani",
+    "featureCode": "PPLA3",
+    "lat": 43.86083,
+    "lon": 20.13806
+  },
+  {
+    "name": "Majdanpek",
+    "regionId": "rzs-name-majdanpek",
+    "id": "788357",
+    "gazetteerName": "Majdanpek",
+    "featureCode": "PPLA3",
+    "lat": 44.42771,
+    "lon": 21.94596
+  },
+  {
+    "name": "Mali Iđoš",
+    "regionId": "rzs-name-mali-ios",
+    "id": "3195707",
+    "gazetteerName": "Mali Iđoš",
+    "featureCode": "PPLA3",
+    "lat": 45.70833,
+    "lon": 19.66528
+  },
+  {
+    "name": "Mali Zvornik",
+    "regionId": "rzs-name-mali-zvornik",
+    "id": "3195591",
+    "gazetteerName": "Mali Zvornik",
+    "featureCode": "PPLA3",
+    "lat": 44.37344,
+    "lon": 19.10651
+  },
+  {
+    "name": "Malo Crniće",
+    "regionId": "rzs-name-malo-crnice",
+    "id": "788218",
+    "gazetteerName": "Malo Crniće",
+    "featureCode": "PPLA3",
+    "lat": 44.55611,
+    "lon": 21.28556
+  },
+  {
+    "name": "Medveđa",
+    "regionId": "rzs-name-medvea",
+    "id": "788057",
+    "gazetteerName": "Medveđa",
+    "featureCode": "PPLA3",
+    "lat": 42.84306,
+    "lon": 21.58333
+  },
+  {
+    "name": "Merošina",
+    "regionId": "rzs-name-merosina",
+    "id": "788026",
+    "gazetteerName": "Merošina",
+    "featureCode": "PPLA3",
+    "lat": 43.28358,
+    "lon": 21.7204
+  },
+  {
+    "name": "Mionica",
+    "regionId": "rzs-name-mionica",
+    "id": "787935",
+    "gazetteerName": "Mionica",
+    "featureCode": "PPLA3",
+    "lat": 44.25194,
+    "lon": 20.08167
+  },
+  {
+    "name": "Negotin",
+    "regionId": "rzs-name-negotin",
+    "id": "787718",
+    "gazetteerName": "Negotin",
+    "featureCode": "PPLA3",
+    "lat": 44.22639,
+    "lon": 22.53083
+  },
+  {
+    "name": "Nova Crnja",
+    "regionId": "rzs-name-nova-crnja",
+    "id": "787621",
+    "gazetteerName": "Nova Crnja",
+    "featureCode": "PPLA3",
+    "lat": 45.66833,
+    "lon": 20.605
+  },
+  {
+    "name": "Nova Varoš",
+    "regionId": "rzs-name-nova-varos",
+    "id": "3194407",
+    "gazetteerName": "Nova Varoš",
+    "featureCode": "PPLA3",
+    "lat": 43.46056,
+    "lon": 19.81139
+  },
+  {
+    "name": "Novi Bečej",
+    "regionId": "rzs-name-novi-becej",
+    "id": "787610",
+    "gazetteerName": "Novi Bečej",
+    "featureCode": "PPLA3",
+    "lat": 45.59861,
+    "lon": 20.13556
+  },
+  {
+    "name": "Novi Kneževac",
+    "regionId": "rzs-name-novi-knezevac",
+    "id": "787600",
+    "gazetteerName": "Novi Kneževac",
+    "featureCode": "PPLA3",
+    "lat": 46.05,
+    "lon": 20.1
+  },
+  {
+    "name": "Odžaci",
+    "regionId": "rzs-name-odzaci",
+    "id": "3194209",
+    "gazetteerName": "Odžaci",
+    "featureCode": "PPLA3",
+    "lat": 45.50667,
+    "lon": 19.26111
+  },
+  {
+    "name": "Opovo",
+    "regionId": "rzs-name-opovo",
+    "id": "787461",
+    "gazetteerName": "Opovo",
+    "featureCode": "PPLA3",
+    "lat": 45.05222,
+    "lon": 20.43028
+  },
+  {
+    "name": "Osečina",
+    "regionId": "rzs-name-osecina",
+    "id": "3193944",
+    "gazetteerName": "Osečina",
+    "featureCode": "PPLA3",
+    "lat": 44.37306,
+    "lon": 19.60139
+  },
+  {
+    "name": "Paraćin",
+    "regionId": "rzs-name-paracin",
+    "id": "787215",
+    "gazetteerName": "Paraćin",
+    "featureCode": "PPLA3",
+    "lat": 43.86083,
+    "lon": 21.40778
+  },
+  {
+    "name": "Petrovac na Mlavi",
+    "regionId": "rzs-name-petrovac-na-mlavi",
+    "id": "787078",
+    "gazetteerName": "Petrovac",
+    "featureCode": "PPLA3",
+    "lat": 44.37694,
+    "lon": 21.41917
+  },
+  {
+    "name": "Pećinci",
+    "regionId": "rzs-name-pecinci",
+    "id": "3193540",
+    "gazetteerName": "Pećinci",
+    "featureCode": "PPLA3",
+    "lat": 44.90889,
+    "lon": 19.96639
+  },
+  {
+    "name": "Plandište",
+    "regionId": "rzs-name-plandiste",
+    "id": "787032",
+    "gazetteerName": "Plandište",
+    "featureCode": "PPLA3",
+    "lat": 45.22722,
+    "lon": 21.12167
+  },
+  {
+    "name": "Požega",
+    "regionId": "rzs-name-pozega",
+    "id": "786824",
+    "gazetteerName": "Požega",
+    "featureCode": "PPLA3",
+    "lat": 43.84889,
+    "lon": 20.03632
+  },
+  {
+    "name": "Preševo",
+    "regionId": "rzs-name-presevo",
+    "id": "786772",
+    "gazetteerName": "Preševo",
+    "featureCode": "PPLA3",
+    "lat": 42.30917,
+    "lon": 21.64917
+  },
+  {
+    "name": "Priboj",
+    "regionId": "rzs-name-priboj",
+    "id": "3192450",
+    "gazetteerName": "Priboj",
+    "featureCode": "PPLA3",
+    "lat": 43.58306,
+    "lon": 19.52519
+  },
+  {
+    "name": "Prijepolje",
+    "regionId": "rzs-name-prijepolje",
+    "id": "3192404",
+    "gazetteerName": "Prijepolje",
+    "featureCode": "PPLA3",
+    "lat": 43.38996,
+    "lon": 19.6487
+  },
+  {
+    "name": "Rača",
+    "regionId": "rzs-name-raca",
+    "id": "786624",
+    "gazetteerName": "Rača",
+    "featureCode": "PPLA3",
+    "lat": 44.22712,
+    "lon": 20.97754
+  },
+  {
+    "name": "Raška",
+    "regionId": "rzs-name-raska",
+    "id": "793790",
+    "gazetteerName": "Raška",
+    "featureCode": "PPLA3",
+    "lat": 43.28722,
+    "lon": 20.61528
+  },
+  {
+    "name": "Ražanj",
+    "regionId": "rzs-name-razanj",
+    "id": "786390",
+    "gazetteerName": "Ražanj",
+    "featureCode": "PPLA3",
+    "lat": 43.67222,
+    "lon": 21.54944
+  },
+  {
+    "name": "Rekovac",
+    "regionId": "rzs-name-rekovac",
+    "id": "786358",
+    "gazetteerName": "Rekovac",
+    "featureCode": "PPLA3",
+    "lat": 43.863,
+    "lon": 21.09345
+  },
+  {
+    "name": "Ruma",
+    "regionId": "rzs-name-ruma",
+    "id": "3191429",
+    "gazetteerName": "Ruma",
+    "featureCode": "PPLA3",
+    "lat": 45.00806,
+    "lon": 19.82222
+  },
+  {
+    "name": "Senta",
+    "regionId": "rzs-name-senta",
+    "id": "785965",
+    "gazetteerName": "Senta",
+    "featureCode": "PPLA3",
+    "lat": 45.9275,
+    "lon": 20.07722
+  },
+  {
+    "name": "Sečanj",
+    "regionId": "rzs-name-secanj",
+    "id": "786035",
+    "gazetteerName": "Sečanj",
+    "featureCode": "PPLA3",
+    "lat": 45.36667,
+    "lon": 20.77222
+  },
+  {
+    "name": "Sjenica",
+    "regionId": "rzs-name-sjenica",
+    "id": "3190776",
+    "gazetteerName": "Sjenica",
+    "featureCode": "PPLA3",
+    "lat": 43.27306,
+    "lon": 19.99944
+  },
+  {
+    "name": "Smederevska Palanka",
+    "regionId": "rzs-name-smederevska-palanka",
+    "id": "785753",
+    "gazetteerName": "Smederevska Palanka",
+    "featureCode": "PPLA3",
+    "lat": 44.36548,
+    "lon": 20.95885
+  },
+  {
+    "name": "Sokobanja",
+    "regionId": "rzs-name-sokobanja",
+    "id": "785704",
+    "gazetteerName": "Soko Banja",
+    "featureCode": "PPLA3",
+    "lat": 43.64333,
+    "lon": 21.87111
+  },
+  {
+    "name": "Srbobran",
+    "regionId": "rzs-name-srbobran",
+    "id": "3190169",
+    "gazetteerName": "Srbobran",
+    "featureCode": "PPLA3",
+    "lat": 45.55389,
+    "lon": 19.80278
+  },
+  {
+    "name": "Sremski Karlovci",
+    "regionId": "rzs-name-sremski-karlovci",
+    "id": "3190101",
+    "gazetteerName": "Sremski Karlovci",
+    "featureCode": "PPLA3",
+    "lat": 45.20285,
+    "lon": 19.93373
+  },
+  {
+    "name": "Stara Pazova",
+    "regionId": "rzs-name-stara-pazova",
+    "id": "785559",
+    "gazetteerName": "Stara Pazova",
+    "featureCode": "PPLA3",
+    "lat": 44.985,
+    "lon": 20.16083
+  },
+  {
+    "name": "Surdulica",
+    "regionId": "rzs-name-surdulica",
+    "id": "785285",
+    "gazetteerName": "Surdulica",
+    "featureCode": "PPLA3",
+    "lat": 42.69056,
+    "lon": 22.17083
+  },
+  {
+    "name": "Svilajnac",
+    "regionId": "rzs-name-svilajnac",
+    "id": "785184",
+    "gazetteerName": "Svilajnac",
+    "featureCode": "PPLA3",
+    "lat": 44.2337,
+    "lon": 21.1967
+  },
+  {
+    "name": "Svrljig",
+    "regionId": "rzs-name-svrljig",
+    "id": "785164",
+    "gazetteerName": "Svrljig",
+    "featureCode": "PPLA3",
+    "lat": 43.41333,
+    "lon": 22.12111
+  },
+  {
+    "name": "Temerin",
+    "regionId": "rzs-name-temerin",
+    "id": "3189166",
+    "gazetteerName": "Temerin",
+    "featureCode": "PPLA3",
+    "lat": 45.40861,
+    "lon": 19.88917
+  },
+  {
+    "name": "Titel",
+    "regionId": "rzs-name-titel",
+    "id": "785062",
+    "gazetteerName": "Titel",
+    "featureCode": "PPLA3",
+    "lat": 45.20611,
+    "lon": 20.29444
+  },
+  {
+    "name": "Topola",
+    "regionId": "rzs-name-topola",
+    "id": "785013",
+    "gazetteerName": "Topola",
+    "featureCode": "PPLA3",
+    "lat": 44.25417,
+    "lon": 20.6825
+  },
+  {
+    "name": "Trgovište",
+    "regionId": "rzs-name-trgoviste",
+    "id": "784946",
+    "gazetteerName": "Trgovište",
+    "featureCode": "PPLA3",
+    "lat": 42.36417,
+    "lon": 22.0825
+  },
+  {
+    "name": "Trstenik",
+    "regionId": "rzs-name-trstenik",
+    "id": "784873",
+    "gazetteerName": "Trstenik",
+    "featureCode": "PPLA3",
+    "lat": 43.61694,
+    "lon": 21.0025
+  },
+  {
+    "name": "Tutin",
+    "regionId": "rzs-name-tutin",
+    "id": "784800",
+    "gazetteerName": "Tutin",
+    "featureCode": "PPLA3",
+    "lat": 42.99028,
+    "lon": 20.33139
+  },
+  {
+    "name": "Ub",
+    "regionId": "rzs-name-ub",
+    "id": "784795",
+    "gazetteerName": "Ub",
+    "featureCode": "PPLA3",
+    "lat": 44.45611,
+    "lon": 20.07389
+  },
+  {
+    "name": "Varvarin",
+    "regionId": "rzs-name-varvarin",
+    "id": "784704",
+    "gazetteerName": "Varvarin",
+    "featureCode": "PPLA3",
+    "lat": 43.72397,
+    "lon": 21.3624
+  },
+  {
+    "name": "Velika Plana",
+    "regionId": "rzs-name-velika-plana",
+    "id": "784630",
+    "gazetteerName": "Velika Plana",
+    "featureCode": "PPLA3",
+    "lat": 44.33389,
+    "lon": 21.07676
+  },
+  {
+    "name": "Veliko Gradište",
+    "regionId": "rzs-name-veliko-gradiste",
+    "id": "784535",
+    "gazetteerName": "Veliko Gradište",
+    "featureCode": "PPLA3",
+    "lat": 44.76329,
+    "lon": 21.51646
+  },
+  {
+    "name": "Vladimirci",
+    "regionId": "rzs-name-vladimirci",
+    "id": "3187548",
+    "gazetteerName": "Vladimirci",
+    "featureCode": "PPLA3",
+    "lat": 44.61472,
+    "lon": 19.78528
+  },
+  {
+    "name": "Vladičin Han",
+    "regionId": "rzs-name-vladicin-han",
+    "id": "784355",
+    "gazetteerName": "Vladičin Han",
+    "featureCode": "PPLA3",
+    "lat": 42.70778,
+    "lon": 22.06333
+  },
+  {
+    "name": "Vlasotince",
+    "regionId": "rzs-name-vlasotince",
+    "id": "784318",
+    "gazetteerName": "Vlasotince",
+    "featureCode": "PPLA3",
+    "lat": 42.96697,
+    "lon": 22.13402
+  },
+  {
+    "name": "Vrbas",
+    "regionId": "rzs-name-vrbas",
+    "id": "3187297",
+    "gazetteerName": "Vrbas",
+    "featureCode": "PPLA3",
+    "lat": 45.57139,
+    "lon": 19.64083
+  },
+  {
+    "name": "Vrnjačka Banja",
+    "regionId": "rzs-name-vrnjacka-banja",
+    "id": "784141",
+    "gazetteerName": "Vrnjačka Banja",
+    "featureCode": "PPLA3",
+    "lat": 43.62725,
+    "lon": 20.89634
+  },
+  {
+    "name": "Ćićevac",
+    "regionId": "rzs-name-cicevac",
+    "id": "791936",
+    "gazetteerName": "Ćićevac",
+    "featureCode": "PPLA3",
+    "lat": 43.71882,
+    "lon": 21.44085
+  },
+  {
+    "name": "Ćuprija",
+    "regionId": "rzs-name-cuprija",
+    "id": "791678",
+    "gazetteerName": "Ćuprija",
+    "featureCode": "PPLA3",
+    "lat": 43.9275,
+    "lon": 21.37
+  },
+  {
+    "name": "Čajetina",
+    "regionId": "rzs-name-cajetina",
+    "id": "3202900",
+    "gazetteerName": "Čajetina",
+    "featureCode": "PPLA3",
+    "lat": 43.74977,
+    "lon": 19.71273
+  },
+  {
+    "name": "Čoka",
+    "regionId": "rzs-name-coka",
+    "id": "791900",
+    "gazetteerName": "Čoka",
+    "featureCode": "PPLA3",
+    "lat": 45.9425,
+    "lon": 20.14333
+  },
+  {
+    "name": "Šid",
+    "regionId": "rzs-name-sid",
+    "id": "3190922",
+    "gazetteerName": "Šid",
+    "featureCode": "PPLA3",
+    "lat": 45.12833,
+    "lon": 19.22639
+  },
+  {
+    "name": "Žabalj",
+    "regionId": "rzs-name-zabalj",
+    "id": "784068",
+    "gazetteerName": "Žabalj",
+    "featureCode": "PPLA3",
+    "lat": 45.37222,
+    "lon": 20.06389
+  },
+  {
+    "name": "Žabari",
+    "regionId": "rzs-name-zabari",
+    "id": "784064",
+    "gazetteerName": "Žabari",
+    "featureCode": "PPLA3",
+    "lat": 44.35611,
+    "lon": 21.215
+  },
+  {
+    "name": "Žagubica",
+    "regionId": "rzs-name-zagubica",
+    "id": "784031",
+    "gazetteerName": "Žagubica",
+    "featureCode": "PPLA3",
+    "lat": 44.19685,
+    "lon": 21.78838
+  },
+  {
+    "name": "Žitište",
+    "regionId": "rzs-name-zitiste",
+    "id": "783887",
+    "gazetteerName": "Žitište",
+    "featureCode": "PPLA3",
+    "lat": 45.485,
+    "lon": 20.54972
+  },
+  {
+    "name": "Žitorađa",
+    "regionId": "rzs-name-zitoraa",
+    "id": "783880",
+    "gazetteerName": "Žitorađa",
+    "featureCode": "PPLA3",
+    "lat": 43.19,
+    "lon": 21.71306
+  }
+]
