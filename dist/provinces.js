@@ -1,3 +1,4 @@
+import {prepareMetrics, metricColor} from './municipal-lenses.js';
 const key = name => name.toLowerCase().replaceAll('đ','dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^(grad|city) /,'').replace(/ (city|municipal.*)$/,'').replace(/[^a-z]/g,'').replace(/^beograd$/,'belgrade');
 
 export async function loadLayers(atlas, project) {
@@ -6,11 +7,12 @@ export async function loadLayers(atlas, project) {
     if (!response.ok) throw new Error('Could not load ' + file);
     return response.json();
   }
-  const [settlements, industry, heritage, municipalities, boundaries, meta] = await Promise.all(
-    ['settlements.json','industry.json','heritage.json','municipalities.json','boundaries.geojson','municipalities-meta.json'].map(read)
+  const [settlements, industry, heritage, municipalities, boundaries, meta, occupations] = await Promise.all(
+    ['settlements.json','industry.json','heritage.json','municipalities.json','boundaries.geojson','municipalities-meta.json','occupations.json'].map(read)
   );
   const stats = new Map();
   for (const row of municipalities) {
+    row.occupations = occupations.areas[row.id];
     const name = key(row.name);
     if (!stats.has(name) || row.employment > stats.get(name).employment) stats.set(name,row);
   }
@@ -30,7 +32,7 @@ export async function loadLayers(atlas, project) {
     const ring = polygons[0][0];
     const lon = ring.reduce((s,p)=>s+p[0],0)/ring.length;
     const lat = ring.reduce((s,p)=>s+p[1],0)/ring.length;
-    return {...row, name:row?.name || label.replace(/ (City|Municipal.*)$/,''), kind:'municipality', tag:'Municipality',lon,lat,path};
+    return {...row, name:row?.name || label.replace(/ (City|Municipal.*)$/,''), kind:'municipality', tag:'Municipality',lon,lat,path,metrics:prepareMetrics(row||{},meta.national,geom)};
   });
   const profiles = municipalities.map(row => {
     const match = provinces.find(p=>p.id===row.id);
@@ -40,14 +42,17 @@ export async function loadLayers(atlas, project) {
   Object.assign(atlas,{plants:industry.filter(p=>p.kind==="plant"),mines:industry.filter(p=>p.kind==="mine"),settlements,industry,wonders:heritage,provinces,profiles,nationalJobs:meta.national});
 }
 
-export function drawProvinces(ctx, provinces, scale) {
+export function drawProvinces(ctx, provinces, scale, lens, selectedRegion) {
   for (const p of provinces) {
-    const n = p.employment;
-    ctx.fillStyle = n == null ? '#c2c2afbb' : n < 5000 ? '#d9e4aee8' : n < 15000 ? '#a9c487e8' : n < 50000 ? '#70985ee8' : '#356d50ee';
+    ctx.fillStyle = metricColor(lens,p.metrics[lens]);
     ctx.fill(p.path,'evenodd');
-    ctx.strokeStyle = '#3e564b';
-    ctx.lineWidth = .9 / scale;
+    ctx.strokeStyle = '#536455';
+    ctx.lineWidth = .8 / scale;
     ctx.stroke(p.path);
+  }
+  if(selectedRegion){
+    ctx.strokeStyle='#263e36';ctx.lineWidth=4/scale;ctx.stroke(selectedRegion.path);
+    ctx.strokeStyle='#ffe8a4';ctx.lineWidth=2/scale;ctx.stroke(selectedRegion.path);
   }
 }
 
