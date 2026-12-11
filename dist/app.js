@@ -1,4 +1,4 @@
-import {bindMapPointers,zoomCamera} from './map-gestures.js?v=1b94f89ec9';
+import {bindMapPointers,zoomCamera} from './map-gestures.js?v=93dbb8ba12';
 import {createAtlasMenu} from './atlas-menu.js?v=18ed32ef31';
 import {createOverview} from './overview-map.js?v=e8ccde47ce';
 import {loadFarmResources,farmCategories,farmDetails} from './farm-resources.js';
@@ -18,7 +18,7 @@ import {drawMappedTree} from './usaciv/render/art/terrain.js?v=07dbc195d9';
 import {drawBanners} from './usaciv/render/banners.js';
 import {drawCityTile} from './usaciv/render/art/city.js';
 import {districtHexes,drawDistricts} from './city-plaques.js';
-import {cityView,cityModel} from './city-view.js';
+import {cityView,cityModel} from './city-view.js?v=cacb8f0253';
 let selectedLocation=null, overview;
 let growthExplorer=null,highlightedIds=null,highlightedId=null;
 let farmCategory='all',tourMonth=1,tourGroup='total',tourPending=null,tourError=false;
@@ -264,6 +264,11 @@ overview?.draw(view);
 $('#scale').textContent=distance+' km';$('.scale-line').style.width=distance*cam.s+'px';}
 function at(px,py){return grid.cellAt((px-cam.x)/cam.s,(py-cam.y)/cam.s);}
 function showDetail(html){atlasMenu.makeRoomForDetail();selectedLocation=null;cityFocus=null;selectedRegion=null;$('#detail').innerHTML='<button class="close" aria-label="Close place details">×</button>'+html;$('#detail').hidden=false;$('#detail').scrollTop=0;$('#detail .close').onclick=closeDetail;}
+function setCityDetailsExpanded(expanded) {
+  const toggle = $('.city-details-toggle');
+  toggle.setAttribute('aria-expanded', String(expanded));
+  toggle.textContent = expanded ? 'Hide details' : 'Show details';
+}
 function focusCover(place) {
   closeDetail();
   setLens('landcover');coverFocus=place;
@@ -307,7 +312,14 @@ function selectPlace(p,fly=true){
  if(lens==='landcover' && ['city','town','settlement'].includes(p.kind)){focusCover(p);return;}
  if(p.kind==='district'){
    const card=document.getElementById('district-'+p.code);
-   if(card && cityFocus){cityFocus.activeDistrict=p.code;card.scrollIntoView({block:'nearest'});card.focus({preventScroll:true});requestDraw();}return;
+   if(card && cityFocus){
+     setCityDetailsExpanded(true);
+     cityFocus.activeDistrict=p.code;
+     card.scrollIntoView({block:'nearest'});
+     card.focus({preventScroll:true});
+     requestDraw();
+   }
+   return;
  }
  if(p.kind==='municipality'){
    if(!municipalLenses[lens])setLens('employment');
@@ -337,6 +349,8 @@ if(p.kind==='city'||p.kind==='town'||p.kind==='settlement'){
     const layout=districtHexes(grid,data.cells,selected,model.districts,artWorld.cityByCell);
     showDetail(cityView(model));
     cityFocus={model,layout,activeDistrict:null};
+    const toggle=$('.city-details-toggle');
+    toggle.onclick=()=>setCityDetailsExpanded(toggle.getAttribute('aria-expanded')==='false');
     $('.cover-link').onclick=()=>focusCover(p);
     const ranks=$('.citizen-ranks');
     if(ranks){

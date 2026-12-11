@@ -56,6 +56,10 @@ Both Prijepolje and Nova Varoš have built-up centres. Tree cover occupies 74.9%
 
 ## Explore a city
 
+On a phone, **Hide details** folds the card down to the city name. Tap **Show details** to return to your place in the card, or tap a district plaque to open its figures.
+
+<img src="dist/screenshots/prijepolje-mobile.jpg" width="260" alt="Folded City View on a phone with Prijepolje’s logistics, medical, government and builders’ plaques visible">
+
 In Sremska Mitrovica, the 2022 census counted **27,322 working residents**. Of those, **4,559 worked in service and sales** (16.7%). City View represents them with three of its 20 citizen figures. Select a figure for its count and percentage, or expand **All occupation groups** for the full breakdown. Whole figures are allocated by largest remainder, so small groups can appear only in the breakdown. [Open Sremska Mitrovica](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#place=Sremska%20Mitrovica&kind=city&lens=terrain)
 
 ![Sremska Mitrovica with district plaques around its city hex and a roster of citizen figures](dist/screenshots/city-view.jpg)

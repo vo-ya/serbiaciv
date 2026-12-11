@@ -13,8 +13,9 @@ bindMapPointers(canvas,{
   hover:(x,y)=>hovers.push([x,y]),clearHover:()=>{}
 });
 function send(type,id,x,y,kind='touch',button=0){
-  const event=Object.assign(new Event(type),{pointerId:id,pointerType:kind,button,clientX:x+left,clientY:y+top});
+  const event=Object.assign(new Event(type,{cancelable:true}),{pointerId:id,pointerType:kind,button,clientX:x+left,clientY:y+top});
   canvas.dispatchEvent(event);
+  return event;
 }
 const down=(...args)=>send('pointerdown',...args);
 const move=(...args)=>send('pointermove',...args);
@@ -23,7 +24,8 @@ const snapshot=()=>({...camera});
 const world=(x,y)=>[(x-camera.x)/camera.s,(y-camera.y)/camera.s];
 
 const initial=snapshot();
-down(8,70,100);down(3,170,100);
+assert.ok(down(8,70,100).defaultPrevented,'touch must not synthesize a mouse press that steals district focus');
+down(3,170,100);
 const anchor=world(120,100);
 move(3,270,120);move(8,70,120);
 assert.equal(camera.s,4);
@@ -69,7 +71,8 @@ assert.equal(taps.length,1);
 // Mouse hover, tap, drag and the wheel/button zoom transform share the production code.
 Object.assign(camera,initial);
 move(1,9,12,'mouse');assert.deepEqual(hovers,[[9,12]]);
-down(1,10,15,'mouse');up(1,10,15,'mouse');
+assert.equal(down(1,10,15,'mouse').defaultPrevented,false);
+up(1,10,15,'mouse');
 assert.deepEqual(taps.at(-1),[10,15]);
 down(1,10,15,'mouse');up(1,35,42,'mouse');
 assert.deepEqual(camera,{x:49,y:7,s:2});

@@ -32,6 +32,9 @@ export function bindMapPointers(canvas, {getCamera, draw, tap, hover, clearHover
     if (event.button !== 0 || contacts.has(event.pointerId)) return;
     const first = contacts.values().next().value;
     if (first && first.type !== event.pointerType) return;
+    // A compatibility mouse event after a touch tap would refocus the canvas
+    // after the selected district has taken focus in City View.
+    if (event.pointerType === 'touch') event.preventDefault();
     contacts.set(event.pointerId, {...point(event), type: event.pointerType});
     canTap = contacts.size === 1;
     canvas.setPointerCapture(event.pointerId);

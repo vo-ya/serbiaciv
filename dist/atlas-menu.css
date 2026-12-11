@@ -164,3 +164,34 @@ main:has(#detail:not([hidden])) .map-label{display:none}
   main .controls button{width:44px;height:44px;touch-action:manipulation}
   #map{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 }
+
+.city-details-toggle { display: none; }
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+  #detail .city-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 56px 5px 12px;
+  }
+  #detail .city-heading h2 { margin: 1px 0; font-size: clamp(20px, 5.6vw, 27px); overflow-wrap: anywhere; }
+  #detail .city-details-toggle {
+    display: block;
+    min-height: 44px;
+    padding: 0 9px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--panel-field);
+    color: var(--gold-bright);
+    font: 600 14px/1.2 var(--sans);
+  }
+  #detail:has(.serbian-city) .close { width: 44px; height: 44px; top: 5px; right: 5px; }
+  .serbian-city:has(.city-details-toggle[aria-expanded="false"]) :is(.city-scroll, .cv-kind) { display: none; }
+}
+@media (max-width: 700px) {
+  #detail:has(.serbian-city) { bottom: calc(54px + env(safe-area-inset-bottom)); }
+  #detail .serbian-city { max-height: calc((100dvh - var(--hud-height)) * .51 - 2px); }
+}
+@media (min-width: 701px) and (max-height: 500px) and (pointer: coarse) {
+  #detail:has(.serbian-city) { top: auto; bottom: calc(58px + env(safe-area-inset-bottom)); }
+}
