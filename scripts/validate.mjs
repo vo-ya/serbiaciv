@@ -4,8 +4,8 @@ import {makeGrid} from '../dist/vendor/hex.js';
 const d=JSON.parse(fs.readFileSync(new URL('../dist/data/atlas.json',import.meta.url)));
 const grid=makeGrid(d.grid);
 assert.equal(d.cells.length,grid.size);
-assert.equal(d.cities.length,25);
-assert.equal(new Set(d.cities.map(c=>c.name)).size,25);
+assert.equal(d.cities.length,28);
+assert.equal(new Set(d.cities.map(c=>c.name)).size,28);
 for(let i=0;i<grid.size;i++){
  assert.equal(grid.cellAt(grid.cx(i),grid.cy(i)),i);
  assert.ok(Number.isFinite(d.cells[i].e));
