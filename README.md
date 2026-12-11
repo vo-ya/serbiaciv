@@ -8,7 +8,7 @@ Explore Serbia through the terrain renderer and City View from Andrej Karpathy�
 
 ## Zoom into a town
 
-The national view marks all 145 city and municipal seats. Labels share the available space, and the Explorer lists every seat even when its map label is hidden. Search accepts spellings such as `Nova Varos` and `Pozarevac`.
+The national view marks all 145 city and municipal seats in the RZS reporting area. Seven additional cities in Kosovo i Metohija have Serbian map labels and open a **No data** card. Search accepts both `Priština` and `Приштина`. Labels share the available space, and the Explorer lists every seat even when its map label is hidden. Search accepts spellings such as `Nova Varos` and `Pozarevac`.
 
 Zoom toward western Serbia to see Prijepolje and Nova Varoš. Regional zoom reveals more town banners and main roads. Closer views add railway lines, smaller roads, power and mine symbols, village names and detailed terrain art. Game pieces occupy the 8 km grid. Forests, fields, built-up areas and water follow the satellite classification inside each hex. Road and rail lines follow generalized Natural Earth geometry. [Open Prijepolje](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#place=Prijepolje&kind=town&lens=terrain)
 
@@ -16,7 +16,7 @@ Zoom toward western Serbia to see Prijepolje and Nova Varoš. Regional zoom reve
 
 ## Inspect land cover
 
-The Terrain view uses ESA WorldCover 2021 v200 for surface colours and Mapzen elevation for shaded relief. Choose **Land cover** to see the classes directly. Each display cell represents the most common class in a block of 10 × 10 native satellite pixels, approximately 65–93 m across at these latitudes. Click a point to read its class and the area-weighted mix in the surrounding hex. The map describes 2021 conditions.
+The Terrain view combines ESA WorldCover 2021 v200 with Mapzen elevation. Northwest lighting brings out ridges and valleys. At closer zoom, 200 m contours follow upland slopes, tree symbols sit inside forest patches, and hatching marks cropland. Illustrated mountain peaks mark measured local high points. Choose **Land cover** to see the classes directly. Each display cell represents the most common class in a block of 10 × 10 native satellite pixels, approximately 65–93 m across at these latitudes. Click a point to read its class and the area-weighted mix in the surrounding hex. The map describes 2021 conditions.
 
 Both Prijepolje and Nova Varoš have built-up centres. Tree cover occupies 74.9% and 63.8% of their respective map hexes. [Open the two towns in Land cover](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#place=Prijepolje&kind=town&lens=landcover)
 
@@ -50,6 +50,14 @@ Select a year to compare all seven indicators. Select an indicator to see its de
 
 ![Serbia’s Economy advisor showing the national indicators and consumer-price inflation trend](dist/screenshots/economy.jpg)
 
+### Compare local pay and employment
+
+Choose **Compare municipalities**, a year and two places. RZS publishes average net and gross monthly salaries in dinars and the annual average number of registered employed residents. All three figures use municipality of residence. The table includes the published national benchmark. You can compare 173 areas or rank the 168 that do not overlap. The five whole-city totals are available individually. [Open the municipal comparison](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#advisor=economy&view=municipalities)
+
+In 2025, average net monthly pay was 81,878 RSD in Prijepolje and 85,760 RSD in Nova Varoš. Registered employment averaged 8,863 and 3,752 residents, respectively. The selected year and places are shareable in the page address. [RZS annual earnings](https://data.stat.gov.rs/Home/Result/2403040403?languageCode=en-US) · [RZS registered employment by residence](https://data.stat.gov.rs/Home/Result/24021105?languageCode=en-US)
+
+![Prijepolje and Nova Varoš alongside the RZS national benchmarks](dist/screenshots/municipal-economy.jpg)
+
 ## Run locally
 
 From the repository root, start the static server with Python 3 and npm.
@@ -68,9 +76,10 @@ The checks cover grid geometry, official-data joins, national occupation totals,
 
 ## Data and credits
 
+- The municipal Economy comparison rebuilds offline from the pinned RZS releases with `python3 scripts/import_municipal_employment.py` and `python3 scripts/build_municipal_economy.py`. Employment includes people with unallocated residence in the national total. [Annual salary extracts](data/rzs-municipal-salaries.json) · [Employment extracts](data/rzs-municipal-employment-extract.csv)
 - The original RZS occupation workbook is pinned in [data](data/rzs-occupations-2022.xlsx). The [occupation importer](scripts/build_occupations.py) checks its SHA-256 digest, reads the Serbian worksheet and checks the non-overlapping local totals against every national category. The workplace series covers 19 industries and keeps the source’s missing-value flags.
 - To rebuild the terrain and statistical layers, run `npm run data` with Python 3, Pillow, curl and network access. Geographic downloads are cached under `.cache/`. Gazetteer, industrial and UNESCO records are distributed as prepared snapshots in [dist/data](dist/data/). The Eurostat importer reads pinned JSON-stat responses and preserves their observation flags.
-- The [land-cover importer](scripts/build_landcover.py) verifies six ESA source tiles and uses their native 10 m classifications to build the offline image tiles, overview and hex shares. Rebuild with Python, NumPy, Pillow and rasterio. Run `python3 scripts/build_hillshade.py` after the land-cover build and terrain-tile download to regenerate relief shading. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. [WorldCover data](https://esa-worldcover.org/en/data-access) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- The [land-cover importer](scripts/build_landcover.py) verifies six ESA source tiles and uses their native 10 m classifications to build the offline image tiles, overview and hex shares. Rebuild with Python, NumPy, Pillow and rasterio. Run `python3 scripts/build_hillshade.py` after the land-cover build to generate shaded terrain, contours and peak locations. The relief build also needs SciPy and Pillow with WebP support. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. [WorldCover data](https://esa-worldcover.org/en/data-access) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Serbia’s constitution identifies Kosovo and Metohija as part of Serbia. Kosovo declared independence in 2008 and its international status is disputed. The solid outer line traces the area claimed by Serbia. A dashed line marks the shared boundary. Satellite coverage extends across that line. RZS 2022 census statistics retain their surveyed extent. [Serbian government](https://www.srbija.gov.rs/kosovo-metohija/en/43376) · [International Court of Justice](https://www.icj-cij.org/case/141)
 - Mapzen Terrarium supplies shaded relief and hex-centre elevations. Buildings and district plaques are schematic. Natural Earth supplies the river and boundary geometry. [Mapzen tiles](https://registry.opendata.aws/terrain-tiles/) · [Natural Earth](https://www.naturalearthdata.com/)
 - The [municipal seat importer](scripts/build_towns.py) reads the [GeoNames Serbia extract](https://download.geonames.org/export/dump/RS.zip). It joins each RZS municipality to its corresponding administrative unit and seat. Inđija, Brus and Babušnica use unique same-name populated-place records within their units. Seat banners use whole-area RZS populations. Locations share the hex grid, and a few seats use a neighbouring hex to stay distinct at this resolution.
