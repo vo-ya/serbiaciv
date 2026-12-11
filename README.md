@@ -1,10 +1,18 @@
 # Serbia Civ
 
-Explore Serbia through the terrain renderer and City View from Andrej Karpathy’s USA Civ. The atlas places 28 administrative city seats on an 8 km hex grid. Click a city to see what its residents do for work and which industries concentrate there.
+Explore Serbia through the terrain renderer and City View from Andrej Karpathy’s USA Civ. The atlas places 28 administrative cities and 117 municipal seats on an 8 km hex grid. Click a city or town to see what its residents do for work and which industries concentrate there.
 
 [Open the atlas](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/) · [Illustrated guide](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/readme.html) · [Original USA Civ](https://karpathy.ai/usaciv/)
 
 ![Terrain map of Serbia with city banners, rivers and the lens selector](dist/screenshots/terrain.jpg)
+
+## Zoom into a town
+
+The national view marks all 145 city and municipal seats. Labels share the available space, and the Explorer lists every seat even when its map label is hidden. Search accepts spellings such as `Nova Varos` and `Pozarevac`.
+
+Zoom toward western Serbia to see Prijepolje and Nova Varoš. Regional zoom reveals more town banners and main roads. Closer views add railway lines, smaller roads, power and mine symbols, village names and detailed terrain art. Buildings and fields are illustrated on the same 8 km grid. Road and rail lines follow generalized Natural Earth geometry. [Open Prijepolje](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#place=Prijepolje&kind=town&lens=terrain)
+
+![Western Serbia at close zoom, with Prijepolje and Nova Varoš, transport routes and power stations](dist/screenshots/western-serbia.jpg)
 
 ## Explore a city
 
@@ -22,7 +30,7 @@ The 12 lenses cover terrain, elevation, cities, city population, municipal emplo
 
 | In the atlas | Coverage and interpretation |
 | --- | --- |
-| Cities and settlements | 28 administrative cities covered by RZS and 492 gazetteer settlement records. Pančevo, Loznica and Prokuplje complete the original roster of 25. Serbia’s administrative register counts 29 cities including Priština/Prishtina, outside the 2022 RZS census coverage. [RZS territorial classification](https://www.stat.gov.rs/en-us/oblasti/registar-prostornih-jedinica-i-gis/administrativno-teritorijalna-podela-i-nstj-nivoi-1-2-3/) |
+| Cities and settlements | 28 administrative cities, 117 other municipal seats, and a 492-record settlement gazetteer. Pančevo, Loznica and Prokuplje complete the original roster of 25. Serbia’s administrative register counts 29 cities including Priština/Prishtina, outside the 2022 RZS census coverage. [RZS territorial classification](https://www.stat.gov.rs/en-us/oblasti/registar-prostornih-jedinica-i-gis/administrativno-teritorijalna-podela-i-nstj-nivoi-1-2-3/) |
 | Municipal statistics | 145 mapped areas and 173 searchable RZS profiles. Five whole-city profiles overlap their component municipalities. The other 168 sum to the national census occupation totals of 2,401,690 working residents, including 20,561 whose occupation was unknown. [Municipal metadata](dist/data/municipalities-meta.json) |
 | Population | City banners use 2022 annual-average estimates for the administrative area, including surrounding settlements. The header gives the national census-day count, 6,647,003. [Population estimates, Table 4](https://publikacije.stat.gov.rs/G2023/HtmlE/G20231179.html) · [Final census results](https://stat.gov.rs/en-us/vesti/20230428-konacnirezpopisa/) |
 | Places of industry and heritage | 129 power-plant and 19 mine or mineral-site records. Each carries its source, date or status where available. The heritage map distinguishes 13 component locations of five inscribed World Heritage properties from nine selected tentative locations. [Industry records](dist/data/industry.json) · [Heritage records](dist/data/heritage.json) |
@@ -49,5 +57,7 @@ The checks cover grid geometry, official-data joins, national occupation totals,
 - The original RZS occupation workbook is pinned in [data](data/rzs-occupations-2022.xlsx). The [occupation importer](scripts/build_occupations.py) checks its SHA-256 digest, reads the Serbian worksheet and checks the non-overlapping local totals against every national category. The workplace series covers 19 industries and keeps the source’s missing-value flags.
 - To rebuild the terrain and statistical layers, run `npm run data` with Python 3, Pillow, curl and network access. Geographic downloads are cached under `.cache/`. Gazetteer, industrial and UNESCO records are distributed as prepared snapshots in [dist/data](dist/data/). The Eurostat importer reads pinned JSON-stat responses and preserves their observation flags.
 - The map samples elevation at each hex centre from Mapzen Terrarium tiles. Farms, forests, buildings and district locations are illustrative. Natural Earth supplies the river and country geometry. The map follows its de facto boundary representation and shows Kosovo separately with a dashed boundary. [Mapzen tiles](https://registry.opendata.aws/terrain-tiles/) · [Natural Earth](https://www.naturalearthdata.com/)
+- The [municipal seat importer](scripts/build_towns.py) reads the [GeoNames Serbia extract](https://download.geonames.org/export/dump/RS.zip). It joins each RZS municipality to its corresponding administrative unit and seat. Inđija, Brus and Babušnica use unique same-name populated-place records within their units. Seat banners use whole-area RZS populations. Locations share the hex grid, and a few seats use a neighbouring hex to stay distinct at this resolution.
+- The [transport importer](scripts/build_transport.py) clips [Natural Earth roads](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/roads/) and [railways](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/railroads/) to the map boundary. Source scale rank controls the zoom at which each segment appears.
 - Municipal geometry comes from geoBoundaries SRB ADM2 (2017), © OpenStreetMap contributors, ODbL 1.0. Settlement records come from GeoNames cities500, CC BY 4.0. [Municipal boundaries](dist/data/boundaries.geojson) · [GeoNames](https://www.geonames.org/)
 - USA Civ supplies the hex grid, terrain and city renderer, banners, district plaques, citizen artwork and City View components under the MIT license. [USA Civ](https://karpathy.ai/usaciv/) · [Bundled license](dist/usaciv/LICENSE)
