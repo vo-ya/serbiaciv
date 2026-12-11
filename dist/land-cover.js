@@ -1,4 +1,4 @@
-import {drawMappedSummit} from './usaciv/render/art/terrain.js';
+import {drawMappedSummit} from './usaciv/render/art/terrain.js?v=07dbc195d9';
 
 // All image bounds are WGS84. The atlas uses an affine equirectangular
 // projection, so each north-up tile maps to an axis-aligned rectangle.
@@ -32,7 +32,7 @@ export async function loadLandCover(project,redraw) {
     xy:project(lon,lat),elevation,wooded:cover===10,level
   }));
   const [overviewImage,terrainOverview,regionalRelief]=await Promise.all([
-    loadImage(overview.image),loadImage('terrain-shade.png'),loadImage(context.image)
+    loadImage(overview.image),loadImage('terrain-shade.png?v=656199395c'),loadImage(context.image)
   ]);
   const cache=new Map();
   const scratch=document.createElement('canvas');
