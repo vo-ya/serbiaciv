@@ -10,9 +10,17 @@ Explore Serbia through the terrain renderer and City View from Andrej Karpathy�
 
 The national view marks all 145 city and municipal seats. Labels share the available space, and the Explorer lists every seat even when its map label is hidden. Search accepts spellings such as `Nova Varos` and `Pozarevac`.
 
-Zoom toward western Serbia to see Prijepolje and Nova Varoš. Regional zoom reveals more town banners and main roads. Closer views add railway lines, smaller roads, power and mine symbols, village names and detailed terrain art. Buildings and fields are illustrated on the same 8 km grid. Road and rail lines follow generalized Natural Earth geometry. [Open Prijepolje](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#place=Prijepolje&kind=town&lens=terrain)
+Zoom toward western Serbia to see Prijepolje and Nova Varoš. Regional zoom reveals more town banners and main roads. Closer views add railway lines, smaller roads, power and mine symbols, village names and detailed terrain art. Game pieces occupy the 8 km grid. Forests, fields, built-up areas and water follow the satellite classification inside each hex. Road and rail lines follow generalized Natural Earth geometry. [Open Prijepolje](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#place=Prijepolje&kind=town&lens=terrain)
 
 ![Western Serbia at close zoom, with Prijepolje and Nova Varoš, transport routes and power stations](dist/screenshots/western-serbia.jpg)
+
+## Inspect land cover
+
+The Terrain view uses ESA WorldCover 2021 v200 for surface colours and Mapzen elevation for shaded relief. Choose **Land cover** to see the classes directly. Each display cell represents the most common class in a block of 10 × 10 native satellite pixels, approximately 65–93 m across at these latitudes. Click a point to read its class and the area-weighted mix in the surrounding hex. The map describes 2021 conditions.
+
+Both Prijepolje and Nova Varoš have built-up centres. Tree cover occupies 74.9% and 63.8% of their respective map hexes. [Open the two towns in Land cover](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#place=Prijepolje&kind=town&lens=landcover)
+
+![Satellite-derived land cover around Prijepolje and Nova Varoš](dist/screenshots/land-cover.jpg)
 
 ## Explore a city
 
@@ -24,7 +32,7 @@ Districts use a second measure, **registered jobs by workplace**. A sector quali
 
 ## Compare municipalities
 
-The 12 lenses cover terrain, elevation, cities, city population, municipal employment, population density, manufacturing, agricultural workers, professionals, industry specialization, industrial sites and heritage. Choose **Population density** and select a municipality to see its population, area and residents per km². The calculation uses RZS’s 2022 annual-average population and the area of the simplified 2017 municipal polygon. Densities are approximate. [Open the density map](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=density)
+The 13 lenses cover terrain, land cover, elevation, cities, city population, municipal employment, population density, manufacturing, agricultural workers, professionals, industry specialization, industrial sites and heritage. Choose **Population density** and select a municipality to see its population, area and residents per km². The calculation uses RZS’s 2022 annual-average population and the area of the simplified 2017 municipal polygon. Densities are approximate. [Open the density map](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=density)
 
 ![Serbian municipalities coloured by residents per square kilometre, with the five density bands and no-data key](dist/screenshots/population-density.jpg)
 
@@ -34,7 +42,13 @@ The 12 lenses cover terrain, elevation, cities, city population, municipal emplo
 | Municipal statistics | 145 mapped areas and 173 searchable RZS profiles. Five whole-city profiles overlap their component municipalities. The other 168 sum to the national census occupation totals of 2,401,690 working residents, including 20,561 whose occupation was unknown. [Municipal metadata](dist/data/municipalities-meta.json) |
 | Population | City banners use 2022 annual-average estimates for the administrative area, including surrounding settlements. The header gives the national census-day count, 6,647,003. [Population estimates, Table 4](https://publikacije.stat.gov.rs/G2023/HtmlE/G20231179.html) · [Final census results](https://stat.gov.rs/en-us/vesti/20230428-konacnirezpopisa/) |
 | Places of industry and heritage | 129 power-plant and 19 mine or mineral-site records. Each carries its source, date or status where available. The heritage map distinguishes 13 component locations of five inscribed World Heritage properties from nine selected tentative locations. [Industry records](dist/data/industry.json) · [Heritage records](dist/data/heritage.json) |
-| Economy advisor | Serbia’s national GDP, GDP per person and real GDP growth for 2022–2025. The 2024 and 2025 values in the bundled snapshot carry provisional flags. [Eurostat GDP](https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=en) · [GDP per capita](https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table?lang=en) |
+| Economy advisor | Seven national series for 2022–2025 cover GDP, GDP per person, real growth, fixed investment, inflation, employment and unemployment. The advisor preserves each observation’s source flags. [Eurostat GDP](https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=en) · [GDP per capita](https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table?lang=en) |
+
+## Economy advisor
+
+Select a year to compare all seven indicators. Select an indicator to see its definition, four-year trend, Eurostat table and release date. Employment covers residents aged 20–64. Unemployment measures the share of the labour force aged 15–74 seeking and available for work. In 2025, annual-average inflation was 4.1% and gross fixed capital formation was 22.8% of GDP (provisional). [Open the Economy advisor](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#advisor=economy) · [Eurostat indicators and filters](dist/data/economy-indicators.json)
+
+![Serbia’s Economy advisor showing the national indicators and consumer-price inflation trend](dist/screenshots/economy.jpg)
 
 ## Run locally
 
@@ -56,7 +70,9 @@ The checks cover grid geometry, official-data joins, national occupation totals,
 
 - The original RZS occupation workbook is pinned in [data](data/rzs-occupations-2022.xlsx). The [occupation importer](scripts/build_occupations.py) checks its SHA-256 digest, reads the Serbian worksheet and checks the non-overlapping local totals against every national category. The workplace series covers 19 industries and keeps the source’s missing-value flags.
 - To rebuild the terrain and statistical layers, run `npm run data` with Python 3, Pillow, curl and network access. Geographic downloads are cached under `.cache/`. Gazetteer, industrial and UNESCO records are distributed as prepared snapshots in [dist/data](dist/data/). The Eurostat importer reads pinned JSON-stat responses and preserves their observation flags.
-- The map samples elevation at each hex centre from Mapzen Terrarium tiles. Farms, forests, buildings and district locations are illustrative. Natural Earth supplies the river and country geometry. The map follows its de facto boundary representation and shows Kosovo separately with a dashed boundary. [Mapzen tiles](https://registry.opendata.aws/terrain-tiles/) · [Natural Earth](https://www.naturalearthdata.com/)
+- The [land-cover importer](scripts/build_landcover.py) verifies six ESA source tiles and uses their native 10 m classifications to build the offline image tiles, overview and hex shares. Rebuild with Python, NumPy, Pillow and rasterio. Run `python3 scripts/build_hillshade.py` after the land-cover build and terrain-tile download to regenerate relief shading. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. [WorldCover data](https://esa-worldcover.org/en/data-access) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Serbia’s constitution identifies Kosovo and Metohija as part of Serbia. Kosovo declared independence in 2008 and its international status is disputed. The solid outer line traces the area claimed by Serbia. A dashed line marks the shared boundary. Satellite coverage extends across that line. RZS 2022 census statistics retain their surveyed extent. [Serbian government](https://www.srbija.gov.rs/kosovo-metohija/en/43376) · [International Court of Justice](https://www.icj-cij.org/case/141)
+- Mapzen Terrarium supplies shaded relief and hex-centre elevations. Buildings and district plaques are schematic. Natural Earth supplies the river and boundary geometry. [Mapzen tiles](https://registry.opendata.aws/terrain-tiles/) · [Natural Earth](https://www.naturalearthdata.com/)
 - The [municipal seat importer](scripts/build_towns.py) reads the [GeoNames Serbia extract](https://download.geonames.org/export/dump/RS.zip). It joins each RZS municipality to its corresponding administrative unit and seat. Inđija, Brus and Babušnica use unique same-name populated-place records within their units. Seat banners use whole-area RZS populations. Locations share the hex grid, and a few seats use a neighbouring hex to stay distinct at this resolution.
 - The [transport importer](scripts/build_transport.py) clips [Natural Earth roads](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/roads/) and [railways](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/railroads/) to the map boundary. Source scale rank controls the zoom at which each segment appears.
 - Municipal geometry comes from geoBoundaries SRB ADM2 (2017), © OpenStreetMap contributors, ODbL 1.0. Settlement records come from GeoNames cities500, CC BY 4.0. [Municipal boundaries](dist/data/boundaries.geojson) · [GeoNames](https://www.geonames.org/)
