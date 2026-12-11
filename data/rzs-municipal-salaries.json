@@ -1,0 +1,3290 @@
+{
+  "table": 4,
+  "unit": "RSD, average monthly earnings per employee for January–December",
+  "years": {
+    "2022": {
+      "url": "https://publikacije.stat.gov.rs/G2023/HtmlE/G20231046.html",
+      "records": {
+        "REPUBLIC OF SERBIA": {
+          "gross": 103316,
+          "net": 74933
+        },
+        "SRBIJA – SEVER": {
+          "gross": 115340,
+          "net": 83787
+        },
+        "Beogradski region": {
+          "gross": 130252,
+          "net": 94808
+        },
+        "Beogradska oblast": {
+          "gross": 130252,
+          "net": 94808
+        },
+        "Barajevo": {
+          "gross": 87853,
+          "net": 63570
+        },
+        "Voždovac": {
+          "gross": 137542,
+          "net": 100032
+        },
+        "Vračar": {
+          "gross": 173893,
+          "net": 127745
+        },
+        "Grocka": {
+          "gross": 90074,
+          "net": 65214
+        },
+        "Zvezdara": {
+          "gross": 135055,
+          "net": 98116
+        },
+        "Zemun": {
+          "gross": 120800,
+          "net": 87698
+        },
+        "Lazarevac": {
+          "gross": 112512,
+          "net": 80854
+        },
+        "Mladenovac": {
+          "gross": 86534,
+          "net": 62631
+        },
+        "Novi Beograd": {
+          "gross": 169018,
+          "net": 123914
+        },
+        "Obrenovac": {
+          "gross": 99620,
+          "net": 71909
+        },
+        "Palilula (Beograd)": {
+          "gross": 117248,
+          "net": 85002
+        },
+        "Rakovica": {
+          "gross": 117387,
+          "net": 85003
+        },
+        "Savski venac": {
+          "gross": 156797,
+          "net": 115187
+        },
+        "Sopot": {
+          "gross": 85071,
+          "net": 61551
+        },
+        "Stari grad": {
+          "gross": 171492,
+          "net": 126162
+        },
+        "Surčin": {
+          "gross": 92094,
+          "net": 66688
+        },
+        "Čukarica": {
+          "gross": 125152,
+          "net": 90833
+        },
+        "Region Vojvodine": {
+          "gross": 98356,
+          "net": 71236
+        },
+        "Zapadnobačka oblast": {
+          "gross": 85976,
+          "net": 62155
+        },
+        "Sombor": {
+          "gross": 88903,
+          "net": 64273
+        },
+        "Apatin": {
+          "gross": 84299,
+          "net": 60905
+        },
+        "Kula": {
+          "gross": 83691,
+          "net": 60539
+        },
+        "Odžaci": {
+          "gross": 82232,
+          "net": 59426
+        },
+        "Južnobanatska oblast": {
+          "gross": 96014,
+          "net": 69427
+        },
+        "Pančevo": {
+          "gross": 101783,
+          "net": 73598
+        },
+        "Alibunar": {
+          "gross": 82341,
+          "net": 59629
+        },
+        "Bela Crkva": {
+          "gross": 82396,
+          "net": 59672
+        },
+        "Vršac": {
+          "gross": 100962,
+          "net": 72937
+        },
+        "Kovačica": {
+          "gross": 80511,
+          "net": 58216
+        },
+        "Kovin": {
+          "gross": 87435,
+          "net": 63184
+        },
+        "Opovo": {
+          "gross": 84735,
+          "net": 61275
+        },
+        "Plandište": {
+          "gross": 83458,
+          "net": 60583
+        },
+        "Južnobačka oblast": {
+          "gross": 109580,
+          "net": 79560
+        },
+        "City Novi Sad": {
+          "gross": 122396,
+          "net": 88932
+        },
+        "Bač": {
+          "gross": 77960,
+          "net": 56581
+        },
+        "Bačka Palanka": {
+          "gross": 88310,
+          "net": 63957
+        },
+        "Bački Petrovac": {
+          "gross": 83686,
+          "net": 60719
+        },
+        "Beočin": {
+          "gross": 87586,
+          "net": 63423
+        },
+        "Bečej": {
+          "gross": 86589,
+          "net": 62646
+        },
+        "Vrbas": {
+          "gross": 86385,
+          "net": 62607
+        },
+        "Žabalj": {
+          "gross": 81883,
+          "net": 59414
+        },
+        "Srbobran": {
+          "gross": 78631,
+          "net": 56991
+        },
+        "Sremski Karlovci": {
+          "gross": 97765,
+          "net": 70939
+        },
+        "Temerin": {
+          "gross": 88005,
+          "net": 63752
+        },
+        "Titel": {
+          "gross": 80556,
+          "net": 58384
+        },
+        "Severnobanatska oblast": {
+          "gross": 87696,
+          "net": 63386
+        },
+        "Kikinda": {
+          "gross": 90396,
+          "net": 65312
+        },
+        "Ada": {
+          "gross": 83749,
+          "net": 60465
+        },
+        "Kanjiža": {
+          "gross": 83793,
+          "net": 60622
+        },
+        "Novi Kneževac": {
+          "gross": 86074,
+          "net": 62233
+        },
+        "Senta": {
+          "gross": 89821,
+          "net": 64921
+        },
+        "Čoka": {
+          "gross": 80176,
+          "net": 58088
+        },
+        "Severnobačka oblast": {
+          "gross": 91225,
+          "net": 66012
+        },
+        "Subotica": {
+          "gross": 93463,
+          "net": 67629
+        },
+        "Bačka Topola": {
+          "gross": 83587,
+          "net": 60473
+        },
+        "Mali Iđoš": {
+          "gross": 77171,
+          "net": 55934
+        },
+        "Srednjobanatska oblast": {
+          "gross": 91850,
+          "net": 66396
+        },
+        "Zrenjanin": {
+          "gross": 95240,
+          "net": 68833
+        },
+        "Žitište": {
+          "gross": 84392,
+          "net": 61004
+        },
+        "Nova Crnja": {
+          "gross": 84104,
+          "net": 60793
+        },
+        "Novi Bečej": {
+          "gross": 81029,
+          "net": 58640
+        },
+        "Sečanj": {
+          "gross": 82283,
+          "net": 59542
+        },
+        "Sremska oblast": {
+          "gross": 92567,
+          "net": 66901
+        },
+        "Sremska Mitrovica": {
+          "gross": 93057,
+          "net": 67212
+        },
+        "Inđija": {
+          "gross": 98109,
+          "net": 70893
+        },
+        "Irig": {
+          "gross": 83904,
+          "net": 60822
+        },
+        "Pećinci": {
+          "gross": 92109,
+          "net": 66477
+        },
+        "Ruma": {
+          "gross": 90978,
+          "net": 65765
+        },
+        "Stara Pazova": {
+          "gross": 93414,
+          "net": 67547
+        },
+        "Šid": {
+          "gross": 84800,
+          "net": 61350
+        },
+        "SRBIJA – JUG": {
+          "gross": 87668,
+          "net": 63411
+        },
+        "Region Šumadije i Zapadne Srbije": {
+          "gross": 86674,
+          "net": 62687
+        },
+        "Zlatiborska oblast": {
+          "gross": 86712,
+          "net": 62637
+        },
+        "Grad Užice": {
+          "gross": 97704,
+          "net": 70437
+        },
+        "Užice": {
+          "gross": 97942,
+          "net": 70616
+        },
+        "Sevojno": {
+          "gross": 90053,
+          "net": 64695
+        },
+        "Arilje": {
+          "gross": 76502,
+          "net": 55521
+        },
+        "Bajina Bašta": {
+          "gross": 78692,
+          "net": 56914
+        },
+        "Kosjerić": {
+          "gross": 86723,
+          "net": 62539
+        },
+        "Nova Varoš": {
+          "gross": 79915,
+          "net": 57704
+        },
+        "Požega": {
+          "gross": 88003,
+          "net": 63645
+        },
+        "Priboj": {
+          "gross": 81695,
+          "net": 59040
+        },
+        "Prijepolje": {
+          "gross": 76596,
+          "net": 55532
+        },
+        "Sjenica": {
+          "gross": 77278,
+          "net": 55757
+        },
+        "Čajetina": {
+          "gross": 80416,
+          "net": 58105
+        },
+        "Kolubarska oblast": {
+          "gross": 89678,
+          "net": 64784
+        },
+        "Valjevo": {
+          "gross": 90075,
+          "net": 65079
+        },
+        "Lajkovac": {
+          "gross": 103714,
+          "net": 74609
+        },
+        "Ljig": {
+          "gross": 88058,
+          "net": 63545
+        },
+        "Mionica": {
+          "gross": 78721,
+          "net": 57076
+        },
+        "Osečina": {
+          "gross": 78384,
+          "net": 56944
+        },
+        "Ub": {
+          "gross": 87311,
+          "net": 63092
+        },
+        "Mačvanska oblast": {
+          "gross": 85281,
+          "net": 61708
+        },
+        "Šabac": {
+          "gross": 90786,
+          "net": 65669
+        },
+        "Bogatić": {
+          "gross": 77745,
+          "net": 56324
+        },
+        "Vladimirci": {
+          "gross": 77411,
+          "net": 56167
+        },
+        "Koceljeva": {
+          "gross": 76556,
+          "net": 55472
+        },
+        "Krupanj": {
+          "gross": 75852,
+          "net": 55015
+        },
+        "Loznica": {
+          "gross": 82639,
+          "net": 59762
+        },
+        "Ljubovija": {
+          "gross": 84771,
+          "net": 61304
+        },
+        "Mali Zvornik": {
+          "gross": 80445,
+          "net": 58246
+        },
+        "Moravička oblast": {
+          "gross": 88241,
+          "net": 63819
+        },
+        "Čačak": {
+          "gross": 88271,
+          "net": 63887
+        },
+        "Gornji Milanovac": {
+          "gross": 91525,
+          "net": 66123
+        },
+        "Ivanjica": {
+          "gross": 75312,
+          "net": 54640
+        },
+        "Lučani": {
+          "gross": 99641,
+          "net": 71652
+        },
+        "Pomoravska oblast": {
+          "gross": 81752,
+          "net": 59218
+        },
+        "Jagodina": {
+          "gross": 83227,
+          "net": 60363
+        },
+        "Despotovac": {
+          "gross": 79776,
+          "net": 57623
+        },
+        "Paraćin": {
+          "gross": 81471,
+          "net": 59044
+        },
+        "Rekovac": {
+          "gross": 76462,
+          "net": 55269
+        },
+        "Svilajnac": {
+          "gross": 78415,
+          "net": 56704
+        },
+        "Ćuprija": {
+          "gross": 82854,
+          "net": 59947
+        },
+        "Rasinska oblast": {
+          "gross": 84354,
+          "net": 61067
+        },
+        "Kruševac": {
+          "gross": 89035,
+          "net": 64407
+        },
+        "Aleksandrovac": {
+          "gross": 75738,
+          "net": 54879
+        },
+        "Brus": {
+          "gross": 77714,
+          "net": 56424
+        },
+        "Varvarin": {
+          "gross": 75959,
+          "net": 54928
+        },
+        "Trstenik": {
+          "gross": 77357,
+          "net": 56100
+        },
+        "Ćićevac": {
+          "gross": 77480,
+          "net": 56135
+        },
+        "Raška oblast": {
+          "gross": 81542,
+          "net": 59019
+        },
+        "Kraljevo": {
+          "gross": 85783,
+          "net": 62043
+        },
+        "Vrnjačka Banja": {
+          "gross": 76782,
+          "net": 55594
+        },
+        "Novi Pazar": {
+          "gross": 76401,
+          "net": 55363
+        },
+        "Raška": {
+          "gross": 79009,
+          "net": 57220
+        },
+        "Tutin": {
+          "gross": 76192,
+          "net": 55218
+        },
+        "Šumadijska oblast": {
+          "gross": 93806,
+          "net": 67806
+        },
+        "Kragujevac": {
+          "gross": 98246,
+          "net": 70999
+        },
+        "Aranđelovac": {
+          "gross": 88953,
+          "net": 64296
+        },
+        "Batočina": {
+          "gross": 78969,
+          "net": 57122
+        },
+        "Knić": {
+          "gross": 81271,
+          "net": 58893
+        },
+        "Lapovo": {
+          "gross": 81721,
+          "net": 59022
+        },
+        "Rača": {
+          "gross": 80762,
+          "net": 58487
+        },
+        "Topola": {
+          "gross": 80124,
+          "net": 57980
+        },
+        "Region Južne i Istočne Srbije": {
+          "gross": 88931,
+          "net": 64329
+        },
+        "Borska oblast": {
+          "gross": 106708,
+          "net": 76909
+        },
+        "Bor": {
+          "gross": 120389,
+          "net": 86764
+        },
+        "Kladovo": {
+          "gross": 88150,
+          "net": 63574
+        },
+        "Majdanpek": {
+          "gross": 108018,
+          "net": 77724
+        },
+        "Negotin": {
+          "gross": 88064,
+          "net": 63543
+        },
+        "Braničevska oblast": {
+          "gross": 90655,
+          "net": 65378
+        },
+        "Grad Požarevac": {
+          "gross": 98898,
+          "net": 71193
+        },
+        "Požarevac": {
+          "gross": 97390,
+          "net": 70147
+        },
+        "Kostolac": {
+          "gross": 108132,
+          "net": 77603
+        },
+        "Veliko Gradište": {
+          "gross": 78299,
+          "net": 56457
+        },
+        "Golubac": {
+          "gross": 75014,
+          "net": 54236
+        },
+        "Žabari": {
+          "gross": 77782,
+          "net": 56388
+        },
+        "Žagubica": {
+          "gross": 82438,
+          "net": 59607
+        },
+        "Kučevo": {
+          "gross": 82976,
+          "net": 59891
+        },
+        "Malo Crniće": {
+          "gross": 77210,
+          "net": 56036
+        },
+        "Petrovac na Mlavi": {
+          "gross": 76497,
+          "net": 55503
+        },
+        "Zaječarska oblast": {
+          "gross": 84180,
+          "net": 60834
+        },
+        "Zaječar": {
+          "gross": 88268,
+          "net": 63719
+        },
+        "Boljevac": {
+          "gross": 87582,
+          "net": 63149
+        },
+        "Knjaževac": {
+          "gross": 75916,
+          "net": 55093
+        },
+        "Sokobanja": {
+          "gross": 80535,
+          "net": 58148
+        },
+        "Jablanička oblast": {
+          "gross": 77394,
+          "net": 56137
+        },
+        "Leskovac": {
+          "gross": 79228,
+          "net": 57468
+        },
+        "Bojnik": {
+          "gross": 68428,
+          "net": 49706
+        },
+        "Vlasotince": {
+          "gross": 71622,
+          "net": 52009
+        },
+        "Lebane": {
+          "gross": 72593,
+          "net": 52611
+        },
+        "Medveđa": {
+          "gross": 86164,
+          "net": 62230
+        },
+        "Crna Trava": {
+          "gross": 72316,
+          "net": 52380
+        },
+        "Nišavska oblast": {
+          "gross": 94444,
+          "net": 68390
+        },
+        "Grad Niš": {
+          "gross": 99274,
+          "net": 71867
+        },
+        "Medijana": {
+          "gross": 112908,
+          "net": 81574
+        },
+        "Niška Banja": {
+          "gross": 79757,
+          "net": 57925
+        },
+        "Palilula (Niš)": {
+          "gross": 91070,
+          "net": 66049
+        },
+        "Pantelej": {
+          "gross": 93940,
+          "net": 68023
+        },
+        "Crveni Krst": {
+          "gross": 86030,
+          "net": 62471
+        },
+        "Aleksinac": {
+          "gross": 81575,
+          "net": 59048
+        },
+        "Gadžin Han": {
+          "gross": 73355,
+          "net": 53271
+        },
+        "Doljevac": {
+          "gross": 75257,
+          "net": 54658
+        },
+        "Merošina": {
+          "gross": 73743,
+          "net": 53521
+        },
+        "Ražanj": {
+          "gross": 72596,
+          "net": 52646
+        },
+        "Svrljig": {
+          "gross": 71866,
+          "net": 52275
+        },
+        "Pirotska oblast": {
+          "gross": 90737,
+          "net": 65531
+        },
+        "Pirot": {
+          "gross": 95664,
+          "net": 69006
+        },
+        "Babušnica": {
+          "gross": 80516,
+          "net": 58306
+        },
+        "Bela Palanka": {
+          "gross": 76496,
+          "net": 55539
+        },
+        "Dimitrovgrad": {
+          "gross": 78074,
+          "net": 56563
+        },
+        "Podunavska oblast": {
+          "gross": 90468,
+          "net": 65443
+        },
+        "Smederevo": {
+          "gross": 95355,
+          "net": 68862
+        },
+        "Velika Plana": {
+          "gross": 82740,
+          "net": 60021
+        },
+        "Smederevska Palanka": {
+          "gross": 83181,
+          "net": 60359
+        },
+        "Pčinjska oblast": {
+          "gross": 79078,
+          "net": 57258
+        },
+        "Grad Vranje": {
+          "gross": 81475,
+          "net": 59025
+        },
+        "Vranje": {
+          "gross": 81649,
+          "net": 59144
+        },
+        "Vranjska Banja": {
+          "gross": 74272,
+          "net": 54076
+        },
+        "Bosilegrad": {
+          "gross": 73029,
+          "net": 52720
+        },
+        "Bujanovac": {
+          "gross": 72158,
+          "net": 52354
+        },
+        "Vladičin Han": {
+          "gross": 81463,
+          "net": 58962
+        },
+        "Preševo": {
+          "gross": 70123,
+          "net": 50627
+        },
+        "Surdulica": {
+          "gross": 81486,
+          "net": 58912
+        },
+        "Trgovište": {
+          "gross": 77888,
+          "net": 56328
+        },
+        "Toplička oblast": {
+          "gross": 80779,
+          "net": 58502
+        },
+        "Prokuplje": {
+          "gross": 84564,
+          "net": 61230
+        },
+        "Blace": {
+          "gross": 71994,
+          "net": 52204
+        },
+        "Žitorađa": {
+          "gross": 76678,
+          "net": 55604
+        },
+        "Kuršumlija": {
+          "gross": 78247,
+          "net": 56621
+        }
+      }
+    },
+    "2023": {
+      "url": "https://publikacije.stat.gov.rs/G2024/HtmlE/G20241047.html",
+      "records": {
+        "REPUBLIC OF SERBIA": {
+          "gross": 118599,
+          "net": 86007
+        },
+        "SRBIJA – SEVER": {
+          "gross": 132674,
+          "net": 96388
+        },
+        "Beogradski region": {
+          "gross": 150266,
+          "net": 109431
+        },
+        "Beogradska oblast": {
+          "gross": 150266,
+          "net": 109431
+        },
+        "Barajevo": {
+          "gross": 100652,
+          "net": 72756
+        },
+        "Voždovac": {
+          "gross": 156773,
+          "net": 113978
+        },
+        "Vračar": {
+          "gross": 203649,
+          "net": 150205
+        },
+        "Grocka": {
+          "gross": 103377,
+          "net": 74775
+        },
+        "Zvezdara": {
+          "gross": 154842,
+          "net": 112534
+        },
+        "Zemun": {
+          "gross": 139576,
+          "net": 101277
+        },
+        "Lazarevac": {
+          "gross": 125542,
+          "net": 90244
+        },
+        "Mladenovac": {
+          "gross": 98505,
+          "net": 71249
+        },
+        "Novi Beograd": {
+          "gross": 194183,
+          "net": 142355
+        },
+        "Obrenovac": {
+          "gross": 112697,
+          "net": 81350
+        },
+        "Palilula (Beograd)": {
+          "gross": 134595,
+          "net": 97578
+        },
+        "Rakovica": {
+          "gross": 133798,
+          "net": 96805
+        },
+        "Savski venac": {
+          "gross": 190431,
+          "net": 140472
+        },
+        "Sopot": {
+          "gross": 98032,
+          "net": 70869
+        },
+        "Stari grad": {
+          "gross": 209046,
+          "net": 154469
+        },
+        "Surčin": {
+          "gross": 107782,
+          "net": 77951
+        },
+        "Čukarica": {
+          "gross": 142721,
+          "net": 103537
+        },
+        "Region Vojvodine": {
+          "gross": 112441,
+          "net": 81386
+        },
+        "Zapadnobačka oblast": {
+          "gross": 97508,
+          "net": 70449
+        },
+        "Sombor": {
+          "gross": 99945,
+          "net": 72209
+        },
+        "Apatin": {
+          "gross": 95966,
+          "net": 69313
+        },
+        "Kula": {
+          "gross": 95958,
+          "net": 69363
+        },
+        "Odžaci": {
+          "gross": 94095,
+          "net": 67953
+        },
+        "Južnobanatska oblast": {
+          "gross": 110308,
+          "net": 79692
+        },
+        "Pančevo": {
+          "gross": 118051,
+          "net": 85234
+        },
+        "Alibunar": {
+          "gross": 95444,
+          "net": 69053
+        },
+        "Bela Crkva": {
+          "gross": 92730,
+          "net": 67075
+        },
+        "Vršac": {
+          "gross": 113727,
+          "net": 82212
+        },
+        "Kovačica": {
+          "gross": 91548,
+          "net": 66166
+        },
+        "Kovin": {
+          "gross": 99498,
+          "net": 71837
+        },
+        "Opovo": {
+          "gross": 96731,
+          "net": 69968
+        },
+        "Plandište": {
+          "gross": 96906,
+          "net": 70293
+        },
+        "Južnobačka oblast": {
+          "gross": 124966,
+          "net": 90673
+        },
+        "City Novi Sad": {
+          "gross": 139226,
+          "net": 101101
+        },
+        "Bač": {
+          "gross": 88806,
+          "net": 64437
+        },
+        "Bačka Palanka": {
+          "gross": 100471,
+          "net": 72725
+        },
+        "Bački Petrovac": {
+          "gross": 96970,
+          "net": 70396
+        },
+        "Beočin": {
+          "gross": 100967,
+          "net": 73083
+        },
+        "Bečej": {
+          "gross": 98459,
+          "net": 71235
+        },
+        "Vrbas": {
+          "gross": 99190,
+          "net": 71925
+        },
+        "Žabalj": {
+          "gross": 94219,
+          "net": 68216
+        },
+        "Srbobran": {
+          "gross": 90174,
+          "net": 65286
+        },
+        "Sremski Karlovci": {
+          "gross": 109038,
+          "net": 78891
+        },
+        "Temerin": {
+          "gross": 100127,
+          "net": 72380
+        },
+        "Titel": {
+          "gross": 93554,
+          "net": 67645
+        },
+        "Severnobanatska oblast": {
+          "gross": 99771,
+          "net": 72105
+        },
+        "Kikinda": {
+          "gross": 103446,
+          "net": 74760
+        },
+        "Ada": {
+          "gross": 95274,
+          "net": 68873
+        },
+        "Kanjiža": {
+          "gross": 93761,
+          "net": 67732
+        },
+        "Novi Kneževac": {
+          "gross": 97405,
+          "net": 70357
+        },
+        "Senta": {
+          "gross": 101658,
+          "net": 73428
+        },
+        "Čoka": {
+          "gross": 91659,
+          "net": 66395
+        },
+        "Severnobačka oblast": {
+          "gross": 103832,
+          "net": 75127
+        },
+        "Subotica": {
+          "gross": 106114,
+          "net": 76774
+        },
+        "Bačka Topola": {
+          "gross": 96273,
+          "net": 69651
+        },
+        "Mali Iđoš": {
+          "gross": 88517,
+          "net": 64130
+        },
+        "Srednjobanatska oblast": {
+          "gross": 104897,
+          "net": 75797
+        },
+        "Zrenjanin": {
+          "gross": 108602,
+          "net": 78459
+        },
+        "Žitište": {
+          "gross": 97672,
+          "net": 70581
+        },
+        "Nova Crnja": {
+          "gross": 95814,
+          "net": 69237
+        },
+        "Novi Bečej": {
+          "gross": 91787,
+          "net": 66389
+        },
+        "Sečanj": {
+          "gross": 95900,
+          "net": 69352
+        },
+        "Sremska oblast": {
+          "gross": 106495,
+          "net": 76892
+        },
+        "Sremska Mitrovica": {
+          "gross": 106871,
+          "net": 77152
+        },
+        "Inđija": {
+          "gross": 112975,
+          "net": 81518
+        },
+        "Irig": {
+          "gross": 96209,
+          "net": 69696
+        },
+        "Pećinci": {
+          "gross": 106764,
+          "net": 77029
+        },
+        "Ruma": {
+          "gross": 103819,
+          "net": 74936
+        },
+        "Stara Pazova": {
+          "gross": 108114,
+          "net": 78099
+        },
+        "Šid": {
+          "gross": 97202,
+          "net": 70231
+        },
+        "SRBIJA – JUG": {
+          "gross": 100150,
+          "net": 72401
+        },
+        "Region Šumadije i Zapadne Srbije": {
+          "gross": 99093,
+          "net": 71642
+        },
+        "Zlatiborska oblast": {
+          "gross": 98750,
+          "net": 71302
+        },
+        "Grad Užice": {
+          "gross": 110813,
+          "net": 79860
+        },
+        "Užice": {
+          "gross": 111116,
+          "net": 80087
+        },
+        "Sevojno": {
+          "gross": 101442,
+          "net": 72826
+        },
+        "Arilje": {
+          "gross": 86925,
+          "net": 62975
+        },
+        "Bajina Bašta": {
+          "gross": 89469,
+          "net": 64707
+        },
+        "Kosjerić": {
+          "gross": 98083,
+          "net": 70678
+        },
+        "Nova Varoš": {
+          "gross": 91038,
+          "net": 65790
+        },
+        "Požega": {
+          "gross": 100727,
+          "net": 72785
+        },
+        "Priboj": {
+          "gross": 92499,
+          "net": 66900
+        },
+        "Prijepolje": {
+          "gross": 87639,
+          "net": 63492
+        },
+        "Sjenica": {
+          "gross": 91288,
+          "net": 65815
+        },
+        "Čajetina": {
+          "gross": 92181,
+          "net": 66547
+        },
+        "Kolubarska oblast": {
+          "gross": 102332,
+          "net": 73895
+        },
+        "Valjevo": {
+          "gross": 103085,
+          "net": 74440
+        },
+        "Lajkovac": {
+          "gross": 115996,
+          "net": 83473
+        },
+        "Ljig": {
+          "gross": 99826,
+          "net": 72121
+        },
+        "Mionica": {
+          "gross": 90344,
+          "net": 65396
+        },
+        "Osečina": {
+          "gross": 90727,
+          "net": 65844
+        },
+        "Ub": {
+          "gross": 99517,
+          "net": 71870
+        },
+        "Mačvanska oblast": {
+          "gross": 97505,
+          "net": 70527
+        },
+        "Šabac": {
+          "gross": 103499,
+          "net": 74847
+        },
+        "Bogatić": {
+          "gross": 89025,
+          "net": 64482
+        },
+        "Vladimirci": {
+          "gross": 88426,
+          "net": 64135
+        },
+        "Koceljeva": {
+          "gross": 87738,
+          "net": 63577
+        },
+        "Krupanj": {
+          "gross": 87355,
+          "net": 63335
+        },
+        "Loznica": {
+          "gross": 94867,
+          "net": 68564
+        },
+        "Ljubovija": {
+          "gross": 96403,
+          "net": 69636
+        },
+        "Mali Zvornik": {
+          "gross": 92894,
+          "net": 67248
+        },
+        "Moravička oblast": {
+          "gross": 101604,
+          "net": 73431
+        },
+        "Čačak": {
+          "gross": 101310,
+          "net": 73252
+        },
+        "Gornji Milanovac": {
+          "gross": 104152,
+          "net": 75262
+        },
+        "Ivanjica": {
+          "gross": 86985,
+          "net": 63073
+        },
+        "Lučani": {
+          "gross": 120114,
+          "net": 86263
+        },
+        "Pomoravska oblast": {
+          "gross": 93394,
+          "net": 67644
+        },
+        "Jagodina": {
+          "gross": 94763,
+          "net": 68667
+        },
+        "Despotovac": {
+          "gross": 91562,
+          "net": 66102
+        },
+        "Paraćin": {
+          "gross": 93139,
+          "net": 67565
+        },
+        "Rekovac": {
+          "gross": 87197,
+          "net": 63067
+        },
+        "Svilajnac": {
+          "gross": 89414,
+          "net": 64660
+        },
+        "Ćuprija": {
+          "gross": 95220,
+          "net": 68919
+        },
+        "Rasinska oblast": {
+          "gross": 97800,
+          "net": 70810
+        },
+        "Kruševac": {
+          "gross": 104284,
+          "net": 75440
+        },
+        "Aleksandrovac": {
+          "gross": 85019,
+          "net": 61597
+        },
+        "Brus": {
+          "gross": 89156,
+          "net": 64811
+        },
+        "Varvarin": {
+          "gross": 87807,
+          "net": 63586
+        },
+        "Trstenik": {
+          "gross": 88656,
+          "net": 64298
+        },
+        "Ćićevac": {
+          "gross": 88104,
+          "net": 63846
+        },
+        "Raška oblast": {
+          "gross": 92794,
+          "net": 67110
+        },
+        "Kraljevo": {
+          "gross": 97906,
+          "net": 70785
+        },
+        "Vrnjačka Banja": {
+          "gross": 87572,
+          "net": 63363
+        },
+        "Novi Pazar": {
+          "gross": 86686,
+          "net": 62685
+        },
+        "Raška": {
+          "gross": 90075,
+          "net": 65213
+        },
+        "Tutin": {
+          "gross": 85013,
+          "net": 61558
+        },
+        "Šumadijska oblast": {
+          "gross": 106524,
+          "net": 76976
+        },
+        "Kragujevac": {
+          "gross": 111447,
+          "net": 80494
+        },
+        "Aranđelovac": {
+          "gross": 101234,
+          "net": 73256
+        },
+        "Batočina": {
+          "gross": 89830,
+          "net": 64974
+        },
+        "Knić": {
+          "gross": 90864,
+          "net": 65770
+        },
+        "Lapovo": {
+          "gross": 92249,
+          "net": 66599
+        },
+        "Rača": {
+          "gross": 92503,
+          "net": 66945
+        },
+        "Topola": {
+          "gross": 91798,
+          "net": 66419
+        },
+        "Region Južne i Istočne Srbije": {
+          "gross": 101504,
+          "net": 73373
+        },
+        "Borska oblast": {
+          "gross": 121985,
+          "net": 87826
+        },
+        "Bor": {
+          "gross": 137886,
+          "net": 99197
+        },
+        "Kladovo": {
+          "gross": 100862,
+          "net": 72697
+        },
+        "Majdanpek": {
+          "gross": 124029,
+          "net": 89219
+        },
+        "Negotin": {
+          "gross": 98516,
+          "net": 71104
+        },
+        "Braničevska oblast": {
+          "gross": 102633,
+          "net": 73994
+        },
+        "Grad Požarevac": {
+          "gross": 111462,
+          "net": 80235
+        },
+        "Požarevac": {
+          "gross": 109658,
+          "net": 78980
+        },
+        "Kostolac": {
+          "gross": 122898,
+          "net": 88192
+        },
+        "Veliko Gradište": {
+          "gross": 89576,
+          "net": 64553
+        },
+        "Golubac": {
+          "gross": 86642,
+          "net": 62640
+        },
+        "Žabari": {
+          "gross": 88302,
+          "net": 63981
+        },
+        "Žagubica": {
+          "gross": 94189,
+          "net": 68086
+        },
+        "Kučevo": {
+          "gross": 95313,
+          "net": 68774
+        },
+        "Malo Crniće": {
+          "gross": 87448,
+          "net": 63361
+        },
+        "Petrovac na Mlavi": {
+          "gross": 86599,
+          "net": 62738
+        },
+        "Zaječarska oblast": {
+          "gross": 96919,
+          "net": 69983
+        },
+        "Zaječar": {
+          "gross": 101660,
+          "net": 73322
+        },
+        "Boljevac": {
+          "gross": 102898,
+          "net": 74143
+        },
+        "Knjaževac": {
+          "gross": 86424,
+          "net": 62679
+        },
+        "Sokobanja": {
+          "gross": 92059,
+          "net": 66443
+        },
+        "Jablanička oblast": {
+          "gross": 87970,
+          "net": 63747
+        },
+        "Leskovac": {
+          "gross": 89867,
+          "net": 65108
+        },
+        "Bojnik": {
+          "gross": 79026,
+          "net": 57392
+        },
+        "Vlasotince": {
+          "gross": 81067,
+          "net": 58842
+        },
+        "Lebane": {
+          "gross": 83626,
+          "net": 60574
+        },
+        "Medveđa": {
+          "gross": 99205,
+          "net": 71668
+        },
+        "Crna Trava": {
+          "gross": 82432,
+          "net": 59667
+        },
+        "Nišavska oblast": {
+          "gross": 108018,
+          "net": 78163
+        },
+        "Grad Niš": {
+          "gross": 113453,
+          "net": 82067
+        },
+        "Medijana": {
+          "gross": 129179,
+          "net": 93269
+        },
+        "Niška Banja": {
+          "gross": 91187,
+          "net": 66209
+        },
+        "Palilula (Niš)": {
+          "gross": 104018,
+          "net": 75353
+        },
+        "Pantelej": {
+          "gross": 107572,
+          "net": 77870
+        },
+        "Crveni Krst": {
+          "gross": 97140,
+          "net": 70440
+        },
+        "Aleksinac": {
+          "gross": 93689,
+          "net": 67783
+        },
+        "Gadžin Han": {
+          "gross": 82720,
+          "net": 60099
+        },
+        "Doljevac": {
+          "gross": 87494,
+          "net": 63538
+        },
+        "Merošina": {
+          "gross": 85569,
+          "net": 62022
+        },
+        "Ražanj": {
+          "gross": 83760,
+          "net": 60712
+        },
+        "Svrljig": {
+          "gross": 81295,
+          "net": 59104
+        },
+        "Pirotska oblast": {
+          "gross": 102570,
+          "net": 74058
+        },
+        "Pirot": {
+          "gross": 108502,
+          "net": 78233
+        },
+        "Babušnica": {
+          "gross": 89872,
+          "net": 65098
+        },
+        "Bela Palanka": {
+          "gross": 86643,
+          "net": 62887
+        },
+        "Dimitrovgrad": {
+          "gross": 87380,
+          "net": 63346
+        },
+        "Podunavska oblast": {
+          "gross": 103130,
+          "net": 74540
+        },
+        "Smederevo": {
+          "gross": 108137,
+          "net": 78035
+        },
+        "Velika Plana": {
+          "gross": 95082,
+          "net": 68879
+        },
+        "Smederevska Palanka": {
+          "gross": 95806,
+          "net": 69467
+        },
+        "Pčinjska oblast": {
+          "gross": 89715,
+          "net": 64946
+        },
+        "Grad Vranje": {
+          "gross": 92103,
+          "net": 66714
+        },
+        "Vranje": {
+          "gross": 92319,
+          "net": 66865
+        },
+        "Vranjska Banja": {
+          "gross": 83559,
+          "net": 60764
+        },
+        "Bosilegrad": {
+          "gross": 86077,
+          "net": 62097
+        },
+        "Bujanovac": {
+          "gross": 83669,
+          "net": 60655
+        },
+        "Vladičin Han": {
+          "gross": 91627,
+          "net": 66329
+        },
+        "Preševo": {
+          "gross": 79229,
+          "net": 57201
+        },
+        "Surdulica": {
+          "gross": 92115,
+          "net": 66574
+        },
+        "Trgovište": {
+          "gross": 85708,
+          "net": 62012
+        },
+        "Toplička oblast": {
+          "gross": 93160,
+          "net": 67417
+        },
+        "Prokuplje": {
+          "gross": 96879,
+          "net": 70051
+        },
+        "Blace": {
+          "gross": 81737,
+          "net": 59284
+        },
+        "Žitorađa": {
+          "gross": 88282,
+          "net": 63961
+        },
+        "Kuršumlija": {
+          "gross": 92834,
+          "net": 67211
+        }
+      }
+    },
+    "2024": {
+      "url": "https://publikacije.stat.gov.rs/G2025/HtmlE/G20251049.html",
+      "records": {
+        "REPUBLIC OF SERBIA": {
+          "gross": 135403,
+          "net": 98143
+        },
+        "SRBIJA – SEVER": {
+          "gross": 150839,
+          "net": 109504
+        },
+        "Beogradski region": {
+          "gross": 170452,
+          "net": 124010
+        },
+        "Beogradska oblast": {
+          "gross": 170452,
+          "net": 124010
+        },
+        "Barajevo": {
+          "gross": 116406,
+          "net": 84165
+        },
+        "Voždovac": {
+          "gross": 177597,
+          "net": 128987
+        },
+        "Vračar": {
+          "gross": 228678,
+          "net": 168265
+        },
+        "Grocka": {
+          "gross": 119373,
+          "net": 86322
+        },
+        "Zvezdara": {
+          "gross": 175574,
+          "net": 127484
+        },
+        "Zemun": {
+          "gross": 158765,
+          "net": 115091
+        },
+        "Lazarevac": {
+          "gross": 139497,
+          "net": 100355
+        },
+        "Mladenovac": {
+          "gross": 112901,
+          "net": 81605
+        },
+        "Novi Beograd": {
+          "gross": 217368,
+          "net": 158987
+        },
+        "Obrenovac": {
+          "gross": 127330,
+          "net": 91929
+        },
+        "Palilula (Beograd)": {
+          "gross": 153865,
+          "net": 111480
+        },
+        "Rakovica": {
+          "gross": 152528,
+          "net": 110291
+        },
+        "Savski venac": {
+          "gross": 217917,
+          "net": 160731
+        },
+        "Sopot": {
+          "gross": 113626,
+          "net": 82163
+        },
+        "Stari grad": {
+          "gross": 238746,
+          "net": 176214
+        },
+        "Surčin": {
+          "gross": 124504,
+          "net": 90055
+        },
+        "Čukarica": {
+          "gross": 162097,
+          "net": 117540
+        },
+        "Region Vojvodine": {
+          "gross": 128154,
+          "net": 92725
+        },
+        "Zapadnobačka oblast": {
+          "gross": 111027,
+          "net": 80253
+        },
+        "Sombor": {
+          "gross": 113046,
+          "net": 81719
+        },
+        "Apatin": {
+          "gross": 108833,
+          "net": 78627
+        },
+        "Kula": {
+          "gross": 110029,
+          "net": 79561
+        },
+        "Odžaci": {
+          "gross": 108571,
+          "net": 78452
+        },
+        "Južnobanatska oblast": {
+          "gross": 126466,
+          "net": 91352
+        },
+        "Pančevo": {
+          "gross": 135349,
+          "net": 97689
+        },
+        "Alibunar": {
+          "gross": 110200,
+          "net": 79805
+        },
+        "Bela Crkva": {
+          "gross": 106376,
+          "net": 76919
+        },
+        "Vršac": {
+          "gross": 129687,
+          "net": 93742
+        },
+        "Kovačica": {
+          "gross": 106018,
+          "net": 76639
+        },
+        "Kovin": {
+          "gross": 114454,
+          "net": 82698
+        },
+        "Opovo": {
+          "gross": 110391,
+          "net": 79776
+        },
+        "Plandište": {
+          "gross": 110898,
+          "net": 80382
+        },
+        "Južnobačka oblast": {
+          "gross": 142150,
+          "net": 103034
+        },
+        "City Novi Sad": {
+          "gross": 157742,
+          "net": 114397
+        },
+        "Bač": {
+          "gross": 101429,
+          "net": 73508
+        },
+        "Bačka Palanka": {
+          "gross": 114354,
+          "net": 82768
+        },
+        "Bački Petrovac": {
+          "gross": 109322,
+          "net": 79289
+        },
+        "Beočin": {
+          "gross": 117507,
+          "net": 85050
+        },
+        "Bečej": {
+          "gross": 111882,
+          "net": 80887
+        },
+        "Vrbas": {
+          "gross": 113441,
+          "net": 82164
+        },
+        "Žabalj": {
+          "gross": 108608,
+          "net": 78613
+        },
+        "Srbobran": {
+          "gross": 104669,
+          "net": 75817
+        },
+        "Sremski Karlovci": {
+          "gross": 124832,
+          "net": 90310
+        },
+        "Temerin": {
+          "gross": 114562,
+          "net": 82849
+        },
+        "Titel": {
+          "gross": 107567,
+          "net": 77744
+        },
+        "Severnobanatska oblast": {
+          "gross": 113216,
+          "net": 81839
+        },
+        "Kikinda": {
+          "gross": 116862,
+          "net": 84446
+        },
+        "Ada": {
+          "gross": 107946,
+          "net": 78060
+        },
+        "Kanjiža": {
+          "gross": 107748,
+          "net": 77953
+        },
+        "Novi Kneževac": {
+          "gross": 111190,
+          "net": 80321
+        },
+        "Senta": {
+          "gross": 114856,
+          "net": 82976
+        },
+        "Čoka": {
+          "gross": 105301,
+          "net": 76291
+        },
+        "Severnobačka oblast": {
+          "gross": 118284,
+          "net": 85605
+        },
+        "Subotica": {
+          "gross": 120671,
+          "net": 87337
+        },
+        "Bačka Topola": {
+          "gross": 110080,
+          "net": 79618
+        },
+        "Mali Iđoš": {
+          "gross": 102879,
+          "net": 74541
+        },
+        "Srednjobanatska oblast": {
+          "gross": 119132,
+          "net": 86086
+        },
+        "Zrenjanin": {
+          "gross": 122910,
+          "net": 88788
+        },
+        "Žitište": {
+          "gross": 111837,
+          "net": 80881
+        },
+        "Nova Crnja": {
+          "gross": 109079,
+          "net": 78888
+        },
+        "Novi Bečej": {
+          "gross": 105344,
+          "net": 76212
+        },
+        "Sečanj": {
+          "gross": 111301,
+          "net": 80505
+        },
+        "Sremska oblast": {
+          "gross": 121531,
+          "net": 87758
+        },
+        "Sremska Mitrovica": {
+          "gross": 120973,
+          "net": 87305
+        },
+        "Inđija": {
+          "gross": 128349,
+          "net": 92652
+        },
+        "Irig": {
+          "gross": 109086,
+          "net": 79077
+        },
+        "Pećinci": {
+          "gross": 121883,
+          "net": 87904
+        },
+        "Ruma": {
+          "gross": 118315,
+          "net": 85415
+        },
+        "Stara Pazova": {
+          "gross": 124532,
+          "net": 89978
+        },
+        "Šid": {
+          "gross": 112125,
+          "net": 81046
+        },
+        "SRBIJA – JUG": {
+          "gross": 115033,
+          "net": 83152
+        },
+        "Region Šumadije i Zapadne Srbije": {
+          "gross": 114030,
+          "net": 82433
+        },
+        "Zlatiborska oblast": {
+          "gross": 113018,
+          "net": 81568
+        },
+        "Grad Užice": {
+          "gross": 126326,
+          "net": 90991
+        },
+        "Užice": {
+          "gross": 126687,
+          "net": 91261
+        },
+        "Sevojno": {
+          "gross": 115614,
+          "net": 82957
+        },
+        "Arilje": {
+          "gross": 100412,
+          "net": 72771
+        },
+        "Bajina Bašta": {
+          "gross": 102969,
+          "net": 74426
+        },
+        "Kosjerić": {
+          "gross": 111986,
+          "net": 80695
+        },
+        "Nova Varoš": {
+          "gross": 105006,
+          "net": 75827
+        },
+        "Požega": {
+          "gross": 115726,
+          "net": 83639
+        },
+        "Priboj": {
+          "gross": 105728,
+          "net": 76450
+        },
+        "Prijepolje": {
+          "gross": 99486,
+          "net": 71945
+        },
+        "Sjenica": {
+          "gross": 105101,
+          "net": 75841
+        },
+        "Čajetina": {
+          "gross": 106670,
+          "net": 76947
+        },
+        "Kolubarska oblast": {
+          "gross": 117615,
+          "net": 84912
+        },
+        "Valjevo": {
+          "gross": 119040,
+          "net": 85906
+        },
+        "Lajkovac": {
+          "gross": 129069,
+          "net": 92924
+        },
+        "Ljig": {
+          "gross": 115720,
+          "net": 83540
+        },
+        "Mionica": {
+          "gross": 104615,
+          "net": 75757
+        },
+        "Osečina": {
+          "gross": 104099,
+          "net": 75580
+        },
+        "Ub": {
+          "gross": 114518,
+          "net": 82769
+        },
+        "Mačvanska oblast": {
+          "gross": 111999,
+          "net": 81036
+        },
+        "Šabac": {
+          "gross": 118225,
+          "net": 85566
+        },
+        "Bogatić": {
+          "gross": 101071,
+          "net": 73270
+        },
+        "Vladimirci": {
+          "gross": 102495,
+          "net": 74312
+        },
+        "Koceljeva": {
+          "gross": 102106,
+          "net": 74000
+        },
+        "Krupanj": {
+          "gross": 102619,
+          "net": 74325
+        },
+        "Loznica": {
+          "gross": 109364,
+          "net": 79008
+        },
+        "Ljubovija": {
+          "gross": 111310,
+          "net": 80461
+        },
+        "Mali Zvornik": {
+          "gross": 107307,
+          "net": 77667
+        },
+        "Moravička oblast": {
+          "gross": 117162,
+          "net": 84691
+        },
+        "Čačak": {
+          "gross": 116784,
+          "net": 84441
+        },
+        "Gornji Milanovac": {
+          "gross": 119590,
+          "net": 86455
+        },
+        "Ivanjica": {
+          "gross": 99921,
+          "net": 72514
+        },
+        "Lučani": {
+          "gross": 140044,
+          "net": 100601
+        },
+        "Pomoravska oblast": {
+          "gross": 107343,
+          "net": 77729
+        },
+        "Jagodina": {
+          "gross": 108315,
+          "net": 78495
+        },
+        "Despotovac": {
+          "gross": 104533,
+          "net": 75480
+        },
+        "Paraćin": {
+          "gross": 108216,
+          "net": 78431
+        },
+        "Rekovac": {
+          "gross": 99421,
+          "net": 71985
+        },
+        "Svilajnac": {
+          "gross": 102015,
+          "net": 73794
+        },
+        "Ćuprija": {
+          "gross": 110076,
+          "net": 79604
+        },
+        "Rasinska oblast": {
+          "gross": 113397,
+          "net": 82048
+        },
+        "Kruševac": {
+          "gross": 120663,
+          "net": 87223
+        },
+        "Aleksandrovac": {
+          "gross": 98286,
+          "net": 71185
+        },
+        "Brus": {
+          "gross": 103217,
+          "net": 75039
+        },
+        "Varvarin": {
+          "gross": 101480,
+          "net": 73467
+        },
+        "Trstenik": {
+          "gross": 103443,
+          "net": 74953
+        },
+        "Ćićevac": {
+          "gross": 102817,
+          "net": 74499
+        },
+        "Raška oblast": {
+          "gross": 106423,
+          "net": 76963
+        },
+        "Kraljevo": {
+          "gross": 112090,
+          "net": 81037
+        },
+        "Vrnjačka Banja": {
+          "gross": 101529,
+          "net": 73454
+        },
+        "Novi Pazar": {
+          "gross": 99296,
+          "net": 71804
+        },
+        "Raška": {
+          "gross": 103790,
+          "net": 75112
+        },
+        "Tutin": {
+          "gross": 98723,
+          "net": 71505
+        },
+        "Šumadijska oblast": {
+          "gross": 122867,
+          "net": 88797
+        },
+        "Kragujevac": {
+          "gross": 128497,
+          "net": 92814
+        },
+        "Aranđelovac": {
+          "gross": 116079,
+          "net": 83990
+        },
+        "Batočina": {
+          "gross": 105055,
+          "net": 76151
+        },
+        "Knić": {
+          "gross": 106004,
+          "net": 76722
+        },
+        "Lapovo": {
+          "gross": 106379,
+          "net": 76837
+        },
+        "Rača": {
+          "gross": 106454,
+          "net": 77123
+        },
+        "Topola": {
+          "gross": 106201,
+          "net": 76853
+        },
+        "Region Južne i Istočne Srbije": {
+          "gross": 116330,
+          "net": 84083
+        },
+        "Borska oblast": {
+          "gross": 139709,
+          "net": 100654
+        },
+        "Bor": {
+          "gross": 158118,
+          "net": 113893
+        },
+        "Kladovo": {
+          "gross": 113541,
+          "net": 81943
+        },
+        "Majdanpek": {
+          "gross": 140981,
+          "net": 101288
+        },
+        "Negotin": {
+          "gross": 112471,
+          "net": 81183
+        },
+        "Braničevska oblast": {
+          "gross": 117306,
+          "net": 84557
+        },
+        "Grad Požarevac": {
+          "gross": 126949,
+          "net": 91383
+        },
+        "Požarevac": {
+          "gross": 125212,
+          "net": 90166
+        },
+        "Kostolac": {
+          "gross": 137759,
+          "net": 98961
+        },
+        "Veliko Gradište": {
+          "gross": 103601,
+          "net": 74626
+        },
+        "Golubac": {
+          "gross": 100353,
+          "net": 72501
+        },
+        "Žabari": {
+          "gross": 100640,
+          "net": 73023
+        },
+        "Žagubica": {
+          "gross": 109718,
+          "net": 79258
+        },
+        "Kučevo": {
+          "gross": 108313,
+          "net": 78093
+        },
+        "Malo Crniće": {
+          "gross": 101113,
+          "net": 73077
+        },
+        "Petrovac na Mlavi": {
+          "gross": 100176,
+          "net": 72534
+        },
+        "Zaječarska oblast": {
+          "gross": 111890,
+          "net": 80799
+        },
+        "Zaječar": {
+          "gross": 117444,
+          "net": 84743
+        },
+        "Boljevac": {
+          "gross": 117782,
+          "net": 84890
+        },
+        "Knjaževac": {
+          "gross": 100386,
+          "net": 72736
+        },
+        "Sokobanja": {
+          "gross": 105631,
+          "net": 76234
+        },
+        "Jablanička oblast": {
+          "gross": 100633,
+          "net": 72924
+        },
+        "Leskovac": {
+          "gross": 102937,
+          "net": 74572
+        },
+        "Bojnik": {
+          "gross": 90431,
+          "net": 65698
+        },
+        "Vlasotince": {
+          "gross": 92849,
+          "net": 67386
+        },
+        "Lebane": {
+          "gross": 95660,
+          "net": 69292
+        },
+        "Medveđa": {
+          "gross": 109902,
+          "net": 79527
+        },
+        "Crna Trava": {
+          "gross": 92446,
+          "net": 66925
+        },
+        "Nišavska oblast": {
+          "gross": 123859,
+          "net": 89583
+        },
+        "Grad Niš": {
+          "gross": 130110,
+          "net": 94046
+        },
+        "Medijana": {
+          "gross": 147973,
+          "net": 106728
+        },
+        "Niška Banja": {
+          "gross": 105813,
+          "net": 76758
+        },
+        "Palilula (Niš)": {
+          "gross": 119142,
+          "net": 86288
+        },
+        "Pantelej": {
+          "gross": 123721,
+          "net": 89522
+        },
+        "Crveni Krst": {
+          "gross": 111803,
+          "net": 80972
+        },
+        "Aleksinac": {
+          "gross": 106464,
+          "net": 77041
+        },
+        "Gadžin Han": {
+          "gross": 95089,
+          "net": 69092
+        },
+        "Doljevac": {
+          "gross": 100414,
+          "net": 73053
+        },
+        "Merošina": {
+          "gross": 97661,
+          "net": 70848
+        },
+        "Ražanj": {
+          "gross": 96258,
+          "net": 69814
+        },
+        "Svrljig": {
+          "gross": 96083,
+          "net": 69958
+        },
+        "Pirotska oblast": {
+          "gross": 116595,
+          "net": 84216
+        },
+        "Pirot": {
+          "gross": 122822,
+          "net": 88608
+        },
+        "Babušnica": {
+          "gross": 104051,
+          "net": 75353
+        },
+        "Bela Palanka": {
+          "gross": 98977,
+          "net": 71831
+        },
+        "Dimitrovgrad": {
+          "gross": 100812,
+          "net": 73054
+        },
+        "Podunavska oblast": {
+          "gross": 118240,
+          "net": 85443
+        },
+        "Smederevo": {
+          "gross": 123730,
+          "net": 89282
+        },
+        "Velika Plana": {
+          "gross": 109074,
+          "net": 78985
+        },
+        "Smederevska Palanka": {
+          "gross": 110788,
+          "net": 80274
+        },
+        "Pčinjska oblast": {
+          "gross": 102895,
+          "net": 74485
+        },
+        "Grad Vranje": {
+          "gross": 105106,
+          "net": 76127
+        },
+        "Vranje": {
+          "gross": 105414,
+          "net": 76344
+        },
+        "Vranjska Banja": {
+          "gross": 93169,
+          "net": 67715
+        },
+        "Bosilegrad": {
+          "gross": 98738,
+          "net": 71159
+        },
+        "Bujanovac": {
+          "gross": 96774,
+          "net": 70162
+        },
+        "Vladičin Han": {
+          "gross": 107465,
+          "net": 77772
+        },
+        "Preševo": {
+          "gross": 91385,
+          "net": 65985
+        },
+        "Surdulica": {
+          "gross": 104283,
+          "net": 75390
+        },
+        "Trgovište": {
+          "gross": 99719,
+          "net": 72183
+        },
+        "Toplička oblast": {
+          "gross": 105574,
+          "net": 76436
+        },
+        "Prokuplje": {
+          "gross": 109098,
+          "net": 78942
+        },
+        "Blace": {
+          "gross": 94685,
+          "net": 68689
+        },
+        "Žitorađa": {
+          "gross": 99613,
+          "net": 72222
+        },
+        "Kuršumlija": {
+          "gross": 106242,
+          "net": 76896
+        }
+      }
+    },
+    "2025": {
+      "url": "https://publikacije.stat.gov.rs/G2026/HtmlE/G20261050.html",
+      "records": {
+        "REPUBLIC OF SERBIA": {
+          "gross": 151086,
+          "net": 109462
+        },
+        "SRBIJA – SEVER": {
+          "gross": 167502,
+          "net": 121504
+        },
+        "Beogradski region": {
+          "gross": 188439,
+          "net": 136911
+        },
+        "Beogradska oblast": {
+          "gross": 188439,
+          "net": 136911
+        },
+        "Barajevo": {
+          "gross": 131453,
+          "net": 95017
+        },
+        "Voždovac": {
+          "gross": 196547,
+          "net": 142554
+        },
+        "Vračar": {
+          "gross": 247679,
+          "net": 181664
+        },
+        "Grocka": {
+          "gross": 134810,
+          "net": 97460
+        },
+        "Zvezdara": {
+          "gross": 193909,
+          "net": 140610
+        },
+        "Zemun": {
+          "gross": 176912,
+          "net": 128136
+        },
+        "Lazarevac": {
+          "gross": 153137,
+          "net": 110208
+        },
+        "Mladenovac": {
+          "gross": 127809,
+          "net": 92374
+        },
+        "Novi Beograd": {
+          "gross": 239519,
+          "net": 174881
+        },
+        "Obrenovac": {
+          "gross": 142555,
+          "net": 103072
+        },
+        "Palilula (Beograd)": {
+          "gross": 171190,
+          "net": 123940
+        },
+        "Rakovica": {
+          "gross": 170449,
+          "net": 123175
+        },
+        "Savski venac": {
+          "gross": 237093,
+          "net": 174381
+        },
+        "Sopot": {
+          "gross": 130389,
+          "net": 94299
+        },
+        "Stari grad": {
+          "gross": 255495,
+          "net": 187785
+        },
+        "Surčin": {
+          "gross": 138673,
+          "net": 100374
+        },
+        "Čukarica": {
+          "gross": 179883,
+          "net": 130315
+        },
+        "Region Vojvodine": {
+          "gross": 143125,
+          "net": 103566
+        },
+        "Zapadnobačka oblast": {
+          "gross": 124021,
+          "net": 89641
+        },
+        "Sombor": {
+          "gross": 126247,
+          "net": 91245
+        },
+        "Apatin": {
+          "gross": 122711,
+          "net": 88684
+        },
+        "Kula": {
+          "gross": 122822,
+          "net": 88801
+        },
+        "Odžaci": {
+          "gross": 120539,
+          "net": 87109
+        },
+        "Južnobanatska oblast": {
+          "gross": 141775,
+          "net": 102435
+        },
+        "Pančevo": {
+          "gross": 151637,
+          "net": 109437
+        },
+        "Alibunar": {
+          "gross": 124255,
+          "net": 89962
+        },
+        "Bela Crkva": {
+          "gross": 119201,
+          "net": 86171
+        },
+        "Vršac": {
+          "gross": 144779,
+          "net": 104782
+        },
+        "Kovačica": {
+          "gross": 119604,
+          "net": 86565
+        },
+        "Kovin": {
+          "gross": 127849,
+          "net": 92436
+        },
+        "Opovo": {
+          "gross": 125425,
+          "net": 90653
+        },
+        "Plandište": {
+          "gross": 125640,
+          "net": 90941
+        },
+        "Južnobačka oblast": {
+          "gross": 157928,
+          "net": 114433
+        },
+        "Grad Novi Sad": {
+          "gross": 174469,
+          "net": 126469
+        },
+        "Bač": {
+          "gross": 113269,
+          "net": 82201
+        },
+        "Bačka Palanka": {
+          "gross": 128316,
+          "net": 92889
+        },
+        "Bački Petrovac": {
+          "gross": 122367,
+          "net": 88739
+        },
+        "Beočin": {
+          "gross": 131203,
+          "net": 94845
+        },
+        "Bečej": {
+          "gross": 126033,
+          "net": 91214
+        },
+        "Vrbas": {
+          "gross": 126414,
+          "net": 91505
+        },
+        "Žabalj": {
+          "gross": 123044,
+          "net": 89078
+        },
+        "Srbobran": {
+          "gross": 118512,
+          "net": 85776
+        },
+        "Sremski Karlovci": {
+          "gross": 140771,
+          "net": 101812
+        },
+        "Temerin": {
+          "gross": 129537,
+          "net": 93722
+        },
+        "Titel": {
+          "gross": 121038,
+          "net": 87510
+        },
+        "Severnobanatska oblast": {
+          "gross": 126813,
+          "net": 91759
+        },
+        "Kikinda": {
+          "gross": 130757,
+          "net": 94578
+        },
+        "Ada": {
+          "gross": 120250,
+          "net": 87010
+        },
+        "Kanjiža": {
+          "gross": 120614,
+          "net": 87358
+        },
+        "Novi Kneževac": {
+          "gross": 124653,
+          "net": 90082
+        },
+        "Senta": {
+          "gross": 129192,
+          "net": 93435
+        },
+        "Čoka": {
+          "gross": 119057,
+          "net": 86419
+        },
+        "Severnobačka oblast": {
+          "gross": 132955,
+          "net": 96323
+        },
+        "Subotica": {
+          "gross": 135572,
+          "net": 98241
+        },
+        "Bačka Topola": {
+          "gross": 123810,
+          "net": 89552
+        },
+        "Mali Iđoš": {
+          "gross": 116358,
+          "net": 84378
+        },
+        "Srednjobanatska oblast": {
+          "gross": 132970,
+          "net": 96105
+        },
+        "Zrenjanin": {
+          "gross": 137027,
+          "net": 98995
+        },
+        "Žitište": {
+          "gross": 124464,
+          "net": 90077
+        },
+        "Nova Crnja": {
+          "gross": 123327,
+          "net": 89155
+        },
+        "Novi Bečej": {
+          "gross": 118461,
+          "net": 85781
+        },
+        "Sečanj": {
+          "gross": 124455,
+          "net": 90040
+        },
+        "Sremska oblast": {
+          "gross": 136342,
+          "net": 98482
+        },
+        "Sremska Mitrovica": {
+          "gross": 134957,
+          "net": 97421
+        },
+        "Inđija": {
+          "gross": 144997,
+          "net": 104658
+        },
+        "Irig": {
+          "gross": 122339,
+          "net": 88706
+        },
+        "Pećinci": {
+          "gross": 134572,
+          "net": 97154
+        },
+        "Ruma": {
+          "gross": 132725,
+          "net": 95850
+        },
+        "Stara Pazova": {
+          "gross": 140607,
+          "net": 101652
+        },
+        "Šid": {
+          "gross": 124749,
+          "net": 90141
+        },
+        "SRBIJA – JUG": {
+          "gross": 129283,
+          "net": 93468
+        },
+        "Region Šumadije i Zapadne Srbije": {
+          "gross": 128068,
+          "net": 92602
+        },
+        "Zlatiborska oblast": {
+          "gross": 126820,
+          "net": 91564
+        },
+        "Grad Užice": {
+          "gross": 140763,
+          "net": 101458
+        },
+        "Užice": {
+          "gross": 141272,
+          "net": 101833
+        },
+        "Sevojno": {
+          "gross": 126796,
+          "net": 91163
+        },
+        "Arilje": {
+          "gross": 112473,
+          "net": 81523
+        },
+        "Bajina Bašta": {
+          "gross": 116000,
+          "net": 83884
+        },
+        "Kosjerić": {
+          "gross": 126699,
+          "net": 91323
+        },
+        "Nova Varoš": {
+          "gross": 118811,
+          "net": 85760
+        },
+        "Požega": {
+          "gross": 129595,
+          "net": 93658
+        },
+        "Priboj": {
+          "gross": 120810,
+          "net": 87336
+        },
+        "Prijepolje": {
+          "gross": 113198,
+          "net": 81878
+        },
+        "Sjenica": {
+          "gross": 116614,
+          "net": 84161
+        },
+        "Čajetina": {
+          "gross": 120142,
+          "net": 86753
+        },
+        "Kolubarska oblast": {
+          "gross": 132138,
+          "net": 95462
+        },
+        "Valjevo": {
+          "gross": 134345,
+          "net": 97011
+        },
+        "Lajkovac": {
+          "gross": 141746,
+          "net": 102126
+        },
+        "Ljig": {
+          "gross": 130070,
+          "net": 94027
+        },
+        "Mionica": {
+          "gross": 116634,
+          "net": 84499
+        },
+        "Osečina": {
+          "gross": 115665,
+          "net": 83801
+        },
+        "Ub": {
+          "gross": 129446,
+          "net": 93694
+        },
+        "Mačvanska oblast": {
+          "gross": 125812,
+          "net": 91084
+        },
+        "Šabac": {
+          "gross": 132234,
+          "net": 95703
+        },
+        "Bogatić": {
+          "gross": 114774,
+          "net": 83259
+        },
+        "Vladimirci": {
+          "gross": 116352,
+          "net": 84585
+        },
+        "Koceljeva": {
+          "gross": 115624,
+          "net": 83754
+        },
+        "Krupanj": {
+          "gross": 115622,
+          "net": 83747
+        },
+        "Loznica": {
+          "gross": 122741,
+          "net": 88770
+        },
+        "Ljubovija": {
+          "gross": 126990,
+          "net": 92091
+        },
+        "Mali Zvornik": {
+          "gross": 121521,
+          "net": 88069
+        },
+        "Moravička oblast": {
+          "gross": 131276,
+          "net": 94913
+        },
+        "Čačak": {
+          "gross": 131203,
+          "net": 94901
+        },
+        "Gornji Milanovac": {
+          "gross": 134241,
+          "net": 96971
+        },
+        "Ivanjica": {
+          "gross": 113600,
+          "net": 82467
+        },
+        "Lučani": {
+          "gross": 150314,
+          "net": 108105
+        },
+        "Pomoravska oblast": {
+          "gross": 121075,
+          "net": 87627
+        },
+        "Jagodina": {
+          "gross": 121594,
+          "net": 88073
+        },
+        "Despotovac": {
+          "gross": 118054,
+          "net": 85298
+        },
+        "Paraćin": {
+          "gross": 122949,
+          "net": 88998
+        },
+        "Rekovac": {
+          "gross": 111737,
+          "net": 80908
+        },
+        "Svilajnac": {
+          "gross": 115390,
+          "net": 83432
+        },
+        "Ćuprija": {
+          "gross": 123988,
+          "net": 89645
+        },
+        "Rasinska oblast": {
+          "gross": 126784,
+          "net": 91722
+        },
+        "Kruševac": {
+          "gross": 133598,
+          "net": 96585
+        },
+        "Aleksandrovac": {
+          "gross": 112396,
+          "net": 81403
+        },
+        "Brus": {
+          "gross": 115947,
+          "net": 84085
+        },
+        "Varvarin": {
+          "gross": 114972,
+          "net": 83158
+        },
+        "Trstenik": {
+          "gross": 117579,
+          "net": 85165
+        },
+        "Ćićevac": {
+          "gross": 119578,
+          "net": 86653
+        },
+        "Raška oblast": {
+          "gross": 120392,
+          "net": 87094
+        },
+        "Kraljevo": {
+          "gross": 126617,
+          "net": 91579
+        },
+        "Vrnjačka Banja": {
+          "gross": 115765,
+          "net": 83730
+        },
+        "Novi Pazar": {
+          "gross": 112529,
+          "net": 81426
+        },
+        "Raška": {
+          "gross": 117746,
+          "net": 85194
+        },
+        "Tutin": {
+          "gross": 111651,
+          "net": 80850
+        },
+        "Šumadijska oblast": {
+          "gross": 137446,
+          "net": 99339
+        },
+        "Kragujevac": {
+          "gross": 143461,
+          "net": 103636
+        },
+        "Aranđelovac": {
+          "gross": 129123,
+          "net": 93406
+        },
+        "Batočina": {
+          "gross": 119994,
+          "net": 86906
+        },
+        "Knić": {
+          "gross": 120697,
+          "net": 87345
+        },
+        "Lapovo": {
+          "gross": 120678,
+          "net": 87252
+        },
+        "Rača": {
+          "gross": 120130,
+          "net": 87046
+        },
+        "Topola": {
+          "gross": 119155,
+          "net": 86223
+        },
+        "Region Južne i Istočne Srbije": {
+          "gross": 130869,
+          "net": 94599
+        },
+        "Borska oblast": {
+          "gross": 156716,
+          "net": 112825
+        },
+        "Bor": {
+          "gross": 175793,
+          "net": 126444
+        },
+        "Kladovo": {
+          "gross": 129342,
+          "net": 93355
+        },
+        "Majdanpek": {
+          "gross": 159459,
+          "net": 114639
+        },
+        "Negotin": {
+          "gross": 127576,
+          "net": 92076
+        },
+        "Braničevska oblast": {
+          "gross": 131667,
+          "net": 94950
+        },
+        "Grad Požarevac": {
+          "gross": 141940,
+          "net": 102220
+        },
+        "Požarevac": {
+          "gross": 140381,
+          "net": 101125
+        },
+        "Kostolac": {
+          "gross": 151448,
+          "net": 108892
+        },
+        "Veliko Gradište": {
+          "gross": 116681,
+          "net": 84114
+        },
+        "Golubac": {
+          "gross": 113712,
+          "net": 82191
+        },
+        "Žabari": {
+          "gross": 112956,
+          "net": 82049
+        },
+        "Žagubica": {
+          "gross": 124385,
+          "net": 90016
+        },
+        "Kučevo": {
+          "gross": 123581,
+          "net": 89118
+        },
+        "Malo Crniće": {
+          "gross": 113837,
+          "net": 82274
+        },
+        "Petrovac na Mlavi": {
+          "gross": 113305,
+          "net": 82000
+        },
+        "Zaječarska oblast": {
+          "gross": 127122,
+          "net": 91898
+        },
+        "Zaječar": {
+          "gross": 133755,
+          "net": 96675
+        },
+        "Boljevac": {
+          "gross": 132940,
+          "net": 95921
+        },
+        "Knjaževac": {
+          "gross": 113421,
+          "net": 82165
+        },
+        "Sokobanja": {
+          "gross": 119377,
+          "net": 86218
+        },
+        "Jablanička oblast": {
+          "gross": 114470,
+          "net": 82932
+        },
+        "Leskovac": {
+          "gross": 117059,
+          "net": 84787
+        },
+        "Bojnik": {
+          "gross": 103243,
+          "net": 74982
+        },
+        "Vlasotince": {
+          "gross": 105413,
+          "net": 76469
+        },
+        "Lebane": {
+          "gross": 108234,
+          "net": 78430
+        },
+        "Medveđa": {
+          "gross": 126335,
+          "net": 91290
+        },
+        "Crna Trava": {
+          "gross": 108859,
+          "net": 78781
+        },
+        "Nišavska oblast": {
+          "gross": 139104,
+          "net": 100624
+        },
+        "Grad Niš": {
+          "gross": 146029,
+          "net": 105576
+        },
+        "Medijana": {
+          "gross": 164794,
+          "net": 118929
+        },
+        "Niška Banja": {
+          "gross": 119209,
+          "net": 86426
+        },
+        "Palilula (Niš)": {
+          "gross": 134319,
+          "net": 97278
+        },
+        "Pantelej": {
+          "gross": 140104,
+          "net": 101362
+        },
+        "Crveni Krst": {
+          "gross": 126764,
+          "net": 91815
+        },
+        "Aleksinac": {
+          "gross": 119381,
+          "net": 86408
+        },
+        "Gadžin Han": {
+          "gross": 108273,
+          "net": 78586
+        },
+        "Doljevac": {
+          "gross": 111597,
+          "net": 81036
+        },
+        "Merošina": {
+          "gross": 109843,
+          "net": 79706
+        },
+        "Ražanj": {
+          "gross": 110818,
+          "net": 80340
+        },
+        "Svrljig": {
+          "gross": 109396,
+          "net": 79747
+        },
+        "Pirotska oblast": {
+          "gross": 129236,
+          "net": 93388
+        },
+        "Pirot": {
+          "gross": 134890,
+          "net": 97343
+        },
+        "Babušnica": {
+          "gross": 117978,
+          "net": 85464
+        },
+        "Bela Palanka": {
+          "gross": 112474,
+          "net": 81633
+        },
+        "Dimitrovgrad": {
+          "gross": 114928,
+          "net": 83458
+        },
+        "Podunavska oblast": {
+          "gross": 132406,
+          "net": 95669
+        },
+        "Smederevo": {
+          "gross": 138150,
+          "net": 99718
+        },
+        "Velika Plana": {
+          "gross": 122301,
+          "net": 88550
+        },
+        "Smederevska Palanka": {
+          "gross": 125109,
+          "net": 90525
+        },
+        "Pčinjska oblast": {
+          "gross": 116121,
+          "net": 84071
+        },
+        "Grad Vranje": {
+          "gross": 118918,
+          "net": 86122
+        },
+        "Vranje": {
+          "gross": 119243,
+          "net": 86353
+        },
+        "Vranjska Banja": {
+          "gross": 106405,
+          "net": 77192
+        },
+        "Bosilegrad": {
+          "gross": 109406,
+          "net": 78994
+        },
+        "Bujanovac": {
+          "gross": 109503,
+          "net": 79392
+        },
+        "Vladičin Han": {
+          "gross": 120104,
+          "net": 86927
+        },
+        "Preševo": {
+          "gross": 102234,
+          "net": 73895
+        },
+        "Surdulica": {
+          "gross": 118242,
+          "net": 85515
+        },
+        "Trgovište": {
+          "gross": 112003,
+          "net": 81140
+        },
+        "Toplička oblast": {
+          "gross": 118851,
+          "net": 86059
+        },
+        "Prokuplje": {
+          "gross": 122238,
+          "net": 88461
+        },
+        "Blace": {
+          "gross": 109361,
+          "net": 79317
+        },
+        "Žitorađa": {
+          "gross": 111279,
+          "net": 80746
+        },
+        "Kuršumlija": {
+          "gross": 120246,
+          "net": 87017
+        }
+      }
+    }
+  }
+}
