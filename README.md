@@ -43,3 +43,7 @@ This is a first edition. GDP yields, employment specializations, measured land c
 ## Hosting
 
 Deploy `dist/` to a static host. `.openai/hosting.json` records the private Sites project. No database, API keys or server runtime are required. Google Fonts are optional; system serif and sans-serif fallbacks work without them.
+
+## Eurostat economy advisor
+
+The economy advisor presents national GDP, GDP per person and real GDP growth for 2022–2025, with a year selector and nominal GDP chart. The exact JSON-stat API responses are pinned in `data/eurostat-*.json`; `scripts/integrate_eurostat.py` validates dimensions and preserves observation flags. GDP/growth use `nama_10_gdp` with `B1GQ`, `RS`, and units `CP_MEUR`/`CLV_PCH_PRE`; per-capita GDP uses `nama_10_pc` and `CP_EUR_HAB`. The snapshot was retrieved 11 December 2026. Its 2024 and 2025 observations are provisional. The national GDP analogy is called “gold yield”; no economic values are assigned to cities or map cells.

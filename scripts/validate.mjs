@@ -23,3 +23,12 @@ assert.equal(d.cities.find(c=>c.name==='Novi Sad').population,368743);
 assert.equal(d.wonders.length,3);
 assert.ok(d.rivers.length>0);
 console.log(`Validated ${grid.size} hex round trips, elevation bounds, ${d.cities.length} RZS city joins and population totals, rivers and heritage.`);
+for(const [key,s] of Object.entries(d.economy.series)){
+ assert.equal(s.records.length,4,key);
+ assert.deepEqual(s.records.map(r=>r.year),[2022,2023,2024,2025]);
+ assert.ok(s.records.every(r=>Number.isFinite(r.value)));
+ assert.equal(s.records.at(-1).flag,'p');
+}
+assert.equal(d.economy.series.gdp.records.at(-1).value,90087.1);
+assert.equal(d.economy.series['per-capita'].records.at(-1).value,13750);
+console.log('Validated Eurostat observations, units in importer, year alignment and provisional flags.');
