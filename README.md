@@ -38,7 +38,7 @@ Natural Earth's de facto border representation is retained. Kosovo is shown sepa
 
 Inspired by Andrej Karpathy's [USA Civ](https://karpathy.ai/usaciv/). The original MIT-licensed hex-grid module is reused at `dist/vendor/hex.js`, with its license retained. The Serbia renderer and interface are newly implemented. The US-specific statistics and art assumptions are not transplanted into Serbian data.
 
-This is a first edition. GDP yields, employment specializations, measured land cover, municipality polygons, energy and resource inventories, advisor screens and a complete settlement catalogue remain future work. Those values are not fabricated in this version.
+This is a first edition. Measured land cover, finer historical boundaries and local GDP yields remain future work. Those values are not fabricated in this version.
 
 ## Hosting
 
@@ -47,3 +47,9 @@ Deploy `dist/` to a static host. `.openai/hosting.json` records the private Site
 ## Eurostat economy advisor
 
 The economy advisor presents national GDP, GDP per person and real GDP growth for 2022–2025, with a year selector and nominal GDP chart. The exact JSON-stat API responses are pinned in `data/eurostat-*.json`; `scripts/integrate_eurostat.py` validates dimensions and preserves observation flags. GDP/growth use `nama_10_gdp` with `B1GQ`, `RS`, and units `CP_MEUR`/`CLV_PCH_PRE`; per-capita GDP uses `nama_10_pc` and `CP_EUR_HAB`. The snapshot was retrieved 11 December 2026. Its 2024 and 2025 observations are provisional. The national GDP analogy is called “gold yield”; no economic values are assigned to cities or map cells.
+
+## Municipalities and places
+
+The municipality lens joins 145 geoBoundaries polygons (2017, OpenStreetMap contributors, ODbL) to RZS annual-average population and workplace employment for 2022. The Explorer includes 173 RZS profiles. Five administrative city totals overlap their constituent units. Sector shares use classified employment; the district label uses the highest location quotient among sectors with at least 5% local share and a quotient above one. See the bundled municipalities-meta.json for source tables and reconciliation.
+
+The settlement gazetteer contains 492 Serbia-coded populated places from GeoNames cities500 (CC BY 4.0, 11 December 2026). GeoNames rank controls symbol detail. UNESCO records include 13 components of five inscribed properties and nine selected tentative locations. Industry records include source URLs, vintage and operating-status notes. These layers are distributed as standalone snapshots in dist/data/.
