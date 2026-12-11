@@ -1,6 +1,80 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182c2a"><meta name="description" content="Explore Serbia as a Civilization-inspired hex atlas, with real elevation, rivers, cities and cultural heritage."><title>Serbia Civ — a living atlas</title><link rel="stylesheet" href="usaciv/cityview.css"><link rel="stylesheet" href="style.css?v=9b71e8cd8f"><link rel="stylesheet" href="discovery.css?v=d6abce3efb"></head><body>
-<header><a class="brand" href="./"><span class="crest">♜</span><span>SERBIA <b>CIV</b><small>STRATEGY ATLAS</small></span></a><div class="national"><span title="RZS 2022 census reporting area, excluding Kosovo">2022 CENSUS <strong>6,647,003</strong></span><span>CAPITAL <strong>Belgrade</strong></span><span>ATLAS <strong>8 km hexes</strong></span></div><div class="header-actions"><button id="header-explorer">Explorer</button><button id="header-economy">Economy</button><button id="about">About & sources <span>?</span></button></div></header>
-<main><canvas id="map" aria-label="Interactive hex map of Serbia. Use the city search and Explorer for keyboard access." tabindex="0"></canvas><div class="vignette"></div>
-<section class="tools"><h1>Explore Serbia</h1><label class="search"><span>⌕</span><input id="search" placeholder="Search places and industry…" aria-label="Search places and industry"><kbd>/</kbd></label><label class="lens-picker">Map lens <select id="lens-select" aria-label="Map lens"></select></label><div id="results" hidden></div><div class="lens-box"><div class="section-label">MAP LENS</div><div class="lenses"><button data-lens="terrain" class="active"><span>♧</span>Terrain</button><button data-lens="landcover"><span>▨</span>Land cover</button><button data-lens="farms"><span>♧</span>Farm resources</button><button data-lens="parks"><span>△</span>Natural wonders</button><button data-lens="elevation"><span>△</span>Elevation</button><button data-lens="cities"><span>♜</span>Cities</button><button data-lens="population"><span>◉</span>Population</button><button data-lens="employment"><span>▦</span>Municipalities</button><button data-lens="salary-growth"><span>↗</span>Net salary growth</button><button data-lens="employment-growth"><span>↗</span>Employment growth</button><button data-lens="workplace"><span>⇄</span>Where people work</button><button data-lens="tourism"><span>☼</span>Seasonal tourism</button><button data-lens="density"><span>▧</span>Population density</button><button data-lens="manufacturing"><span>⚙</span>Manufacturing</button><button data-lens="agriculture"><span>♧</span>Agricultural workers</button><button data-lens="professionals"><span>✎</span>Professionals</button><button data-lens="specialization"><span>⬡</span>Specialization</button><button data-lens="industry"><span>ϟ</span>Industry</button><button data-lens="heritage"><span>◇</span>Heritage</button></div><p id="lens-note">Measured land cover and relief. Select a city for its districts or a patch of land for its cover.</p></div><button class="explorer-open" id="explorer" aria-label="Open the explorer">☷ <span>Explorer<small>Map salary and employment growth</small></span><span>+</span></button><button class="explorer-open economy-open" id="economy" aria-label="Open economy advisor">◈ <span>Economy advisor<small>National indicators and municipal pay</small></span><span>+</span></button></section>
-<aside id="detail" class="detail" hidden></aside><section id="growth-explorer" aria-label="Municipal growth Explorer" hidden></section><div class="map-label"><span>РЕПУБЛИКА СРБИЈА</span><b>S E R B I A</b></div><div class="compass">N<span aria-hidden="true"></span></div><div class="controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset map view">⌖</button></div><div class="legend"><div class="district-map-key"><b>CITY DISTRICTS</b><span>Select a plaque for local jobs and specialization.</span></div><b id="legend-title">TERRAIN</b><div id="legend-items"><span><i style="background:#a7b978"></i>Lowlands</span><span><i style="background:#728c66"></i>Hills</span><span><i style="background:#a8a18a"></i>Mountains</span><span><i style="background:#74b3bd"></i>Rivers</span></div><div id="lens-controls" hidden></div><div id="route-key" hidden><span class="road-key">Road</span><span class="rail-key">Rail</span></div><button id="territory-key" type="button" hidden>Disputed boundary · Kosovo</button><small id="scale">50 km</small><div class="scale-line"></div></div><div id="tooltip" hidden></div><footer><span>Drag to explore · Scroll to zoom · Click a hex</span><button id="coverage">WorldCover 2021 · Map sources ⓘ</button></footer><div id="loading">Surveying Serbia…</div></main>
-<dialog id="modal"><button class="close" aria-label="Close dialog">×</button><div id="modal-body"></div></dialog><script type="module" src="app.js?v=32fb61d86b"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#172330">
+  <meta name="description" content="Explore Serbia as a Civilization-inspired hex atlas with real terrain, cities, resources and municipal statistics.">
+  <title>Serbia Civ — a living atlas</title>
+  <link rel="icon" href="crest.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="usaciv/cityview.css">
+  <link rel="stylesheet" href="style.css?v=9b71e8cd8f">
+  <link rel="stylesheet" href="discovery.css?v=d6abce3efb">
+  <link rel="stylesheet" href="panel-theme.css">
+  <link rel="stylesheet" href="atlas-menu.css">
+</head>
+<body>
+<header id="ribbon">
+  <h1><a href="./" aria-label="Serbia Civ home"><img src="crest.svg" width="30" height="30" alt=""><span>Serbia Civ</span></a></h1>
+  <nav id="national-totals" aria-label="National indicators"></nav>
+  <div class="atlas-search" role="search">
+    <label for="search" class="sr-only">Search places and industry</label>
+    <span data-icon="search"></span><input id="search" type="search" placeholder="Search Serbia…" autocomplete="off" spellcheck="false" aria-controls="results"><kbd>/</kbd>
+    <div id="results" aria-label="Matching places" hidden></div>
+  </div>
+  <nav id="ribbon-actions" aria-label="Atlas tools">
+    <button id="advisors-button" class="hud-button" aria-label="Advisors" aria-controls="advisors-panel" aria-haspopup="dialog" aria-expanded="false" title="Advisors"><span data-icon="d-government-plaza"></span><span class="button-name">Advisors</span></button>
+    <button id="share-button" class="hud-button" aria-label="Share this view" title="Share this view" aria-haspopup="dialog" aria-controls="share-panel" aria-expanded="false"><span data-icon="share"></span><span class="button-name">Share</span></button>
+    <button id="about" class="hud-button" aria-label="Almanac and sources" title="Almanac and sources"><span data-icon="pedia"></span><span class="button-name">Almanac</span></button>
+  </nav>
+  <section id="advisors-panel" class="floating-panel" role="dialog" aria-labelledby="advisors-title" hidden>
+    <div class="panel-heading"><h2 id="advisors-title">Advisors</h2><button data-dismiss aria-label="Close advisors">×</button></div>
+    <div class="advisor-links">
+      <button id="header-economy"><span data-icon="y-gold"></span><span><strong>Economy</strong><small>National indicators and municipal pay</small></span></button>
+      <button id="header-explorer"><span data-icon="l-density"></span><span><strong>Explorer</strong><small>Compare growth on the map</small></span></button>
+      <button id="place-directory"><span data-icon="terrain"></span><span><strong>Place directory</strong><small>Cities, towns and points of interest</small></span></button>
+    </div>
+  </section>
+  <section id="share-panel" class="floating-panel" role="dialog" aria-labelledby="share-title" hidden>
+    <div class="panel-heading"><h2 id="share-title">Share this view</h2><button data-dismiss aria-label="Close share panel">×</button></div>
+    <div class="share-body"><label for="share-link">Link to this lens or place</label><input id="share-link" readonly><button class="hud-button" id="copy-link">Copy link</button><span id="share-status" role="status"></span></div>
+  </section>
+</header>
+<main>
+  <canvas id="map" aria-label="Interactive hex map of Serbia. Use search or the place directory for keyboard access." tabindex="0"></canvas>
+  <div class="vignette"></div>
+  <aside id="detail" class="detail" aria-label="Place details" hidden></aside>
+  <section id="growth-explorer" aria-label="Municipal growth Explorer" hidden></section>
+  <div class="map-label" aria-hidden="true"><span>РЕПУБЛИКА СРБИЈА</span><b>S E R B I A</b></div>
+  <div class="controls" aria-label="Map navigation">
+    <button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button id="reset" aria-label="Reset map view" title="Reset map view">⌖</button>
+  </div>
+  <div id="overview-wrap">
+    <button id="overview-toggle" aria-controls="overview-content" aria-expanded="true" title="Toggle overview map"><span data-icon="terrain"></span>Overview <span class="fold-mark" aria-hidden="true">▾</span></button>
+    <div id="overview-content"><canvas id="overview" aria-label="Overview map. Click to recenter, or use the arrow keys and Enter." tabindex="0"></canvas></div>
+  </div>
+  <div id="map-scale"><span class="scale-line"></span><small id="scale">50 km</small></div>
+  <div id="lens-area">
+    <section id="lens-catalogue" class="floating-panel" role="dialog" aria-labelledby="catalogue-title" hidden>
+      <div class="panel-heading"><h2 id="catalogue-title">Choose a lens</h2><button data-dismiss aria-label="Close lens picker">×</button></div>
+      <div id="lens-groups"></div>
+    </section>
+    <section id="map-key" class="floating-panel" aria-labelledby="legend-title" hidden>
+      <div class="panel-heading"><h2 id="legend-title">Terrain</h2><button data-dismiss aria-label="Close map key">×</button></div>
+      <div class="key-content"><p id="lens-note"></p><div id="legend-items"></div><div id="lens-controls" hidden></div>
+        <div id="route-key" hidden><span class="road-key">Road</span><span class="rail-key">Rail</span></div>
+        <button id="territory-key" type="button" hidden>Disputed boundary · Kosovo</button>
+      </div>
+    </section>
+    <nav id="lens-dock" aria-label="Map lenses">
+      <button id="key-button" class="hud-button" aria-expanded="false" aria-controls="map-key" title="Map key"><span data-icon="map"></span><span class="key-label">Key</span></button>
+      <div id="quick-lenses"></div>
+      <button id="lenses-button" class="hud-button" aria-controls="lens-catalogue" aria-haspopup="dialog" aria-expanded="false" title="Choose a map lens (L)"><span data-icon="layers"></span><span>Lenses</span><span aria-hidden="true" class="caret">▴</span></button>
+    </nav>
+  </div>
+  <div id="tooltip" hidden></div><div id="loading" role="status">Surveying Serbia…</div>
+</main>
+<dialog id="modal"><button class="close" aria-label="Close dialog">×</button><div id="modal-body"></div></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
