@@ -1,0 +1,165 @@
+/* USA Civ's shared panel colours also feed the original City View components. */
+:is(#detail, #growth-explorer, #modal) {
+  --ink: #efe4c6;
+  --ink-dim: #c9c0aa;
+  --gold: #c9a45c;
+  --gold-bright: #ecd08e;
+  --line: rgba(201, 164, 92, .40);
+  --rule: rgba(201, 164, 92, .24);
+  --panel-field: #111c28;
+  --panel-head: #26384a;
+  --panel-active: linear-gradient(180deg, #524529, #372f1e);
+  --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  color-scheme: dark;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--gold);
+  border-radius: 6px;
+  background: linear-gradient(165deg, #233345 0, #192633 155px, #111b26 100%);
+  box-shadow: 0 0 0 1px #0c1016aa, 0 8px 26px #08111c66,
+              inset 0 1px 0 #fff0c314;
+  scrollbar-color: #746746 #172432;
+}
+#modal::backdrop { background: #070e18a6; backdrop-filter: blur(2px); }
+:is(#detail, #growth-explorer, #modal) h2 {
+  color: var(--gold-bright);
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: .025em;
+  line-height: 1.12;
+  overflow-wrap: break-word;
+}
+:is(#detail, #growth-explorer, #modal) h3 {
+  color: var(--gold-bright);
+  font-family: var(--serif);
+  font-weight: 500;
+}
+:is(#detail, #growth-explorer, #modal) :is(.tag, .eyebrow, .cv-kind) {
+  color: var(--gold-bright);
+  letter-spacing: .16em;
+}
+:is(#detail, #growth-explorer, #modal) :is(p, small, label) { color: var(--ink-dim); }
+:is(#detail, #growth-explorer, #modal) a,
+#detail .cover-link { color: var(--gold-bright); text-underline-offset: 3px; }
+:is(#detail, #growth-explorer, #modal) summary { color: var(--ink); cursor: pointer; }
+:is(#detail, #growth-explorer, #modal) :is(a, summary):hover { color: #fff3cf; }
+:is(#detail, #growth-explorer, #modal) :focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+:is(#detail, #growth-explorer, #modal) :is(select, input[type="search"]) {
+  color: var(--ink);
+  border: 1px solid #776848;
+  border-radius: 4px;
+  background-color: var(--panel-field);
+}
+:is(#detail, #growth-explorer, #modal) select { font-family: inherit; }
+:is(#detail, #growth-explorer, #modal) input[type="search"]::placeholder { color: #b5b0a0; }
+:is(#detail, #growth-explorer, #modal) :is(td, th) { border-color: var(--rule); }
+:is(#detail, #growth-explorer, #modal) th { color: var(--ink-dim); }
+:is(#detail, #modal) :is(.close, .city-link),
+#growth-explorer :is(.gx-close, #gx-city, #gx-directory, .gx-filter button) {
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, #2d4052, #1c2a39);
+}
+:is(#detail, #modal) .close, #growth-explorer .gx-close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  font: 22px/1 var(--serif);
+}
+:is(#detail, #modal) :is(.close, .city-link):hover,
+#growth-explorer :is(.gx-close, #gx-city, #gx-directory, .gx-filter button):enabled:hover {
+  color: #fff3cf;
+  border-color: var(--gold);
+}
+
+/* Explorer */
+#growth-explorer .gx-heading {
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line);
+}
+#growth-explorer .gx-heading h2 { font-size: clamp(1.45rem, 2.6vw, 1.85rem); }
+#growth-explorer .gx-plot {
+  background: #192735;
+  border: 1px solid var(--rule);
+  box-shadow: inset 0 1px 4px #060d1666;
+}
+#growth-explorer .gx-empty::after { background: #192735; color: var(--ink-dim); }
+#growth-explorer .adv-ptip { background: #101923f2; color: var(--ink); border-color: var(--gold); }
+#growth-explorer .adv-shint { color: var(--ink-dim); }
+#growth-explorer .gx-filter button:first-child { background: var(--panel-active) !important; }
+#growth-explorer :is(.gx-active, .gx-table) { border-color: var(--rule); }
+#growth-explorer .gx-table thead { background: var(--panel-head); }
+#growth-explorer .gx-table th button { color: var(--ink); }
+#growth-explorer .gx-table thead th[aria-sort]:not([aria-sort="none"]) { color: var(--gold-bright); }
+#growth-explorer .gx-table tbody tr:nth-child(even) { background: #ffffff07; }
+#growth-explorer .gx-table tbody tr:hover { background: #c9a45c20; }
+#growth-explorer .gx-table .gx-selected { background: #51452e !important; }
+#growth-explorer .gx-selected th button, #growth-explorer .gx-count { color: var(--gold-bright); }
+
+/* Economy, directory and almanac */
+#modal #modal-body { color: var(--ink); }
+#modal li { color: var(--ink-dim); }
+#modal :is(.source-row, .econ-views, #economy-trend, .mun-rank-table, .mun-compare tbody tr) {
+  border-color: var(--rule);
+}
+#modal td button { color: var(--gold-bright); text-underline-offset: 3px; }
+#modal :is(.source-row small, .mun-compare small, .econ-flags) { color: var(--ink-dim); }
+#modal .econ-views button { color: var(--ink-dim); }
+#modal .econ-views button[aria-pressed="true"] {
+  color: var(--gold-bright);
+  border-bottom-color: var(--gold);
+}
+#modal .econ-grid button {
+  color: var(--ink);
+  background: linear-gradient(170deg, #293b4d, #192632);
+  border-color: var(--rule);
+}
+#modal .econ-grid button strong { color: var(--gold-bright); font-family: var(--serif); }
+#modal .econ-grid button:is(:hover, :focus-visible) { border-color: var(--gold); }
+#modal .econ-grid button[aria-pressed="true"] {
+  color: #fff3cf;
+  background: var(--panel-active);
+  border-color: var(--gold);
+}
+#modal .econ-trend text { fill: var(--ink-dim); }
+#modal .econ-trend .trend-value { fill: var(--ink); }
+#modal .econ-trend path:first-child { stroke: #746b56; }
+#modal .econ-trend path:nth-child(2) { stroke: #85b9b0; }
+#modal .econ-trend circle { fill: #85b9b0; stroke: var(--panel-field); }
+#modal .econ-trend circle[r="5"] { fill: var(--gold-bright); }
+#modal :is(.mun-rank-table thead th, .mun-compare thead) { background: var(--panel-head); }
+#modal .mun-benchmark { color: var(--gold-bright); background: #c9a45c13; }
+#modal .mun-bar.bar-0 { background: #85b9b0; }
+#modal .mun-bar.bar-1 { background: #d9b878; }
+
+/* Place cards and City View */
+#detail :is(.value, .municipal-value) { color: var(--gold-bright); font-family: var(--serif); }
+#detail :is(.metric-name, .sex-labels) { color: var(--ink-dim); }
+#detail :is(hr, #tour-card-controls) { border-color: var(--rule); }
+#detail .cover-reading, #detail .pill {
+  color: var(--ink);
+  background: #253647;
+  border-color: var(--line);
+}
+#detail #tour-card-controls select { background: var(--panel-field); border-color: var(--line); }
+#detail #tour-card-controls input { accent-color: var(--gold); }
+#detail #tour-card-data svg text { fill: var(--ink-dim); }
+#detail #tour-card-data svg rect { fill: #81a9a5; }
+#detail #tour-card-data svg rect[fill="#895520"] { fill: var(--gold-bright); }
+#detail #tour-card-data svg path { stroke: var(--ink-dim); }
+#detail .city-heading {
+  background: linear-gradient(100deg, #2c4054, #1c2b3a);
+  border-bottom-color: var(--line);
+}
+#detail .cv-tabs { background: #162331; border-color: var(--line); }
+#detail .cv-tabs button { color: var(--ink); }
+#detail .cv-tabs button:hover { color: var(--gold-bright); }
+#detail .cv-kind, #detail .citizen-readout { color: var(--gold-bright); }
+#detail .cv-big { background: #101b25; border-color: var(--rule); }
+#detail .citizen-slot:focus-visible { outline-color: #493717; }
