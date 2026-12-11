@@ -1,0 +1,179 @@
+{
+  "source": "Eurostat",
+  "retrieved": "2026-12-11",
+  "years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "series": {
+    "inflation": {
+      "code": "prc_hicp_ainr",
+      "label": "Consumer price inflation",
+      "description": "Percentage change in the annual average all-items Harmonised Index of Consumer Prices compared with the previous year.",
+      "unit": "%",
+      "filters": {
+        "freq": "A",
+        "geo": "RS",
+        "unit": "RCH_A_AVG",
+        "coicop18": "TOTAL"
+      },
+      "updated": "2026-09-17T11:00:00+0200",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_ainr/default/table?lang=en",
+      "api": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_ainr?lang=EN&freq=A&geo=RS&unit=RCH_A_AVG&coicop18=TOTAL&sinceTimePeriod=2022&untilTimePeriod=2025",
+      "records": [
+        {
+          "year": 2022,
+          "value": 11.7,
+          "flag": "",
+          "status": ""
+        },
+        {
+          "year": 2023,
+          "value": 12.1,
+          "flag": "",
+          "status": ""
+        },
+        {
+          "year": 2024,
+          "value": 4.8,
+          "flag": "",
+          "status": ""
+        },
+        {
+          "year": 2025,
+          "value": 4.1,
+          "flag": "",
+          "status": ""
+        }
+      ]
+    },
+    "employment": {
+      "code": "lfsi_emp_a",
+      "label": "Employment rate",
+      "description": "Employed residents aged 20–64 as a percentage of all residents aged 20–64. Annual Labour Force Survey, both sexes.",
+      "unit": "%",
+      "filters": {
+        "freq": "A",
+        "geo": "RS",
+        "unit": "PC_POP",
+        "age": "Y20-64",
+        "sex": "T",
+        "indic_em": "EMP_LFS"
+      },
+      "updated": "2026-12-10T23:00:00+0100",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_a/default/table?lang=en",
+      "api": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_emp_a?lang=EN&freq=A&geo=RS&unit=PC_POP&age=Y20-64&sex=T&indic_em=EMP_LFS&sinceTimePeriod=2022&untilTimePeriod=2025",
+      "records": [
+        {
+          "year": 2022,
+          "value": 68.8,
+          "flag": "",
+          "status": ""
+        },
+        {
+          "year": 2023,
+          "value": 69.6,
+          "flag": "",
+          "status": ""
+        },
+        {
+          "year": 2024,
+          "value": 71.3,
+          "flag": "",
+          "status": ""
+        },
+        {
+          "year": 2025,
+          "value": 71.6,
+          "flag": "",
+          "status": ""
+        }
+      ]
+    },
+    "unemployment": {
+      "code": "une_rt_a",
+      "label": "Unemployment rate",
+      "description": "Unemployed people aged 15–74 as a percentage of the labour force aged 15–74. Annual Labour Force Survey, both sexes.",
+      "unit": "%",
+      "filters": {
+        "freq": "A",
+        "geo": "RS",
+        "unit": "PC_ACT",
+        "age": "Y15-74",
+        "sex": "T"
+      },
+      "updated": "2026-12-10T23:00:00+0100",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_a/default/table?lang=en",
+      "api": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a?lang=EN&freq=A&geo=RS&unit=PC_ACT&age=Y15-74&sex=T&sinceTimePeriod=2022&untilTimePeriod=2025",
+      "records": [
+        {
+          "year": 2022,
+          "value": 9.6,
+          "flag": "",
+          "status": ""
+        },
+        {
+          "year": 2023,
+          "value": 9.5,
+          "flag": "",
+          "status": ""
+        },
+        {
+          "year": 2024,
+          "value": 8.6,
+          "flag": "",
+          "status": ""
+        },
+        {
+          "year": 2025,
+          "value": 8.7,
+          "flag": "",
+          "status": ""
+        }
+      ]
+    },
+    "investment": {
+      "code": "nama_10_gdp",
+      "label": "Fixed investment",
+      "description": "Gross fixed capital formation as a percentage of GDP. This measures acquisitions less disposals of fixed assets in the national accounts.",
+      "unit": "%",
+      "filters": {
+        "freq": "A",
+        "geo": "RS",
+        "unit": "PC_GDP",
+        "na_item": "P51G"
+      },
+      "updated": "2026-12-09T23:00:00+0100",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=en",
+      "api": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&freq=A&geo=RS&unit=PC_GDP&na_item=P51G&sinceTimePeriod=2022&untilTimePeriod=2025",
+      "records": [
+        {
+          "year": 2022,
+          "value": 23.9,
+          "flag": "",
+          "status": ""
+        },
+        {
+          "year": 2023,
+          "value": 23.4,
+          "flag": "",
+          "status": ""
+        },
+        {
+          "year": 2024,
+          "value": 23.8,
+          "flag": "p",
+          "status": "provisional"
+        },
+        {
+          "year": 2025,
+          "value": 22.8,
+          "flag": "p",
+          "status": "provisional"
+        }
+      ]
+    }
+  }
+}
