@@ -8,7 +8,8 @@ globalThis.fetch = async url => ({
   json: async () => JSON.parse(await readFile(new URL('../dist/'+url, import.meta.url),'utf8'))
 });
 globalThis.Path2D = class { moveTo(){} lineTo(){} closePath(){} };
-const atlas={};
+const base = await (await fetch('data/atlas.json')).json();
+const atlas={cities:base.cities};
 await loadLayers(atlas,(x,y)=>[x,y]);
 assert.equal(atlas.provinces.length,145);
 assert.ok(atlas.provinces.filter(p=>p.employment!=null).length>=140);
@@ -26,10 +27,36 @@ const {districtHexes} = await import('../dist/city-plaques.js');
 const {makeGrid} = await import('../dist/vendor/hex.js');
 const {hasIcon} = await import('../dist/usaciv/icons.js');
 const {areaKm2, municipalLenses, metricColor, metricLabel} = await import('../dist/municipal-lenses.js');
-const base = await (await fetch('data/atlas.json')).json();
 const grid = makeGrid(base.grid);
 const cityCell = city => grid.cellAt((city.lon-18)*79.9, (46.5-city.lat)*111.2);
-const occupied = new Set(base.cities.map(cityCell));
+const {mapDetail,placeCentres} = await import('../dist/map-detail.js');
+const occupied = placeCentres(atlas.centres,grid,base.cells,(lon,lat)=>[(lon-18)*79.9,(46.5-lat)*111.2]);
+assert.equal(atlas.towns.length,117);
+assert.equal(occupied.size,145);
+assert.equal(new Set(atlas.centres.map(p=>p.name)).size,145);
+for (const c of atlas.centres) {
+  assert.equal(base.cells[c.cell].o,1,c.name);
+  assert.equal(occupied.get(c.cell),c);
+  if (c.kind==='town') {
+    assert.equal(c.region.id,c.regionId,c.name);
+    assert.ok(c.region.occupations.total>0,c.name);
+    assert.ok(!atlas.otherSettlements.some(p=>p.id===c.id),c.name);
+  } else assert.equal(c.cell,cityCell(c),c.name);
+}
+for (const [name,pop] of Object.entries({'Prijepolje':32315,'Nova Varoš':13626,'Gornji Milanovac':39125,'Negotin':28467,'Požarevac':68871})) {
+  const matches=atlas.centres.filter(p=>p.name===name);
+  assert.equal(matches.length,1,name);
+  assert.equal(matches[0].population,pop,name);
+}
+assert.deepEqual([9,10,22,44].map(r=>mapDetail(r).lod),['far','mid','near','close']);
+assert.ok(mapDetail(10).roadRank>0 && mapDetail(10).railRank===0);
+assert.ok(mapDetail(22).railRank>0 && mapDetail(22).resources);
+assert.equal(mapDetail(44).settlementRank,0);
+for(const paths of [atlas.transport.roads,atlas.transport.rail]){
+  assert.ok(paths.length>100);
+  assert.ok(paths.every(path=>path.points.length>=2 && Number.isFinite(path.rank)));
+}
+
 for (const profile of atlas.profiles) {
   const model = cityModel(profile, profile, atlas.nationalJobs);
   for (const industry of model.industries) {
@@ -42,11 +69,11 @@ for (const profile of atlas.profiles) {
   assert.equal((figures.match(/class="citizen-slot"/g) || []).length, 20, profile.name);
   assert.ok(!figures.includes('NaN'), profile.name);
 }
-for (const city of base.cities) {
+for (const city of atlas.centres) {
   const region = provinceForName(atlas.provinces, city.name);
   assert.ok(region?.sectorsList, city.name);
   const {districts} = cityModel(city, region, atlas.nationalJobs);
-  const sites = districtHexes(grid, base.cells, cityCell(city), districts, occupied);
+  const sites = districtHexes(grid, base.cells, city.cell, districts, occupied);
   assert.equal(new Set(sites.map(s => s.cell)).size, districts.length, city.name);
   for (const {district,cell} of sites) {
     assert.equal(base.cells[cell].o, 1, city.name);
@@ -77,4 +104,4 @@ for (const [lens, definition] of Object.entries(municipalLenses)) {
 assert.ok(mitrovica.metrics.density>90 && mitrovica.metrics.density<110);
 assert.equal(mitrovica.metrics.professionals,100*mitrovica.occupations.counts.professionals/27322);
 for(const name of ['Loznica','Pančevo','Prokuplje'])assert.ok(base.cities.some(c=>c.name===name&&c.locationSource));
-console.log('Verified the 2022 census counts, 20-figure rosters, 28 city districts and municipal lens values.');
+console.log('Verified the 2022 census counts, 20-figure rosters, 145 city and town seats, district placements, municipal lenses and four map detail levels.');

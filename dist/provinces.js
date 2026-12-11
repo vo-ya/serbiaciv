@@ -7,8 +7,8 @@ export async function loadLayers(atlas, project) {
     if (!response.ok) throw new Error('Could not load ' + file);
     return response.json();
   }
-  const [settlements, industry, heritage, municipalities, boundaries, meta, occupations, seats] = await Promise.all(
-    ['settlements.json','industry.json','heritage.json','municipalities.json','boundaries.geojson','municipalities-meta.json','occupations.json','municipal-seats.json'].map(read)
+  const [settlements, industry, heritage, municipalities, boundaries, meta, occupations, seats, transport] = await Promise.all(
+    ['settlements.json','industry.json','heritage.json','municipalities.json','boundaries.geojson','municipalities-meta.json','occupations.json','municipal-seats.json','transport.json'].map(read)
   );
   const stats = new Map();
   for (const row of municipalities) {
@@ -50,7 +50,7 @@ export async function loadLayers(atlas, project) {
   const townIds = new Set(towns.map(p=>p.id));
   const otherSettlements = settlements.filter(s=>!townIds.has(s.id) &&
     !atlas.cities?.some(c=>key(c.name)===key(s.name) && Math.hypot(c.lon-s.lon,c.lat-s.lat)<.1));
-  Object.assign(atlas,{centres,towns,otherSettlements,plants:industry.filter(p=>p.kind==="plant"),mines:industry.filter(p=>p.kind==="mine"),settlements,industry,wonders:heritage,provinces,profiles,nationalJobs:meta.national});
+  Object.assign(atlas,{transport,centres,towns,otherSettlements,plants:industry.filter(p=>p.kind==="plant"),mines:industry.filter(p=>p.kind==="mine"),settlements,industry,wonders:heritage,provinces,profiles,nationalJobs:meta.national});
 }
 
 export function drawProvinces(ctx, provinces, scale, lens, selectedRegion) {

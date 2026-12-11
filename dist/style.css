@@ -130,3 +130,8 @@ main:has(.detail:not([hidden]) .serbian-city) .tools > .lens-picker { display: f
   background: #f8f5eaf5; color: #344936; max-width: calc(100% - 42px);
 }
 .metric-legend #legend-items { margin: 7px 0; }
+
+.legend #route-key { display: flex; gap: 12px; margin: 2px 0 9px; }
+.legend #route-key[hidden], #route-key [hidden] { display: none; }
+#route-key span::before { content: ''; width: 16px; height: 3px; border: 1px solid #75694e; background: #f2dfae; }
+#route-key .rail-key::before { border-color: #48483e; background: repeating-linear-gradient(90deg,#ded7c3 0 3px,#48483e 3px 6px); }
