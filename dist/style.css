@@ -31,7 +31,7 @@ header {
 }
 .compass span::after { background: #af9c70; transform: rotate(180deg); }
 .legend .district-map-key { display: none; }
-main:has(.detail:not([hidden]) .serbian-city) .tools > :not(.search):not(#results),
+main:has(.detail:not([hidden]) .serbian-city) .tools > :not(.search):not(#results):not(.lens-picker),
 main:has(.detail:not([hidden]) .serbian-city) :is(.map-label,.compass,#legend-title,#legend-items) { display: none; }
 main:has(.detail:not([hidden]) .serbian-city) .legend { left: 22px; right: auto; }
 main:has(.detail:not([hidden]) .serbian-city) .district-map-key {
@@ -124,3 +124,9 @@ main:has(.detail:not([hidden]) .serbian-city) .tools > .lens-picker { display: f
   main:has(.detail:not([hidden]) .serbian-city) .lens-picker { max-width: 205px; }
   .legend #legend-items { max-width: calc(100vw - 30px); }
 }
+
+.legend.metric-legend {
+  padding: 9px 12px; border: 1px solid #afa887; border-radius: 4px;
+  background: #f8f5eaf5; color: #344936; max-width: calc(100% - 42px);
+}
+.metric-legend #legend-items { margin: 7px 0; }

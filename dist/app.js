@@ -254,6 +254,7 @@ function setLens(l){
   $('#lens-select').value=l;
   $('#lens-note').textContent=municipalLenses[l]?.note ?? mapNotes[l];
   const legend=$('#legend-items');
+  legend.parentElement.classList.toggle('metric-legend',Boolean(municipalLenses[l]));
   if(municipalLenses[l]){
     const metric=municipalLenses[l];
     $('#legend-title').textContent=(metric.label+' · '+metric.unit+' · 2022').toUpperCase();
