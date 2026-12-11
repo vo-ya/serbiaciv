@@ -36,7 +36,7 @@ Natural Earth's de facto border representation is retained. Kosovo is shown sepa
 
 ## Relationship to USA Civ
 
-Inspired by Andrej Karpathy's [USA Civ](https://karpathy.ai/usaciv/). The original MIT-licensed hex-grid module is reused at `dist/vendor/hex.js`, with its license retained. The Serbia renderer and interface are newly implemented. The US-specific statistics and art assumptions are not transplanted into Serbian data.
+Inspired by Andrej Karpathy's [USA Civ](https://karpathy.ai/usaciv/). The original MIT-licensed hex-grid module is reused at `dist/vendor/hex.js`, with its license retained. The atlas uses USA Civ’s painterly terrain and city tile renderers, City View district cards, workforce component, icons, and City View stylesheet. Local adapters supply Serbian elevation, municipal employment and national sector shares. Map cover is illustrative. The US-specific statistics and art assumptions are not transplanted into Serbian data.
 
 This is a first edition. Measured land cover, finer historical boundaries and local GDP yields remain future work. Those values are not fabricated in this version.
 
