@@ -1,58 +1,53 @@
 # Serbia Civ
 
-A runnable, Civilization-inspired atlas of Serbia, built as a static website. It includes a pannable hex map, real sampled elevation, rivers, 25 cities, five lenses (terrain, elevation, cities, population, heritage), searchable places, an Explorer, city statistics and linked source notes.
+Explore Serbia through the terrain renderer and City View from Andrej Karpathy’s USA Civ. The atlas places 28 administrative city seats on an 8 km hex grid. Click a city to see what its residents do for work and which industries concentrate there.
+
+[Open the atlas](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/) · [Illustrated guide](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/readme.html) · [Original USA Civ](https://karpathy.ai/usaciv/)
+
+![Terrain map of Serbia with city banners, rivers and the lens selector](dist/screenshots/terrain.jpg)
+
+## Explore a city
+
+In Sremska Mitrovica, the 2022 census counted **27,322 working residents**. Of those, **4,559 worked in service and sales** (16.7%). City View represents them with three of its 20 citizen figures. Select a figure for its count and percentage, or expand **All occupation groups** for the full breakdown. Whole figures are allocated by largest remainder, so small groups can appear only in the breakdown. [Open Sremska Mitrovica](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#place=Sremska%20Mitrovica&kind=city&lens=terrain)
+
+![Sremska Mitrovica with district plaques around its city hex and a roster of citizen figures](dist/screenshots/city-view.jpg)
+
+Districts use a second measure, **registered jobs by workplace**. A sector qualifies when it accounts for at least 5% of local classified jobs and exceeds its national share. A plaque marked 1.4× means that sector’s local share is 1.4 times its share across Serbia. Each plaque sits on a nearby hex for display. The census occupational groups describe working residents, including people who commute elsewhere. [Census occupations](https://data.stat.gov.rs/Home/Result/3104020803?languageCode=en-US) · [Registered employment](https://publikacije.stat.gov.rs/G2023/HtmlE/G20231025.html)
+
+## Compare municipalities
+
+The 12 lenses cover terrain, elevation, cities, city population, municipal employment, population density, manufacturing, agricultural workers, professionals, industry specialization, industrial sites and heritage. Choose **Population density** and select a municipality to see its population, area and residents per km². The calculation uses RZS’s 2022 annual-average population and the area of the simplified 2017 municipal polygon. Densities are approximate. [Open the density map](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=density)
+
+![Serbian municipalities coloured by residents per square kilometre, with the five density bands and no-data key](dist/screenshots/population-density.jpg)
+
+| In the atlas | Coverage and interpretation |
+| --- | --- |
+| Cities and settlements | 28 administrative cities covered by RZS and 492 gazetteer settlement records. Pančevo, Loznica and Prokuplje complete the original roster of 25. Serbia’s administrative register counts 29 cities including Priština/Prishtina, outside the 2022 RZS census coverage. [RZS territorial classification](https://www.stat.gov.rs/en-us/oblasti/registar-prostornih-jedinica-i-gis/administrativno-teritorijalna-podela-i-nstj-nivoi-1-2-3/) |
+| Municipal statistics | 145 mapped areas and 173 searchable RZS profiles. Five whole-city profiles overlap their component municipalities. The other 168 sum to the national census occupation totals of 2,401,690 working residents, including 20,561 whose occupation was unknown. [Municipal metadata](dist/data/municipalities-meta.json) |
+| Population | City banners use 2022 annual-average estimates for the administrative area, including surrounding settlements. The header gives the national census-day count, 6,647,003. [Population estimates, Table 4](https://publikacije.stat.gov.rs/G2023/HtmlE/G20231179.html) · [Final census results](https://stat.gov.rs/en-us/vesti/20230428-konacnirezpopisa/) |
+| Places of industry and heritage | 129 power-plant and 19 mine or mineral-site records. Each carries its source, date or status where available. The heritage map distinguishes 13 component locations of five inscribed World Heritage properties from nine selected tentative locations. [Industry records](dist/data/industry.json) · [Heritage records](dist/data/heritage.json) |
+| Economy advisor | Serbia’s national GDP, GDP per person and real GDP growth for 2022–2025. The 2024 and 2025 values in the bundled snapshot carry provisional flags. [Eurostat GDP](https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=en) · [GDP per capita](https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table?lang=en) |
 
 ## Run locally
 
-From this directory:
+From the repository root, start the static server with Python 3 and npm.
 
 ```sh
 npm run dev
 ```
 
-Open http://127.0.0.1:4173. Node is needed only for the convenience scripts/checks; the site itself has no JavaScript dependencies. Python 3 serves the static files. You can also serve `dist/` with any static web server.
-
-## Validate
+Open [localhost on port 4173](http://127.0.0.1:4173/). The prepared map, statistics and artwork are in `dist/`. You can serve that directory with any static web server. Running the atlas requires no API keys or data downloads.
 
 ```sh
 npm run check
 ```
 
-Checks cover grid indexing, elevation bounds, official city-data joins and sex-total reconciliation. Browser QA covers the map, search, lens switching and Explorer.
+The checks cover grid geometry, official-data joins, national occupation totals, city coverage, district placement, municipal metrics and source flags.
 
-## Data and reproducibility
+## Data and credits
 
-- **RZS / Republički zavod za statistiku:** all 25 city populations and sex counts come from [2022 annual-average estimates, Table 4, release G20231179](https://publikacije.stat.gov.rs/G2023/HtmlE/G20231179.html), published 3 July 2023. Values are transcribed in `data/rzs-population-2022.csv` with original row labels. They describe administrative city areas, including surrounding settlements, not urban settlement populations. Belgrade uses Beogradska oblast; Niš, Užice, Vranje and Požarevac use whole-city totals rather than component municipalities.
-- The header separately uses the **final 2022 census** national total, 6,647,003, from [RZS's census release](https://stat.gov.rs/en-us/vesti/20230428-konacnirezpopisa/). An annual-average estimate and a census count are different measures.
-- **Natural Earth:** public-domain 1:10m country boundaries, river geometry and seven city coordinates. Eighteen additional city centers are manually curated approximate coordinates. No Natural Earth population figures are displayed.
-- **Mapzen Terrain Tiles:** Terrarium zoom 7, one pixel sample at each hex center (approximately 0.9 km raster resolution). [Dataset and attribution](https://registry.opendata.aws/terrain-tiles/), [encoding](https://github.com/tilezen/joerd/blob/master/docs/formats.md). The output stores center elevation, not a hex mean.
-- **UNESCO:** three selected sites, each with a link to its property record. This is not an exhaustive heritage inventory.
-
-`npm run data` rebuilds the atlas. It requires Python 3, Pillow and curl, plus network access to Natural Earth and terrain tiles. Downloads are cached under `.cache/`; the prepared JSON is included so running the website does not need downloads. The RZS join uses the checked-in CSV because direct RZS downloads returned HTTP 403 in this environment. It does not claim automatic updates.
-
-The local projection approximates longitude at 79.9 km/degree and latitude at 111.2 km/degree. Hex radius is 4 km (8 km corner-to-corner). Trees, crops and buildings are illustrative art, not measured land cover or building footprints. The terrain lens classifies center elevation, not ecological biomes.
-
-Natural Earth's de facto border representation is retained. Kosovo is shown separately with a dashed disputed boundary, without expressing a position on status. The RZS 2022 census did not cover Kosovo; no census data is assigned there.
-
-## Relationship to USA Civ
-
-Inspired by Andrej Karpathy's [USA Civ](https://karpathy.ai/usaciv/). The original MIT-licensed hex-grid module is reused at `dist/vendor/hex.js`, with its license retained. The atlas uses USA Civ’s painterly terrain and city tile renderers, bevelled city banners, district plaques and cards, citizen figures, workforce component, icons, and City View stylesheet. Local adapters supply Serbian elevation, municipal employment and national sector shares. Map cover is illustrative. The US-specific statistics and art assumptions are not transplanted into Serbian data.
-
-This is a first edition. Measured land cover, finer historical boundaries and local GDP yields remain future work. Those values are not fabricated in this version.
-
-## Hosting
-
-Deploy `dist/` to a static host. `.openai/hosting.json` records the private Sites project. No database, API keys or server runtime are required. Google Fonts are optional; system serif and sans-serif fallbacks work without them.
-
-## Eurostat economy advisor
-
-The economy advisor presents national GDP, GDP per person and real GDP growth for 2022–2025, with a year selector and nominal GDP chart. The exact JSON-stat API responses are pinned in `data/eurostat-*.json`; `scripts/integrate_eurostat.py` validates dimensions and preserves observation flags. GDP/growth use `nama_10_gdp` with `B1GQ`, `RS`, and units `CP_MEUR`/`CLV_PCH_PRE`; per-capita GDP uses `nama_10_pc` and `CP_EUR_HAB`. The snapshot was retrieved 11 December 2026. Its 2024 and 2025 observations are provisional. The national GDP analogy is called “gold yield”; no economic values are assigned to cities or map cells.
-
-## Municipalities and places
-
-The municipality lens joins 145 geoBoundaries polygons (2017, OpenStreetMap contributors, ODbL) to RZS annual-average population and workplace employment for 2022. The Explorer includes 173 RZS profiles. Five administrative city totals overlap their constituent units. Sector shares use classified employment; the district label uses the highest location quotient among sectors with at least 5% local share and a quotient above one. See the bundled municipalities-meta.json for source tables and reconciliation.
-
-The settlement gazetteer contains 492 Serbia-coded populated places from GeoNames cities500 (CC BY 4.0, 11 December 2026). GeoNames rank controls symbol detail. UNESCO records include 13 components of five inscribed properties and nine selected tentative locations. Industry records include source URLs, vintage and operating-status notes. These layers are distributed as standalone snapshots in dist/data/.
-
-
-Selecting a city opens its municipal workforce. Each qualifying sector gets a plaque on a nearby Serbian hex. Its position is schematic and its multiplier is the local job share divided by the national share. The citizen roster groups the 19 RZS workplace industries into nine illustrated families and uses largest-remainder rounding to allocate 20 figures. Selecting a figure reveals the underlying count and share. The measured unit is a registered job by workplace in 2022. Occupations and commuting are outside this dataset.
+- The original RZS occupation workbook is pinned in [data](data/rzs-occupations-2022.xlsx). The [occupation importer](scripts/build_occupations.py) checks its SHA-256 digest, reads the Serbian worksheet and checks the non-overlapping local totals against every national category. The workplace series covers 19 industries and keeps the source’s missing-value flags.
+- To rebuild the terrain and statistical layers, run `npm run data` with Python 3, Pillow, curl and network access. Geographic downloads are cached under `.cache/`. Gazetteer, industrial and UNESCO records are distributed as prepared snapshots in [dist/data](dist/data/). The Eurostat importer reads pinned JSON-stat responses and preserves their observation flags.
+- The map samples elevation at each hex centre from Mapzen Terrarium tiles. Farms, forests, buildings and district locations are illustrative. Natural Earth supplies the river and country geometry. The map follows its de facto boundary representation and shows Kosovo separately with a dashed boundary. [Mapzen tiles](https://registry.opendata.aws/terrain-tiles/) · [Natural Earth](https://www.naturalearthdata.com/)
+- Municipal geometry comes from geoBoundaries SRB ADM2 (2017), © OpenStreetMap contributors, ODbL 1.0. Settlement records come from GeoNames cities500, CC BY 4.0. [Municipal boundaries](dist/data/boundaries.geojson) · [GeoNames](https://www.geonames.org/)
+- USA Civ supplies the hex grid, terrain and city renderer, banners, district plaques, citizen artwork and City View components under the MIT license. [USA Civ](https://karpathy.ai/usaciv/) · [Bundled license](dist/usaciv/LICENSE)
