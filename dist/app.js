@@ -22,7 +22,17 @@ const project=(lon,lat)=>[(lon-18)*79.9,(46.5-lat)*111.2];
 const screen=(x,y)=>[x*cam.s+cam.x,y*cam.s+cam.y];
 const relief=e=>e<200?'Lowland':e<650?'Hills':e<1200?'Highlands':'Mountains';
 function resize(){W=canvas.clientWidth;H=canvas.clientHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;if(cityFocus)frameCity(selected);else if(coverFocus)focusCover(coverFocus);else reset();}
-function reset(){if(!data)return;const mobile=W<=600;cam.s=Math.min((W-(mobile?35:380))/(mobile?365:330),(H-(mobile?170:55))/470);cam.s=Math.max(.55,cam.s);cam.x=(mobile?W/2:W/2+125)-(mobile?235:220)*cam.s;cam.y=(mobile?105:15)-22*cam.s;requestDraw();}
+function reset(){
+  if(!artWorld)return;
+  const mobile=W<=600,b=artWorld.borders.bounds;
+  const left=mobile?16:Math.min(W*.31,350),right=mobile?16:68;
+  const top=mobile?110:24,bottom=mobile?76:46;
+  const width=Math.max(1,W-left-right),height=Math.max(1,H-top-bottom);
+  cam.s=Math.min(width/(b.right-b.left),height/(b.bottom-b.top));
+  cam.x=left+width/2-(b.left+b.right)*cam.s/2;
+  cam.y=top+height/2-(b.top+b.bottom)*cam.s/2;
+  requestDraw();
+}
 function frameCity(cell) {
   const panelWidth = W <= 600 ? 0 : Math.min(420, W * .4);
   cam.s = Math.max(cam.s, W <= 600 ? 11 : 12);

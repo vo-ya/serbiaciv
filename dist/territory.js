@@ -30,7 +30,10 @@ export function territoryPaths(countries,project) {
   }
   const edges=territoryEdges(countries);
   const kosovo=countries.find(c=>c.name==='Kosovo').geometry.coordinates;
-  return {outer:path(edges.outer),disputed:path(edges.disputed),kosovo:path(kosovo)};
+  const points=edges.outer.flat().map(p=>project(...p));
+  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+  const bounds={left:Math.min(...xs),right:Math.max(...xs),top:Math.min(...ys),bottom:Math.max(...ys)};
+  return {outer:path(edges.outer),disputed:path(edges.disputed),kosovo:path(kosovo),bounds};
 }
 
 export function drawTerritory(ctx,paths,s,noStats) {
