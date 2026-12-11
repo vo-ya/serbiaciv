@@ -36,7 +36,7 @@ Natural Earth's de facto border representation is retained. Kosovo is shown sepa
 
 ## Relationship to USA Civ
 
-Inspired by Andrej Karpathy's [USA Civ](https://karpathy.ai/usaciv/). The original MIT-licensed hex-grid module is reused at `dist/vendor/hex.js`, with its license retained. The atlas uses USA Civ’s painterly terrain and city tile renderers, City View district cards, workforce component, icons, and City View stylesheet. Local adapters supply Serbian elevation, municipal employment and national sector shares. Map cover is illustrative. The US-specific statistics and art assumptions are not transplanted into Serbian data.
+Inspired by Andrej Karpathy's [USA Civ](https://karpathy.ai/usaciv/). The original MIT-licensed hex-grid module is reused at `dist/vendor/hex.js`, with its license retained. The atlas uses USA Civ’s painterly terrain and city tile renderers, bevelled city banners, district plaques and cards, citizen figures, workforce component, icons, and City View stylesheet. Local adapters supply Serbian elevation, municipal employment and national sector shares. Map cover is illustrative. The US-specific statistics and art assumptions are not transplanted into Serbian data.
 
 This is a first edition. Measured land cover, finer historical boundaries and local GDP yields remain future work. Those values are not fabricated in this version.
 
@@ -53,3 +53,6 @@ The economy advisor presents national GDP, GDP per person and real GDP growth fo
 The municipality lens joins 145 geoBoundaries polygons (2017, OpenStreetMap contributors, ODbL) to RZS annual-average population and workplace employment for 2022. The Explorer includes 173 RZS profiles. Five administrative city totals overlap their constituent units. Sector shares use classified employment; the district label uses the highest location quotient among sectors with at least 5% local share and a quotient above one. See the bundled municipalities-meta.json for source tables and reconciliation.
 
 The settlement gazetteer contains 492 Serbia-coded populated places from GeoNames cities500 (CC BY 4.0, 11 December 2026). GeoNames rank controls symbol detail. UNESCO records include 13 components of five inscribed properties and nine selected tentative locations. Industry records include source URLs, vintage and operating-status notes. These layers are distributed as standalone snapshots in dist/data/.
+
+
+Selecting a city opens its municipal workforce. Each qualifying sector gets a plaque on a nearby Serbian hex. Its position is schematic and its multiplier is the local job share divided by the national share. The citizen roster groups the 19 RZS workplace industries into nine illustrated families and uses largest-remainder rounding to allocate 20 figures. Selecting a figure reveals the underlying count and share. The measured unit is a registered job by workplace in 2022. Occupations and commuting are outside this dataset.

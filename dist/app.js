@@ -1,7 +1,9 @@
 import {drawTerrainGlyphs} from './usaciv/render/art/terrain.js';
+import {drawBanners} from './usaciv/render/banners.js';
 import {drawCityTile} from './usaciv/render/art/city.js';
-import {cityView} from './city-view.js';
-let artWorld;
+import {districtHexes,drawDistricts} from './city-plaques.js';
+import {cityView,cityModel} from './city-view.js';
+let artWorld, cityFocus=null, atlasCamera=null;
 import {loadLayers, drawProvinces, provinceForName} from './provinces.js';
 import {makeGrid,hash01} from './vendor/hex.js';
 const $=s=>document.querySelector(s), canvas=$('#map'), ctx=canvas.getContext('2d');
@@ -11,44 +13,115 @@ let data,grid,W,H,dpr,cam={x:0,y:0,s:1},lens='terrain',selected=-1,markers=[],dr
 const project=(lon,lat)=>[(lon-18)*79.9,(46.5-lat)*111.2];
 const screen=(x,y)=>[x*cam.s+cam.x,y*cam.s+cam.y];
 const relief=e=>e<200?'Lowland':e<650?'Hills':e<1200?'Highlands':'Mountains';
-function resize(){W=canvas.clientWidth;H=canvas.clientHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;reset();}
-function reset(){if(!data)return;const mobile=W<600;cam.s=Math.min((W-(mobile?35:380))/(mobile?365:330),(H-(mobile?170:55))/470);cam.s=Math.max(.55,cam.s);cam.x=(mobile?W/2:W/2+125)-(mobile?235:220)*cam.s;cam.y=(mobile?105:15)-22*cam.s;requestDraw();}
+function resize(){W=canvas.clientWidth;H=canvas.clientHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;if(cityFocus)frameCity(selected);else reset();}
+function reset(){if(!data)return;const mobile=W<=600;cam.s=Math.min((W-(mobile?35:380))/(mobile?365:330),(H-(mobile?170:55))/470);cam.s=Math.max(.55,cam.s);cam.x=(mobile?W/2:W/2+125)-(mobile?235:220)*cam.s;cam.y=(mobile?105:15)-22*cam.s;requestDraw();}
+function frameCity(cell) {
+  const panelWidth = W <= 600 ? 0 : Math.min(420, W * .4);
+  cam.s = Math.max(cam.s, W <= 600 ? 11 : 12);
+  cam.x = (W-panelWidth)*.50 - grid.cx(cell)*cam.s;
+  cam.y = H*(W <= 600 ? .27 : .46) - grid.cy(cell)*cam.s;
+  requestDraw();
+}
+
+function closeDetail() {
+  if (cityFocus && atlasCamera) cam = {...atlasCamera};
+  atlasCamera = null;
+  cityFocus = null;
+  selected = -1;
+  $('#detail').hidden = true;
+  $('#tooltip').hidden = true;
+  history.replaceState(null, '', '#lens='+lens);
+  requestDraw();
+}
+
 function requestDraw(){if(dirty)return;dirty=true;requestAnimationFrame(()=>{dirty=false;draw();});}
 function hex(x,y,r){ctx.beginPath();for(let k=0;k<6;k++){const a=(60*k-30)*Math.PI/180;ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);}ctx.closePath();}
 function pathGeo(g){const ps=g.type==='MultiPolygon'?g.coordinates:g.type==='Polygon'?[g.coordinates]:[];ctx.beginPath();for(const p of ps)for(const r of p){r.forEach((v,i)=>{const a=project(...v);i?ctx.lineTo(...a):ctx.moveTo(...a)});ctx.closePath();}}
-function fillTerrain(c,i){let e=c.e,v=hash01(i,8);if(c.e<0&&!c.o)return '#afc8c4';if(!c.o)return `hsl(84,${13+v*4}%,${79+v*3}%)`;if(c.o===2)return `hsl(78,14%,${74+v*7}%)`;if(lens==='elevation'){const t=Math.min(1,e/1800);return `hsl(${105-75*t},${25+10*t}%,${73-27*t}%)`;}if(lens==='population')return `hsl(80,16%,${77-e/230+v*4}%)`;if(lens==='heritage')return `hsl(74,${18+v*7}%,${74-e/180+v*4}%)`;return e<180?`hsl(${70+v*12},${29+v*8}%,${65+v*8}%)`:e<650?`hsl(${85+v*13},${20+v*7}%,${55+v*11}%)`:`hsl(${74+v*15},${12+v*9}%,${52+v*12}%)`;}
-function draw(){if(!data)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#dce3cd';ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(cam.x,cam.y);ctx.scale(cam.s,cam.s);const r=grid.R, visible=[];for(let i=0;i<data.cells.length;i++){const x=grid.cx(i),y=grid.cy(i);if(x*cam.s+cam.x<-20||x*cam.s+cam.x>W+20||y*cam.s+cam.y<-20||y*cam.s+cam.y>H+30)continue;const c=data.cells[i];hex(x,y,r+.04);ctx.fillStyle=fillTerrain(c,i);ctx.fill();ctx.strokeStyle=c.o===1?'#344c2820':'#7c8f6e10';ctx.lineWidth=.3;ctx.stroke();if(c.o===1)visible.push(i);}
-if(['terrain','cities','heritage'].includes(lens))drawTerrainGlyphs(ctx,visible,artWorld,{Rpx:r*cam.s,s:cam.s});
+function fillTerrain(c,i){let e=c.e,v=hash01(i,8);if(c.o===2)return `hsl(78,14%,${74+v*7}%)`;if(lens==='elevation'){const t=Math.min(1,e/1800);return `hsl(${105-75*t},${25+10*t}%,${73-27*t}%)`;}if(lens==='population')return `hsl(80,16%,${77-e/230+v*4}%)`;if(lens==='heritage')return `hsl(74,${18+v*7}%,${74-e/180+v*4}%)`;const shade=artWorld.shading[i];return e<180?`hsl(${70+v*12},${29+v*8}%,${65+v*6+shade}%)`:e<650?`hsl(${85+v*13},${20+v*7}%,${57+v*6+shade}%)`:`hsl(${74+v*15},${12+v*9}%,${56+v*6+shade}%)`;}
+function draw(){if(!data)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#dce3cd';ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(cam.x,cam.y);ctx.scale(cam.s,cam.s);const r=grid.R, visible=[];
+if(data.adriatic){pathGeo(data.adriatic);ctx.fillStyle="#afccd0";ctx.fill();}for(let i=0;i<data.cells.length;i++){const x=grid.cx(i),y=grid.cy(i);if(x*cam.s+cam.x < -r*cam.s*2 || x*cam.s+cam.x > W+r*cam.s*2 || y*cam.s+cam.y < -r*cam.s*2 || y*cam.s+cam.y > H+r*cam.s*2)continue;const c=data.cells[i];if(!c.o)continue;hex(x,y,r+.04);ctx.fillStyle=fillTerrain(c,i);ctx.fill();ctx.strokeStyle=c.o===1?'#344c2820':'#7c8f6e10';ctx.lineWidth=.3;ctx.stroke();if(c.o===1)visible.push(i);}
+if(['terrain','cities','heritage'].includes(lens)){
+  // At national scale keep ridges legible and leave room between inked symbols.
+  const radiusPx=r*cam.s;
+  const stamps=radiusPx<9 ? visible.filter(i=>data.cells[i].e<180 || hash01(i,31)<radiusPx/21) : visible;
+  drawTerrainGlyphs(ctx,stamps,artWorld,{Rpx:radiusPx,s:cam.s});
+}
 if(lens==='employment')drawProvinces(ctx,data.provinces,cam.s);
-for(const c of data.countries){pathGeo(c.geometry);ctx.strokeStyle=c.name==='Kosovo'?'#7e765b':'#788567';ctx.lineWidth=c.name.includes('Serbia')?1.25:.55;ctx.setLineDash(c.name==='Kosovo'?[2,2]:[]);ctx.stroke();}ctx.setLineDash([]);
-for(const river of data.rivers){ctx.beginPath();river.points.forEach((p,i)=>{const a=project(...p);i?ctx.lineTo(...a):ctx.moveTo(...a)});ctx.strokeStyle='#518e9b';ctx.lineWidth=/Danube|Dunav/.test(river.name)?1.6:.8;ctx.lineJoin='round';ctx.stroke();ctx.strokeStyle='#b8d8d0';ctx.lineWidth=.3;ctx.stroke();}
-if(selected>=0){hex(grid.cx(selected),grid.cy(selected),r);ctx.fillStyle='#f9e3a443';ctx.fill();ctx.strokeStyle='#fff2b8';ctx.lineWidth=1.2;ctx.stroke();}
-for(const c of data.cities){const [x,y]=project(c.lon,c.lat);if(!['heritage','industry','employment'].includes(lens))drawCityTile(ctx,c,x,y,r*1.55,{s:cam.s,Rpx:r*1.55*cam.s,stateColor:[149,50,49]});}ctx.restore();
-if(lens==='population'){for(const p of data.cities){const [x,y]=screen(...project(p.lon,p.lat));const radius=Math.sqrt(p.population/Math.PI)*.035;ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fillStyle='#b8934655';ctx.fill();ctx.strokeStyle='#8d7136';ctx.lineWidth=1.5;ctx.stroke();}}
+for(const c of data.countries){pathGeo(c.geometry);ctx.strokeStyle=c.name==='Kosovo'?'#7e765b':'#788567';ctx.lineWidth=c.name.includes('Serbia')?Math.min(1.25,2.7/cam.s):Math.min(.55,1.3/cam.s);ctx.setLineDash(c.name==='Kosovo'?[2,2]:[]);ctx.stroke();}ctx.setLineDash([]);
+for(const river of data.rivers){ctx.beginPath();river.points.forEach((p,i)=>{const a=project(...p);i?ctx.lineTo(...a):ctx.moveTo(...a)});ctx.strokeStyle='#518e9b';ctx.lineWidth=/Danube|Dunav/.test(river.name)?Math.min(1.8,5/cam.s):Math.min(.8,2.5/cam.s);ctx.lineJoin='round';ctx.stroke();ctx.strokeStyle='#b8d8d0';ctx.lineWidth=Math.min(.3,.9/cam.s);ctx.stroke();}
+if(selected>=0){hex(grid.cx(selected),grid.cy(selected),r);ctx.fillStyle='#f9e3a443';ctx.fill();ctx.strokeStyle='#fff2b8';ctx.lineWidth=Math.min(1.2,2.8/cam.s);ctx.stroke();}
+const cityLens = ['terrain','cities','population','elevation'].includes(lens);
+const focusedPlace = cityFocus?.model.place;
+const cities = focusedPlace ? [focusedPlace, ...data.cities.filter(c=>c.cell!==selected)] : data.cities;
+const position = c => [grid.cx(c.cell),grid.cy(c.cell)];
+if (cityLens) {
+  if(lens==='cities' && cam.s>=4){
+    for(const town of artWorld.townByCell.values()){
+      if(focusedPlace && town.cell===selected)continue;
+      const x=grid.cx(town.cell),y=grid.cy(town.cell);
+      const [sx,sy]=screen(x,y);
+      if(sx < -60 || sy < -60 || sx > W+60 || sy > H+60)continue;
+      drawCityTile(ctx,town,x,y,r,{s:cam.s,Rpx:r*cam.s,stateColor:[130,85,61]});
+    }
+  }
+  for (const city of cities) {
+    const focus = city === focusedPlace;
+    const [x,y] = position(city);
+    const radius = focus ? r : r * 1.55;
+    const tile = city.kind==='settlement' ? {...city,population:city.rank} : city;
+    drawCityTile(ctx,tile,x,y,radius,{s:cam.s,Rpx:radius*cam.s,selected:focus,seed:focus?selected:city.cell,stateColor:[149,50,49]});
+  }
+}
+ctx.restore();
+if(lens==='population'){for(const p of data.cities){const [x,y]=screen(...position(p));const radius=Math.sqrt(p.population/Math.PI)*.035;ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fillStyle='#b8934655';ctx.fill();ctx.strokeStyle='#8d7136';ctx.lineWidth=1.5;ctx.stroke();}}
 ctx.font='italic 14px Georgia';ctx.fillStyle='#687b6060';ctx.textAlign='center';for(const [t,lo,la] of [['H U N G A R Y',19.9,46.32],['R O M A N I A',22.55,45.2],['B U L G A R I A',23,43.4],['B O S N I A',18.7,44.4],['M O N T E N E G R O',19.4,42.7],['N. MACEDONIA',21.8,41.95],['KOSOVO*',20.8,42.6],['C R O A T I A',18.7,45.55]]){const a=screen(...project(lo,la));ctx.fillText(t,...a);}markers=[];
-const occupied=[];const sorted=[...data.cities].sort((a,b)=>(b.population||0)-(a.population||0));for(const c of sorted){if(['heritage','industry','employment'].includes(lens))continue;let [x,y]=screen(...project(c.lon,c.lat));if(x<0||y<0||x>W||y>H)continue;const name=c.name==='Belgrade'?'★ BELGRADE':c.name;ctx.font=c.name==='Belgrade'?'600 12px Inter, sans-serif':'500 11px Inter, sans-serif';const width=ctx.measureText(name).width+18,height=23;const box=[x-width/2,y+5,width,height];if(occupied.some(b=>box[0]<b[0]+b[2]&&box[0]+box[2]>b[0]&&box[1]<b[1]+b[3]&&box[1]+box[3]>b[1]))continue;occupied.push(box);ctx.fillStyle=c.name==='Belgrade'?'#284e3f':'#f2f0dde8';ctx.strokeStyle=c.name==='Belgrade'?'#c0a363':'#7b8e65';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(...box,3);ctx.fill();ctx.stroke();ctx.fillStyle=c.name==='Belgrade'?'#f3e8bd':'#344e35';ctx.textAlign='center';ctx.fillText(name,x,y+20);markers.push({x:box[0],y:box[1]-12,w:width,h:height+12,place:c});}
-if(lens==='terrain'||lens==='heritage')for(const c of data.wonders){let [x,y]=screen(...project(c.lon,c.lat));ctx.font='22px Georgia';ctx.fillStyle='#765c27';ctx.strokeStyle='#fff6d4';ctx.lineWidth=3;const glyph=c.designation==='tentative'?'△':'◇';ctx.strokeText(glyph,x,y);ctx.fillText(glyph,x,y);if(lens==='heritage' && cam.s>2.8){ctx.font='600 12px Georgia';ctx.strokeText(c.name,x,y+18);ctx.fillText(c.name,x,y+18);}markers.push({x:x-13,y:y-20,w:26,h:35,place:c});}
+const banners=cityLens ? drawBanners(ctx,{w:W,h:H,scale:cam.s,toScreen:screen},artWorld,{
+  cities, selectedCity:focusedPlace, bannerFocus:focusedPlace,
+  populationFloor:cam.s<2?45000:0,
+  plaqueBounds:cityFocus?.layout.map(({cell})=>{
+    const [x,y]=screen(grid.cx(cell),grid.cy(cell));
+    const m=Math.min(30,grid.R*cam.s*.46);
+    return {x:x-m,y:y-m,w:2*m,h:2*m};
+  })
+},null) : [];
+const occupied=banners.map(({x,y,w,h})=>[x,y,w,h]);
+if((lens==='terrain'&&!cityFocus)||lens==='heritage')for(const c of data.wonders){let [x,y]=screen(...project(c.lon,c.lat));
+ if(lens==='terrain' && (c.designation==='tentative' || occupied.some(([bx,by,bw,bh])=>x+8>bx && x-8<bx+bw && y>by && y-12<by+bh)))continue;
+ ctx.font=lens==='heritage'?'22px Georgia':'bold 16px Georgia';ctx.fillStyle='#765c27';ctx.strokeStyle='#fff6d4';ctx.lineWidth=3;const glyph=c.designation==='tentative'?'△':'◇';ctx.strokeText(glyph,x,y);ctx.fillText(glyph,x,y);if(lens==='heritage' && cam.s>2.8){ctx.font='600 12px Georgia';ctx.strokeText(c.name,x,y+18);ctx.fillText(c.name,x,y+18);}markers.push({x:x-13,y:y-20,w:26,h:35,place:c});}
 const extra = lens==='industry' ? data.industry : lens==='cities' ? data.settlements : [];
 for (const place of extra) {
-  const [x,y]=screen(...project(place.lon,place.lat));
+  const tile=place.kind==='settlement' && cam.s>=4 ? artWorld.townByCell.get(place.cell) : null;
+  if(tile && tile.id!==place.id)continue;
+  const [x,y]=tile?screen(grid.cx(tile.cell),grid.cy(tile.cell)):screen(...project(place.lon,place.lat));
   if(x<0 || y<0 || x>W || y>H)continue;
+  if(cityFocus && place.kind==='settlement' && place.cell===selected)continue;
   const symbol={mine:'◆',plant:'ϟ',settlement:'•'}[place.kind];
   ctx.textAlign='center';ctx.font=place.kind==='settlement'?'14px Georgia':'bold 20px Georgia';
   ctx.fillStyle=place.kind==='plant'?'#875510':'#344d53';
-  ctx.fillText(symbol,x,y);
-  if(cam.s>3 && (place.kind!=='settlement'||place.rank>8000)){
+  if(!tile)ctx.fillText(symbol,x,y);
+  if(!cityFocus && cam.s>3 && (place.kind!=='settlement'||place.rank>8000)){
     ctx.font='12px Georgia';ctx.strokeStyle='#faf5da';ctx.lineWidth=3;ctx.strokeText(place.name,x,y+13);ctx.fillText(place.name,x,y+13);
   }
-  markers.push({x:x-6,y:y-10,w:12,h:15,place});
+  const hit=tile?Math.max(8,grid.R*cam.s*.7):7;
+  markers.push({x:x-hit,y:y-hit,w:2*hit,h:2*hit,place});
 }
-if(['cities','terrain','population'].includes(lens))for(const city of data.cities){
- const [x,y]=screen(...project(city.lon,city.lat));const size=Math.max(6,grid.R*cam.s);
+if(['cities','terrain','population'].includes(lens))for(const city of cities){
+ const [x,y]=screen(...position(city));const size=Math.max(6,grid.R*cam.s);
  markers.push({x:x-size,y:y-size,w:size*2,h:size*1.6,place:city});
 }
-$('#scale').textContent='50 km';$('.scale-line').style.width=50*cam.s+'px';}
+for(const {x,y,w,h,city} of banners)markers.push({x,y,w,h,place:city});
+if(cityFocus && !$('#detail').hidden && ['cities','terrain','population'].includes(lens)){
+ drawDistricts(ctx,grid,cityFocus.layout,screen,cam.s,markers,occupied,cityFocus.activeDistrict);
+}
+const distance=cam.s>4?10:50;
+$('#scale').textContent=distance+' km';$('.scale-line').style.width=distance*cam.s+'px';}
 function at(px,py){return grid.cellAt((px-cam.x)/cam.s,(py-cam.y)/cam.s);}
-function showDetail(html){$('#detail').innerHTML='<button class="close" aria-label="Close place details">×</button>'+html;$('#detail').hidden=false;$('#detail').scrollTop=0;$('#detail .close').onclick=()=>{$('#detail').hidden=true;selected=-1;requestDraw();};}
+function showDetail(html){cityFocus=null;$('#detail').innerHTML='<button class="close" aria-label="Close place details">×</button>'+html;$('#detail').hidden=false;$('#detail').scrollTop=0;$('#detail .close').onclick=closeDetail;}
 function selectPlace(p,fly=true){
+ if(p.kind==='district'){
+   const card=document.getElementById('district-'+p.code);
+   if(card && cityFocus){cityFocus.activeDistrict=p.code;card.scrollIntoView({block:'nearest'});card.focus({preventScroll:true});requestDraw();}return;
+ }
  if(p.kind==='local-unit'){
    setLens('employment');
    showDetail('<div class="tag">City municipality</div><h2>'+esc(p.name)+'</h2>'+municipalDetails(p)+'<small>The map shows the enclosing city boundary.</small>');
@@ -59,13 +132,32 @@ function selectPlace(p,fly=true){
  const municipality=provinceForName(data.provinces,p.name);
 if(p.kind==='city'||p.kind==='settlement'){
   const xy=project(p.lon,p.lat);
-  const region=data.provinces.find(r=>hitContext.isPointInPath(r.path,...xy,'evenodd'))||municipality;
-  if(region){
+  const containing=data.provinces.find(r=>hitContext.isPointInPath(r.path,...xy,'evenodd'));
+  const region=p.kind==='city' ? municipality || containing : containing;
+  if(region?.sectorsList){
+    if(!cityFocus) atlasCamera={...cam};
     if(!['cities','terrain','population'].includes(lens))setLens('cities');
     selected=grid.cellAt(...xy);
-    cam.s=Math.max(cam.s,5);cam.x=(W<600?W*.5:W*.48)-xy[0]*cam.s;cam.y=(H*(W<600?.25:.42))-xy[1]*cam.s;
-    showDetail(cityView(p,region,data.nationalJobs));
-    for(const btn of document.querySelectorAll('[data-city-section]'))btn.onclick=()=>document.getElementById(btn.dataset.citySection)?.scrollIntoView({block:'nearest'});
+    p.cell=selected;
+    frameCity(selected);
+    const model=cityModel(p,region,data.nationalJobs);
+    const layout=districtHexes(grid,data.cells,selected,model.districts,artWorld.cityByCell);
+    showDetail(cityView(model));
+    cityFocus={model,layout,activeDistrict:null};
+    const ranks=$('.citizen-ranks');
+    if(ranks){
+      const selectFigure=event=>{
+        const button=event.target.closest('.citizen-slot');
+        if(!button || ranks.dataset.family===button.dataset.family)return;
+        ranks.dataset.family=button.dataset.family;
+        for(const slot of ranks.children)slot.classList.toggle('chosen',slot.dataset.family===button.dataset.family);
+        $('.citizen-readout').textContent=button.dataset.description;
+      };
+      ranks.onpointerover=selectFigure;ranks.onfocusin=selectFigure;ranks.onclick=selectFigure;
+    }
+    $('#detail .close').setAttribute('aria-label','Return to atlas');
+    $('#detail .close').title='Return to atlas';
+    for(const btn of document.querySelectorAll('[data-city-section]'))btn.onclick=()=>document.getElementById(btn.dataset.citySection)?.scrollIntoView({block:'start'});
     history.replaceState(null,'','#place='+encodeURIComponent(p.name)+'&kind='+p.kind+'&lens='+lens);
     requestDraw();return;
   }
@@ -111,17 +203,17 @@ function selectHex(i){if(i>=0 && lens==='employment'){
  const region=data.provinces.find(p=>hitContext.isPointInPath(p.path,grid.cx(i),grid.cy(i),'evenodd'));
  if(region){selectPlace(region,false);return;}
 }if(i<0)return;selected=i;const c=data.cells[i];showDetail(`<div class="tag">HEX ${i} · ${c.o===1?'SERBIA':c.o===2?'KOSOVO*':'NEIGHBOURING TERRITORY'}</div><h2>${relief(c.e)}</h2><div class="value">${fmt(c.e)} <small style="display:inline;font-size:18px">m</small></div><p>Elevation sampled at the center of this 8 km corner-to-corner hex.</p><hr><small>Mapzen Terrain Tiles · zoom 7<br>Relief classes: lowland &lt;200 m; hills 200–649 m; highlands 650–1199 m; mountains ≥1200 m.<br>Trees and field patterns are illustrative.</small>${c.o===2?'<small>* Disputed status. RZS census data unavailable here.</small>':''}`);requestDraw();}
-function zoom(f,x=W/2,y=H/2){const ns=Math.max(.5,Math.min(9,cam.s*f));cam.x=x-(x-cam.x)*ns/cam.s;cam.y=y-(y-cam.y)*ns/cam.s;cam.s=ns;requestDraw();}
+function zoom(f,x=W/2,y=H/2){const ns=Math.max(.5,Math.min(21,cam.s*f));cam.x=x-(x-cam.x)*ns/cam.s;cam.y=y-(y-cam.y)*ns/cam.s;cam.s=ns;requestDraw();}
 canvas.addEventListener('wheel',e=>{e.preventDefault();const r=canvas.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.001),e.clientX-r.left,e.clientY-r.top);},{passive:false});
 canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,moved:false};});
-canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>4)drag.moved=true;cam.x=drag.cx+dx;cam.y=drag.cy+dy;$('#tooltip').hidden=true;requestDraw();return;}const i=at(x,y),p=markers.find(m=>x>=m.x&&x<=m.x+m.w&&y>=m.y&&y<=m.y+m.h);canvas.style.cursor=p?'pointer':'grab';if(i>=0){$('#tooltip').textContent=p?p.place.name:`${relief(data.cells[i].e)} · ${fmt(data.cells[i].e)} m`;$('#tooltip').style.left=Math.min(W-180,x+15)+'px';$('#tooltip').style.top=Math.max(5,y-35)+'px';$('#tooltip').hidden=false;}});
+canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>4)drag.moved=true;cam.x=drag.cx+dx;cam.y=drag.cy+dy;$('#tooltip').hidden=true;requestDraw();return;}const i=at(x,y),p=[...markers].reverse().find(m=>x>=m.x&&x<=m.x+m.w&&y>=m.y&&y<=m.y+m.h);canvas.style.cursor=p?'pointer':'grab';if(i>=0){$('#tooltip').textContent=p?p.place.name:`${relief(data.cells[i].e)} · ${fmt(data.cells[i].e)} m`;$('#tooltip').style.left=Math.min(W-180,x+15)+'px';$('#tooltip').style.top=Math.max(5,y-35)+'px';$('#tooltip').hidden=false;}});
 canvas.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,p=[...markers].reverse().find(m=>x>=m.x&&x<=m.x+m.w&&y>=m.y&&y<=m.y+m.h);if(lens==='employment'){const region=data.provinces.find(region=>hitContext.isPointInPath(region.path,(x-cam.x)/cam.s,(y-cam.y)/cam.s,'evenodd'));if(region)selectPlace(region,false);else selectHex(at(x,y));}else if(p)selectPlace(p.place,false);else selectHex(at(x,y));}drag=null;});canvas.addEventListener('pointercancel',()=>drag=null);canvas.addEventListener('pointerleave',()=>$('#tooltip').hidden=true);
-$('#zoom-in').onclick=()=>zoom(1.3);$('#zoom-out').onclick=()=>zoom(1/1.3);$('#reset').onclick=()=>{$('#detail').hidden=true;selected=-1;history.replaceState(null,'',location.pathname);reset();};
-function setLens(l){lens=l;const urlState=new URLSearchParams(location.hash.slice(1));urlState.set('lens',l);history.replaceState(null,'',`#${urlState}`);document.querySelectorAll('[data-lens]').forEach(b=>b.classList.toggle('active',b.dataset.lens===l));$('#lens-note').textContent={terrain:'Real relief, drawn as a world to explore.',elevation:'Height above sea level, sampled at each hex center.',cities:'Explore the places where Serbia lives.',employment:'Select a municipality to inspect population and employment.',industry:'Explore power stations and mineral resources.',heritage:'UNESCO properties and their mapped locations.',population:'Circle area represents RZS city population, 2022 estimate.'}[l];if(l==='industry'||l==='employment'){
+$('#zoom-in').onclick=()=>zoom(1.3);$('#zoom-out').onclick=()=>zoom(1/1.3);$('#reset').onclick=()=>{cityFocus=null;$('#detail').hidden=true;selected=-1;history.replaceState(null,'',location.pathname);reset();};
+function setLens(l){if(cityFocus && !['terrain','cities','population'].includes(l))closeDetail();lens=l;const urlState=new URLSearchParams(location.hash.slice(1));urlState.set('lens',l);history.replaceState(null,'',`#${urlState}`);document.querySelectorAll('[data-lens]').forEach(b=>b.classList.toggle('active',b.dataset.lens===l));$('#lens-note').textContent={terrain:'Select a city to explore its districts and workforce.',elevation:'Height above sea level, sampled at each hex center.',cities:'Select a city or search the settlement gazetteer.',employment:'Select a municipality to inspect population and employment.',industry:'Explore power stations and mineral resources.',heritage:'UNESCO properties and their mapped locations.',population:'Circle area represents RZS city population, 2022 estimate.'}[l];if(l==='industry'||l==='employment'){
  $('#legend-title').textContent=l==='industry'?'INDUSTRY':'EMPLOYMENT · PERSONS';
  $('#legend-items').innerHTML=l==='industry'?'<span>ϟ Power station</span><span>◆ Mine</span>':'<span>Light to dark: &lt;5k · 5–15k · 15–50k · 50k+</span><span>Grey: unavailable</span>';
  requestDraw();return;
-}$('#legend-title').textContent=l==='elevation'?'ELEVATION · METRES':l==='heritage'?'CULTURAL HERITAGE':l==='population'?'POPULATION · RZS 2022 ESTIMATE':'THE LAY OF THE LAND';$('#legend-items').innerHTML=l==='population'?'<span>○ Circle area = administrative city population</span>':l==='elevation'?'<span>0 m</span><span style="width:130px;background:linear-gradient(90deg,#b5c99f,#6f623e);height:8px"></span><span>1,800+ m</span>':l==='heritage'?'<span>◇ Inscribed</span><span>△ Tentative</span>':'<span><i style="background:#a7b978"></i>Lowlands</span><span><i style="background:#728c66"></i>Hills</span><span><i style="background:#a8a18a"></i>Mountains</span><span><i style="background:#74b3bd"></i>Rivers</span>';requestDraw();}
+}$('#legend-title').textContent=l==='elevation'?'ELEVATION · METRES':l==='heritage'?'CULTURAL HERITAGE':l==='population'?'POPULATION · RZS 2022 ESTIMATE':'TERRAIN';$('#legend-items').innerHTML=l==='population'?'<span>○ Circle area = administrative city population</span>':l==='elevation'?'<span>0 m</span><span style="width:130px;background:linear-gradient(90deg,#b5c99f,#6f623e);height:8px"></span><span>1,800+ m</span>':l==='heritage'?'<span>◇ Inscribed</span><span>△ Tentative</span>':'<span><i style="background:#a7b978"></i>Lowlands</span><span><i style="background:#728c66"></i>Hills</span><span><i style="background:#a8a18a"></i>Mountains</span><span><i style="background:#74b3bd"></i>Rivers</span>';requestDraw();}
 document.querySelectorAll('[data-lens]').forEach(b=>b.onclick=()=>setLens(b.dataset.lens));
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 $('#search').oninput=()=>{if(!data)return;const q=normalize($('#search').value),out=$('#results');out.hidden=!q;if(!q)return;const matches=[...data.cities,...data.wonders,...data.settlements,...data.industry,...data.profiles].filter(p=>normalize(p.name).includes(q)||(p.name==='Belgrade'&&'beograd београд'.includes(q)));out.innerHTML=matches.length?'':'<p>No matching places.</p>';if(matches.length>60){const note=document.createElement('p');note.textContent='Showing the first 60 results. Type more to narrow the list.';out.append(note);}
@@ -141,13 +233,32 @@ $('#economy').onclick=()=>{
  $('#economy-content').innerHTML=`<div class="economy-metrics"><div><small>GOLD · GDP</small><strong>€${(g.value/1000).toFixed(2)}bn</strong><span>Current market prices${g.status?' · '+esc(g.status):''}</span></div><div><small>GDP PER PERSON</small><strong>€${fmt(pc.value)}</strong><span>Current prices${pc.status?' · '+esc(pc.status):''}</span></div><div><small>REAL GDP GROWTH</small><strong>${growth.value>0?'+':''}${growth.value.toFixed(1)}%</strong><span>Volume change vs prior year${growth.status?' · '+esc(growth.status):''}</span></div></div><h3>Economic output, 2022–2025</h3><p class="chart-note">GDP at current prices · billion euro. Changes include price effects; use real GDP growth above for inflation-adjusted change.</p><div class="gdp-chart" role="img" aria-label="GDP in billion euro: ${series.gdp.records.map(r=>r.year+': '+(r.value/1000).toFixed(2)+(r.status?' provisional':'')).join('; ')}">${series.gdp.records.map(r=>`<div><b>€${(r.value/1000).toFixed(1)}bn${r.flag?'*':''}</b><i style="height:${r.value/Math.max(...series.gdp.records.map(x=>x.value))*120}px;${r.year===year?'background:#a68a4c':''}"></i><span>${r.year}</span></div>`).join('')}</div><p class="chart-note">* Provisional. Data snapshot retrieved ${data.economy.retrieved}; Eurostat updated these series ${series.gdp.updated.slice(0,10)}.</p><div class="source-row"><a href="${series.gdp.url}" target="_blank" rel="noreferrer">Eurostat: GDP and real growth ↗</a><small>nama_10_gdp · RS · B1GQ · CP_MEUR / CLV_PCH_PRE</small></div><div class="source-row"><a href="${series['per-capita'].url}" target="_blank" rel="noreferrer">Eurostat: GDP per person ↗</a><small>nama_10_pc · RS · B1GQ · CP_EUR_HAB</small></div>`;};
  $('#economy-year').value=String(years.at(-1));$('#economy-year').onchange=render;render();
 };
-window.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#detail').hidden=true;$('#results').hidden=true;}if(e.key==='/'&&!modal.open&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#search').focus();}if(document.activeElement===canvas){if(e.key==='+'||e.key==='=')zoom(1.2);if(e.key==='-')zoom(1/1.2);const dir={ArrowLeft:[30,0],ArrowRight:[-30,0],ArrowUp:[0,30],ArrowDown:[0,-30]}[e.key];if(dir){e.preventDefault();cam.x+=dir[0];cam.y+=dir[1];requestDraw();}}});
+window.addEventListener('keydown',e=>{if(e.key==='Escape' && !modal.open){closeDetail();$('#results').hidden=true;}if(e.key==='/'&&!modal.open&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#search').focus();}if(document.activeElement===canvas){if(e.key==='+'||e.key==='=')zoom(1.2);if(e.key==='-')zoom(1/1.2);const dir={ArrowLeft:[30,0],ArrowRight:[-30,0],ArrowUp:[0,30],ArrowDown:[0,-30]}[e.key];if(dir){e.preventDefault();cam.x+=dir[0];cam.y+=dir[1];requestDraw();}}});
 try{const response=await fetch('data/atlas.json');if(!response.ok)throw Error(`Data request failed (${response.status})`);data=await response.json();await loadLayers(data,project);grid=makeGrid(data.grid);
 const cityByCell=new Map();
+data.cities.sort((a,b)=>b.population-a.population);
 for(const city of data.cities){
  city.cell=grid.cellAt(...project(city.lon,city.lat));city.capital=city.name==='Belgrade';
+ city.id='city-'+city.name;
+ const region=provinceForName(data.provinces,city.name);
+ if(region?.sectorsList){
+   const top=cityModel(city,region,data.nationalJobs).districts[0];
+   if(top)city.specialization={key:top.code,icon:top.icon,bg:top.color,lq:top.lq};
+ }
  cityByCell.set(city.cell,city);
 }
-artWorld={grid,cityByCell,water:data.cells.map(c=>Number(c.e<0)),cover:data.cells.map(c=>c.e<180?7:c.e<900?3:5),
+// At detailed zoom the largest gazetteer place in each unoccupied hex supplies its town art.
+const townByCell=new Map();
+for(const p of data.settlements){
+  p.cell=grid.cellAt(...project(p.lon,p.lat));
+  if(p.cell<0 || cityByCell.has(p.cell) || !(p.rank>=5000))continue;
+  if((townByCell.get(p.cell)?.rank||0)<p.rank)townByCell.set(p.cell,{...p,population:p.rank});
+}
+// Lighting from the northwest follows the sampled relief in each hex's neighbours.
+const shading=data.cells.map((c,i)=>{
+  const height=d=>data.cells[grid.neighbour(i,d)]?.e ?? c.e;
+  return Math.max(-10,Math.min(10,(height(1)-height(4))/42));
+});
+artWorld={grid,cityByCell,townByCell,shading,stateColor:[[64,92,77]],water:data.cells.map(c=>Number(c.e<0)),cover:data.cells.map((c,i)=>cityByCell.has(i)||townByCell.has(i)?9:c.e<180?7:c.e<900?3:5),
  relief:data.cells.map(c=>c.e<200?0:c.e<650?1:c.e<1400?2:3),raw:{owner:data.cells.map(c=>c.o===1?0:-2),elev:data.cells.map(c=>c.e)}};
-$('#loading').remove();resize();const params=new URLSearchParams(location.hash.slice(1));if(['terrain','cities','elevation','heritage','population','industry','employment'].includes(params.get('lens')))setLens(params.get('lens'));const place=[...data.cities,...data.wonders,...data.settlements,...data.industry,...data.profiles].find(p=>p.name===params.get('place')&&(!params.get('kind')||p.kind===params.get('kind')));if(place)selectPlace(place);window.addEventListener('resize',resize);}catch(e){$('#loading').textContent='The atlas could not load. Please refresh to try again.';console.error(e);}
+$('#loading').remove();resize();const params=new URLSearchParams(location.hash.slice(1));if(['terrain','cities','elevation','heritage','population','industry','employment'].includes(params.get('lens')))setLens(params.get('lens'));const place=[...data.cities,...data.wonders,...data.settlements,...data.industry,...data.profiles].find(p=>p.name===params.get('place')&&(!params.get('kind')||p.kind===params.get('kind')));if(place)selectPlace(place);window.addEventListener('resize',resize);}catch(e){($('#loading')||$('#detail')).textContent='The atlas could not load. Please refresh to try again.';console.error(e);}

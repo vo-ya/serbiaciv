@@ -113,7 +113,10 @@ export function districtCard(d, row, ddata, mil) {
   const supTip = lb ? ` BLS withheld part of this in ${d.suppressed} member count${d.suppressed === 1 ? "y" : "ies"}, so it is a lower bound.` : "";
   const facts = [];
   if (d.emp != null) {
-    facts.push(`<div><span>Jobs</span><b>${ge(lb)}${compact(d.emp)}</b><small>${d.share != null ? `${pct(d.share, 1)} of local jobs` : ""}</small></div>`);
+    facts.push(`<div><span>Jobs</span><b>${ge(lb)}${int(d.emp)}</b><small>${d.share != null ? `${pct(d.share, 1)} of local jobs` : ""}</small></div>`);
+  }
+  if (d.natShare != null) {
+    facts.push(`<div><span>Across Serbia</span><b>${pct(d.natShare, 1)}</b><small>of classified jobs</small></div>`);
   }
   if (d.avg_pay != null) {
     facts.push(`<div><span>Avg pay</span><b>${money(d.avg_pay)}</b><small>${row?.avg_pay != null ? `metro ${money(row.avg_pay)}` : ""}</small></div>`);

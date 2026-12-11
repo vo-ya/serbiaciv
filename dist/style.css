@@ -6,3 +6,97 @@
 .detail summary{cursor:pointer;font-weight:600;margin:12px 0}.detail table{border-collapse:collapse;width:100%;font-size:11px}.detail td,.detail th{padding:5px 3px}.detail td:nth-child(n+2){text-align:right}.detail:has(details[open]){width:min(370px,calc(100% - 58px))}
 .detail:has(.serbian-city){width:min(420px,40vw);z-index:5;background:#202b31;color:#f0e8d2;border-color:#ab8a50;--gold:#c9a45c;--ink:#eee5ce;--gold-bright:#f3dc9c;--ink-dim:#c5bba5;--serif:Georgia,serif}.serbian-city p,.serbian-city small,.serbian-city a,.detail:has(.serbian-city) .close{color:#dbcfb7}.serbian-city .cv-tabs{position:static}.serbian-city h2{color:#f4dfaf}.serbian-city .cv-big b{display:block}.serbian-city .cv-bld-n{white-space:normal}.serbian-city .cv-kind{color:#d5b877}.serbian-city .cv-dcs{display:grid;gap:8px}.detail:has(.serbian-city) h3{color:#ecd39a}@media(max-width:600px){.detail:has(.serbian-city){bottom:0;left:0;right:0;width:100%;max-height:53%;border-radius:12px 12px 0 0}}
 .serbian-city .cv-dc-f>div{min-width:95px}.serbian-city .cv-bld{min-height:48px}.serbian-city .cv-bld-n{color:#f0e7cf}.serbian-city .cv-tabs button{cursor:pointer}.serbian-city .cv-headline{margin:14px 0}.tools:has(+.detail:not([hidden]) .serbian-city)>h1,.tools:has(+.detail:not([hidden]) .serbian-city)>.eyebrow,.tools:has(+.detail:not([hidden]) .serbian-city)>p{display:none}
+
+/* Atlas instruments and the open city's dossier. */
+header {
+  background: linear-gradient(100deg, #122c29, #203c35 58%, #152c29);
+  border-color: #bba169;
+}
+.crest { background: #243d33; box-shadow: inset 0 0 0 3px #243d33, inset 0 0 0 4px #a28b5a; }
+.lens-box, .explorer-open, .search {
+  border-color: #aab598;
+  box-shadow: 0 2px 6px #223d2815, inset 0 0 0 1px #fff9;
+}
+.lenses button.active {
+  color: #fff2d0; background: linear-gradient(145deg,#36574b,#274337);
+  border-color: #52664c; box-shadow: inset 0 0 0 1px #c9ae762f;
+}
+.lenses button:hover, .explorer-open:hover { border-color: #8a845d; }
+.controls { z-index: 1; }
+.compass { width: 44px; font: 600 12px Georgia, serif; color: #435346; letter-spacing: 1px; }
+.compass span { position: relative; height: 54px; margin-top: 3px; }
+.compass span::before, .compass span::after {
+  position: absolute; content: ""; inset: 0 10px; background: #50655a;
+  clip-path: polygon(50% 0, 100% 68%, 50% 55%, 0 68%);
+}
+.compass span::after { background: #af9c70; transform: rotate(180deg); }
+.legend .district-map-key { display: none; }
+main:has(.detail:not([hidden]) .serbian-city) .tools > :not(.search):not(#results),
+main:has(.detail:not([hidden]) .serbian-city) :is(.map-label,.compass,#legend-title,#legend-items) { display: none; }
+main:has(.detail:not([hidden]) .serbian-city) .legend { left: 22px; right: auto; }
+main:has(.detail:not([hidden]) .serbian-city) .district-map-key {
+  display: grid; gap: 5px; margin: 0 0 12px; background: #f7f3e5f5;
+  padding: 9px 12px; border: 1px solid #afa887; border-radius: 4px; color: #314c3d;
+}
+.district-map-key span { font-size: 12px; }
+main:has(.detail:not([hidden]) .serbian-city) .controls { right: calc(min(420px, 40vw) + 40px); bottom: 52px; }
+.detail:has(.serbian-city) {
+  background: radial-gradient(ellipse at top left,#334840,transparent 300px),#202f2d;
+  box-shadow: 0 10px 36px #0e241d55, inset 0 0 0 3px #1d2c29, inset 0 0 0 4px #b0945b44;
+  scrollbar-color: #8b886b #263934; scrollbar-width: thin; overscroll-behavior: contain;
+  --line:#b69a5c48; --sans: Inter,system-ui,sans-serif;
+}
+.detail:has(.serbian-city) .close {
+  width: 34px; height: 34px; line-height: 1; border-radius: 50%; background: #182e29;
+  border: 1px solid #a8905c; color: #f6e8c5;
+}
+.serbian-city h2 { margin: 5px 32px 4px 0; font: 500 36px Georgia,serif; letter-spacing: -.03em; }
+.serbian-city h2 + p { margin: 0; }
+.serbian-city .cv-tabs { background: #172924; border: 1px solid var(--line); border-radius: 4px; box-shadow: none; }
+.serbian-city .cv-tabs button { color: #f1ddb4; font-size: 11px; padding: 7px 4px; }
+.serbian-city h3 { font: 500 21px Georgia,serif; margin: 18px 0 10px; }
+.serbian-city .cv-sec { padding: 0; }
+.serbian-city .cv-dcs > div:focus { outline: 2px solid #efce84; outline-offset: 2px; border-radius: 4px; }
+.serbian-city .cv-big { color: #ded9c2; font-size: 12px; padding: 8px 10px; }
+.serbian-city .cv-big b { margin-top: 3px; }
+.citizen-panel h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.citizen-panel h3 small { margin: 0; font: 500 12px var(--sans); color: #d2c8ad; }
+.citizen-ranks {
+  display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 2px 0;
+  padding: 8px 6px; border: 1px solid #bda775; border-radius: 4px;
+  background: linear-gradient(170deg,#f5e7c7,#d3c4a0);
+  box-shadow: inset 0 0 0 2px #f3e4c1, inset 0 0 20px #75623839;
+}
+.citizen-ranks svg { display: block; width: 100%; height: auto; max-width: 43px; margin: auto; }
+.serbian-city .citizen-panel p { font-size: 12px; line-height: 1.5; margin: 8px 0; }
+.citizen-panel details { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.citizen-panel summary { font-size: 13px; color: #f1dab0; }
+.citizen-panel ul { list-style: none; padding: 0; margin: 0; }
+.citizen-panel li { display: grid; grid-template-columns: 25px 1fr auto; align-items: center;
+  gap: 7px; font-size: 12px; padding: 3px 0; color: #ede5c9; }
+.citizen-panel li b { font-variant-numeric: tabular-nums; }
+@media(max-width:600px) {
+  main:has(.detail:not([hidden]) .serbian-city) .controls { top: 13px; right: 12px; bottom: auto; }
+  main:has(.detail:not([hidden]) .serbian-city) .legend { display: none; }
+  .serbian-city h2 { font-size: 29px; }
+  .detail:has(.serbian-city) { padding: 16px 20px; }
+}
+.detail:has(.serbian-city) { padding: 0; overflow: hidden; }
+.serbian-city { display: flex; flex-direction: column; max-height: calc(100dvh - 190px); }
+.city-heading { padding: 17px 24px 10px; border-bottom: 1px solid var(--line); }
+.city-heading h2 { margin-bottom: 0; }
+.city-scroll { overflow-y: auto; padding: 0 24px 20px; scrollbar-width: thin; scroll-padding-top: 43px; }
+.city-scroll > p:first-child { margin: 9px 0 0; font-size: 12px; }
+.serbian-city .cv-tabs { position: sticky; top: 0; z-index: 2; }
+.citizen-slot {
+  padding: 0; border: 1px solid transparent; border-radius: 3px; background: transparent;
+  box-shadow: none; color: #302a20; line-height: 0; transition: background 120ms;
+}
+.citizen-slot.chosen { background: #fff9dc88; border-color: #9d8857; }
+.citizen-slot:focus-visible { outline: 2px solid #544629; outline-offset: 0; }
+.citizen-panel .citizen-readout { color: #f5deb0; font-weight: 600; min-height: 1.5em; }
+@media(max-width:600px) {
+  .serbian-city { max-height: calc((100dvh - 68px) * .53 - 7px); }
+  .city-heading { padding: 11px 20px 8px; }
+  .city-scroll { padding: 0 20px 18px; }
+}
