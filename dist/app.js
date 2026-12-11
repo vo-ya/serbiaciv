@@ -26,7 +26,7 @@ function reset(){
   if(!artWorld)return;
   const mobile=W<=600,b=artWorld.borders.bounds;
   const left=mobile?16:Math.min(W*.31,350),right=mobile?16:68;
-  const top=mobile?110:24,bottom=mobile?76:46;
+  const top=mobile?110:24,bottom=mobile?Math.min(180,H*.25):46;
   const width=Math.max(1,W-left-right),height=Math.max(1,H-top-bottom);
   cam.s=Math.min(width/(b.right-b.left),height/(b.bottom-b.top));
   cam.x=left+width/2-(b.left+b.right)*cam.s/2;
