@@ -2383,3 +2383,13 @@ function paintCracks(g, upx, v) {
   };
   for (let k = 0; k < 5; k++) walk((r() - 0.5) * 1.4, (r() - 0.5) * 1.6, r() * TAU, 7, 0);
 }
+
+// Serbia overlays the original tree artwork on classified WorldCover tree patches.
+export function drawMappedTree(ctx,x,y,scale,variant) {
+  const size=1.25;
+  const spec=SPRITES.tree;
+  const style='decid', v=variant%6;
+  const pixels=bucketPx(deviceScale(ctx)*size,{min:10,max:128});
+  const tree=getSprite('mapped-tree:'+v,pixels,spec.box,(g,p)=>spec.paint(g,p,v,style));
+  drawSprite(ctx,tree,x,y,size);
+}

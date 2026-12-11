@@ -105,3 +105,44 @@ assert.ok(mitrovica.metrics.density>90 && mitrovica.metrics.density<110);
 assert.equal(mitrovica.metrics.professionals,100*mitrovica.occupations.counts.professionals/27322);
 for(const name of ['Loznica','Pančevo','Prokuplje'])assert.ok(base.cities.some(c=>c.name===name&&c.locationSource));
 console.log('Verified the 2022 census counts, 20-figure rosters, 145 city and town seats, district placements, municipal lenses and four map detail levels.');
+const cover=await (await fetch('data/landcover.json')).json();
+assert.equal(cover.version,'v200');
+assert.equal(cover.year,2021);
+assert.equal(cover.hexes.length,grid.size);
+for(let i=0;i<grid.size;i++){
+  const item=cover.hexes[i];
+  if(base.cells[i].o)assert.ok(item,'Land cover missing for hex '+i);
+  if(item){
+    assert.ok(Math.abs(Object.values(item.shares).reduce((a,b)=>a+b,0)-100)<.05);
+    assert.ok(item.shares[item.dominant]>0);
+  }
+}
+for(const t of [cover.overview,...cover.tiles]){
+  const png=await readFile(new URL('../dist/data/'+t.image,import.meta.url));
+  assert.equal(png.readUInt32BE(16),t.width,t.image);
+  assert.equal(png.readUInt32BE(20),t.height,t.image);
+}
+for(const [name,pct] of [['Prijepolje',74.86],['Nova Varoš',63.83]]){
+  const p=atlas.towns.find(t=>t.name===name);
+  assert.equal(cover.hexes[cityCell(p)].shares['10'],pct,name);
+}
+const {territoryEdges}=await import('../dist/territory.js');
+const edges=territoryEdges(base.countries);
+assert.equal(edges.disputed.length,1);
+assert.ok(edges.disputed[0].length>120);
+const seen=new Set();
+for(const line of [...edges.outer,...edges.disputed]){
+  for(let i=1;i<line.length;i++){
+    const key=[line[i-1].join(','),line[i].join(',')].sort().join('|');
+    assert.ok(!seen.has(key),'Boundary segment drawn twice');seen.add(key);
+  }
+}
+const extra=await (await fetch('data/economy-indicators.json')).json();
+for(const [key,value] of Object.entries({inflation:4.1,employment:71.6,unemployment:8.7,investment:22.8})){
+  const s=extra.series[key];assert.deepEqual(s.records.map(r=>r.year),extra.years);
+  assert.equal(s.records.at(-1).value,value,key);assert.equal(s.filters.geo,'RS');
+}
+assert.equal(extra.series.investment.records.at(-1).flag,'p');
+assert.equal(extra.series.employment.filters.age,'Y20-64');
+assert.equal(extra.series.unemployment.filters.age,'Y15-74');
+console.log('Verified WorldCover coverage, local forest shares, boundary topology and four extra Eurostat series.');
