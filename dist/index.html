@@ -85,9 +85,16 @@
       <button id="lenses-button" class="hud-button" aria-controls="lens-catalogue" aria-haspopup="dialog" aria-expanded="false" title="Choose a map lens (L)"><span data-icon="layers"></span><span>Lenses</span><span aria-hidden="true" class="caret">▴</span></button>
     </nav>
   </div>
+  <div id="layer-messages" role="status"></div>
   <div id="tooltip" hidden></div><div id="loading" role="status">Surveying Serbia…</div>
 </main>
 <dialog id="modal"><button class="close" aria-label="Close dialog">×</button><div id="modal-body"></div></dialog>
-<script type="module" src="app.js?v=e1d3a48a3f"></script>
+<script type="module">
+import('./app.js').catch(error=>{
+  console.error(error);
+  const status=document.querySelector('#loading');
+  if(status)status.innerHTML='Could not load map code. <button class="hud-button" onclick="location.reload()">Retry</button>';
+});
+</script>
 </body>
 </html>

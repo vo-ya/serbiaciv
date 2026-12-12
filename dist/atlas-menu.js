@@ -177,11 +177,12 @@ export function createAtlasMenu({shareView,preview,chooseLens,showEconomy,showEx
     const employment=data.municipalEconomy.national.employed.at(-1),lastYear=years.at(-1);
     const totals=[
       ['pop','6.65M','6,647,003 residents in the 2022 census. Open population lens.',()=>chooseLens('population')],
-      ['y-production',(employment/1e6).toFixed(2)+'M',employment.toLocaleString('en-GB')+' registered employed residents in '+lastYear+'. Open the municipal Explorer.',showExplorer],
+      ['y-production',(employment/1e6).toFixed(2)+'M',employment?.toLocaleString('en-GB')+' registered employed residents in '+lastYear+'. Open the municipal Explorer.',showExplorer],
       ['y-gold','€'+(gdp.value/1000).toFixed(1)+'B',gdp.year+' GDP of €'+(gdp.value/1000).toFixed(1)+' billion at current prices'+(gdp.flag?' (provisional)':'')+'. Open the Economy advisor.',showEconomy],
       ['w-park',String(data.parks.length),data.parks.length+' mapped national parks. Open Natural wonders.',()=>chooseLens('parks')]
     ];
     const labels=['Residents · 2022','Employed · '+lastYear,'GDP · '+gdp.year,'National parks'];
+    if(!employment){totals.splice(1,1);labels.splice(1,1);}
     for(const [glyph,value,title,fn] of totals){
       const b=document.createElement('button');b.type='button';b.title=title;b.setAttribute('aria-label',title);
       b.innerHTML=icon(glyph,18)+'<span>'+value+'<small>'+labels.shift()+'</small></span>';action(b,fn);q('#national-totals').append(b);

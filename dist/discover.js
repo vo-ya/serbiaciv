@@ -63,6 +63,7 @@ export function discover({data,openModal,selectPlace,switchLens,closeDetail,menu
       q('#again').onclick=()=>quiz();return;
     }
     const rows=ranking(data.provinces,key),options=[];
+    if(!rows.length){openModal('<h2>Data unavailable</h2>');return;}
     const pool=[...new Map(rows.map(r=>[r.value,r])).values()];
     while(options.length<3&&pool.length)options.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
     const best=[...options].sort((a,b)=>b.value-a.value)[0];

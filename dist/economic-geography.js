@@ -10,8 +10,14 @@ export const change = (start,end) => Number.isFinite(start) && start>0 && Number
 
 export async function loadEconomicGeography(atlas) {
   const [economy,commuting] = await Promise.all([
-    loadMunicipalEconomy(),
-    fetch('data/commuting.json').then(r => {if(!r.ok)throw Error('Commuting data unavailable');return r.json();})
+    loadMunicipalEconomy().catch(()=>{
+      (atlas.missing??=[]).push('municipal-economy.json');
+      return {years:[2022,2023,2024,2025],areas:[],national:{employed:[]},salarySources:{},employmentSources:{}};
+    }),
+    fetch('data/commuting.json').then(r => {if(!r.ok)throw Error('Commuting data unavailable');return r.json();}).catch(()=>{
+      (atlas.missing??=[]).push('commuting.json');
+      return {areas:{}};
+    })
   ]);
   const series = new Map(economy.areas.map(a => [a.id,a]));
   for(const p of atlas.provinces){

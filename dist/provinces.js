@@ -3,9 +3,16 @@ const key = name => name.toLowerCase().replaceAll('đ','dj').normalize('NFD').re
 
 export async function loadLayers(atlas, project) {
   async function read(file) {
+    try{
     const response = await fetch('data/' + file);
     if (!response.ok) throw new Error('Could not load ' + file);
-    return response.json();
+    return await response.json();
+    }catch(error){
+      const fallback={'industry.json':[],'settlements.json':[],'heritage.json':[],'transport.json':{},'occupations.json':{areas:{}}};
+      if(!Object.hasOwn(fallback,file))throw error;
+      (atlas.missing??=[]).push(file);
+      return fallback[file];
+    }
   }
   const [settlements, industry, heritage, municipalities, boundaries, meta, occupations, seats, transport] = await Promise.all(
     ['settlements.json','industry.json','heritage.json','municipalities.json','boundaries.geojson','municipalities-meta.json','occupations.json','municipal-seats.json','transport.json'].map(read)

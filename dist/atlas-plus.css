@@ -80,3 +80,6 @@ main:has(#detail:not([hidden])) #guide{left:62px}
   #guide p{font-size:11px}
   main:has(#guide:not([hidden])) #lens-catalogue{max-height:calc(100dvh - 225px)}
 }
+#layer-messages{position:absolute;left:50%;transform:translateX(-50%);top:8px;z-index:9}
+.layer-status{color:var(--hud-ink);background:var(--hud-bg);border:1px solid var(--hud-edge);padding:9px;border-radius:6px}
+#loading.loading-progress{position:absolute;inset:auto 8px 72px auto;height:auto;padding:8px 12px;border-radius:6px;font-size:15px}
