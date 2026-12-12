@@ -44,7 +44,7 @@ function recentLenses(){
   return [...new Set([...ids,'density','farms','salary-growth'])].filter(id=>id!=='terrain'&&items.has(id)).slice(0,3);
 }
 
-export function createAtlasMenu({preview,chooseLens,showEconomy,showExplorer,showDirectory,showSources}){
+export function createAtlasMenu({shareView,preview,chooseLens,showEconomy,showExplorer,showDirectory,showSources}){
   const catalogue=q('#lens-catalogue'),key=q('#map-key'),advisors=q('#advisors-panel'),share=q('#share-panel');
   const panels=new Map([[catalogue,q('#lenses-button')],[key,q('#key-button')],[advisors,q('#advisors-button')],[share,q('#share-button')]]);
   const quick=q('#quick-lenses'),tiles=q('#lens-groups');
@@ -74,7 +74,7 @@ export function createAtlasMenu({preview,chooseLens,showEconomy,showExplorer,sho
     if(panel===catalogue)(tiles.querySelector('[aria-pressed=true]')||tiles.querySelector('button'))?.focus({preventScroll:true});
     if(panel===advisors)q('#header-economy').focus({preventScroll:true});
     if(panel===share){
-      q('#share-status').textContent='';q('#share-link').value=location.href;
+      q('#share-status').textContent='';q('#share-link').value=ready?shareView():location.href;
       q('#copy-link').focus({preventScroll:true});
     }
   }
