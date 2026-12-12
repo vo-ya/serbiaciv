@@ -35,7 +35,7 @@ try {
 function script(text) {
   if(locale!=='sr-Cyrl')return text;
   // Product names, international identifiers and SI units retain their script.
-  return text.split(/(\b(?:Serbia Civ|USA Civ|PNG|PDF|GISCO|ESA|WorldCover|WORLDCOVER|JRC|Eurostat|EuroGeographics|GeoNames|OpenStreetMap|ODbL|geoBoundaries|Natural Earth|Mapzen Terrain Tiles|eKapija|N1|UNESCO|GHS-POP|CC BY|SRTM|Wikidata|R2023A|km|m|ha|MW)\b)/g)
+  return text.split(/(\b(?:ESA WorldCover project 2021 \/ Contains modified Copernicus Sentinel data \(2021\) processed by ESA WorldCover consortium|OpenStreetMap contributors|Civilization|MIT|CC0|G20231179|RS|nama_10_gdp|nama_10_pc|Terrarium|Serbia Civ|USA Civ|PNG|PDF|GISCO|ESA|WorldCover|WORLDCOVER|JRC|Eurostat|EuroGeographics|GeoNames|OpenStreetMap|ODbL|geoBoundaries|Natural Earth|Mapzen Terrain Tiles|eKapija|N1|UNESCO|GHS-POP|CC BY|SRTM|Wikidata|R2023A|km|m|ha|MW)\b)/g)
     .map((segment,index)=>index%2?segment:cyrillic(segment)).join('');
 }
 export function placeName(text) {
@@ -58,6 +58,7 @@ export function registerPlaces(places) {
 // These messages contain runtime values. Keep them separate from static labels
 // so a year, a town name or a measured value never needs a dictionary entry.
 const forms=[
+  [/^(\d+) points$/,n=>'Broj tačaka '+n],
   [/^Correct! (.+)$/,name=>'Tačno! '+part(name)],
   [/^Manufacturing accounts for ([\d.]+)% of classified jobs here\. Rank (\d+) of (\d+) in 2022\.$/,(pct,rank,total)=>'Prerađivačka industrija čini '+pct+'% razvrstanih radnih mesta. Rang za 2022. je '+rank+'. od '+total+'.'],
   [/^The local share of classified jobs in this sector is ([\d.]+) times the national share\.$/,n=>'Lokalni udeo razvrstanih radnih mesta u ovom sektoru iznosi '+n+' puta koliko i udeo u Srbiji.'],

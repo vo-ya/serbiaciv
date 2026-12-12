@@ -780,10 +780,10 @@ Andrej Karpathy’s USA Civ|USA Civ Andreja Karpatija
 . Each layer identifies its data source and geographic coverage.|. Za svaki sloj navedeni su izvor podataka i geografski obuhvat.
 GISCO reuse terms|Uslovi korišćenja GISCO
 . Novi Sad settlement counts come from the|. Podaci o naseljima Novog Sada potiču iz
-2022 RZS census|popisa RZS iz 2022.
+2022 RZS census|popisa RZS iz 2022
 . Locations come from GeoNames (CC BY 4.0) and Wikidata (CC0).|. Lokacije su iz baza GeoNames (CC BY 4.0) i Wikidata (CC0).
 Citizen figures use all eleven published occupation categories, including unknown occupations, from the|Figure građana predstavljaju svih jedanaest objavljenih grupa zanimanja, uključujući nepoznata zanimanja, iz
-RZS 2022 census occupation table|tabele zanimanja RZS iz popisa 2022.
+RZS 2022 census occupation table|tabele zanimanja RZS iz popisa 2022
 . The 28 city seats cover the RZS reporting area. The|. Prikazano je 28 sedišta gradova sa područja obuhvaćenog podacima RZS.
 official administrative register|Zvanični administrativni registar
 lists 29 cities including Priština, outside this census coverage.|navodi 29 gradova, uključujući Prištinu koja nije obuhvaćena ovim popisom.
@@ -797,7 +797,7 @@ City estimates: RZS Table 4 ↗|Procene za gradove, tabela 4 RZS ↗
 UNESCO World Heritage Centre|Centar za svetsku baštinu UNESCO
 Component records link to their UNESCO property. Each designation appears on its place card.|Zapisi o lokalitetima vode do pripadajućeg dobra UNESCO. Status je naveden na kartici mesta.
 The Explorer links the USA Civ scatter plot to RZS earnings and registered employment by residence, 2022–2025. Farm emblems use nine products from the|Istraživač povezuje dijagram rasipanja USA Civ sa podacima RZS o zaradama i registrovanoj zaposlenosti prema prebivalištu za period 2022–2025. Poljoprivredne oznake obuhvataju devet proizvoda iz
-2023 agricultural census|Popisa poljoprivrede 2023.
+2023 agricultural census|Popisa poljoprivrede 2023
 . The workplace lens links|. Sloj mesta rada povezuje
 2022 census commuting tables|tabele dnevnih migracija iz popisa 2022.
 to the municipal map. The tourism lens uses RZS monthly registered stays and identifies which places have a verified visitor-origin breakdown. Natural wonders use the|sa opštinskom kartom. Sloj turizma prikazuje registrovana noćenja po mesecima prema RZS i mesta sa potvrđenim podacima o poreklu gostiju. Čuda prirode koriste
@@ -806,4 +806,26 @@ RZS national parks table|tabelu nacionalnih parkova RZS
 The grid uses 4 km radius hexes and a local equirectangular approximation. Terrain classes follow elevation thresholds. Terrain colours show the 2021 satellite classification. Game trees and city emblems are symbols. The Land cover lens shows the underlying classification and reports a sample when you select a point. No GDP, employment or resource yields have been invented.|Mreža se sastoji od šestougaonih polja poluprečnika 4 km u lokalnoj pravougaonoj projekciji. Vrsta terena zavisi od nadmorske visine, a boje prate satelitsku klasifikaciju iz 2021. Drveće i oznake gradova su simboli. Sloj pokrivača tla prikazuje klasifikaciju i očitava uzorak u izabranoj tački. Podaci o BDP-u, zaposlenosti i prinosima potiču iz izvora.
 On a touchscreen, drag with one finger to pan, pinch with two fingers to zoom, and tap a city or hex to inspect it. With a mouse, drag to pan and scroll to zoom. Press / to search or L to choose a lens. Terrain and your three recent lenses appear in the bottom dock. Choose Advisors for the Economy advisor, Explorer or place directory. Escape closes the open menu or place card.|Na ekranu osetljivom na dodir pomeraj kartu jednim prstom, promeni uvećanje sa dva prsta i dodirni grad ili polje za detalje. Mišem prevuci kartu ili okreći točkić za uvećanje. Pritisni / za pretragu ili L za izbor sloja. Teren i poslednja tri sloja su na donjoj traci. U Savetnicima su privreda, istraživač i spisak mesta. Taster Escape zatvara meni ili karticu.
 Dataset assembled 11 December 2026|Podaci prikupljeni 11. decembra 2026.
+Municipal growth ranking|Rang-lista opština prema rastu
+Browse place directory|Pregledaj spisak mesta
+drag to select|prevuci za izbor
+Compare jobs by workplace with employed residents, then select a municipality to see its census commuting figures. Lines show six reported worker flows to Belgrade in 2022. Select an origin for details.|Uporedi radna mesta sa zaposlenim stanovnicima. Izaberi opštinu za podatke o dnevnim migracijama iz popisa. Linije prikazuju šest zabeleženih tokova radnika ka Beogradu 2022. Izaberi polazište za detalje.
+Inside cities uses Eurostat GISCO’s 2022 municipal outlines for Belgrade and Niš. © EuroGeographics for the administrative boundaries.|Sloj Delovi gradova koristi granice gradskih opština iz 2022. godine prema izvoru Eurostat GISCO. © EuroGeographics za administrativne granice.
+© EuroGeographics for the administrative boundaries|© EuroGeographics za administrativne granice
+classifies the surface from 10 m satellite observations. The map uses the most frequent class in each ten-by-ten block of source pixels. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.|klasifikuje površinu prema satelitskim snimcima rezolucije 10 m. Karta koristi najčešću klasu u svakoj grupi od deset puta deset izvornih piksela. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
+, © OpenStreetMap contributors, ODbL 1.0. Industry and municipal statistics link to their sources on each record.|, © OpenStreetMap contributors, ODbL 1.0. Svaki zapis o industriji i opštinskoj statistici sadrži vezu do izvora.
+Terrarium tiles at zoom 7. Each hex uses a single raster pixel at its center, approximately 0.9 km resolution here. Elevation is not a hex mean. Contains SRTM and other open terrain sources; see the linked dataset’s attribution.|Pločice Terrarium na nivou uvećanja 7. Prikazana visina potiče iz jednog piksela u središtu polja, rezolucije oko 0,9 km na ovom području. Podaci uključuju SRTM i druge otvorene izvore navedene uz povezani skup podataka.
+GDP at current prices and real annual growth: nama_10_gdp. GDP per person: nama_10_pc. The advisor also includes inflation, labour force indicators and gross fixed capital formation. Serbia (RS), 2022–2025; 2024 and 2025 flagged provisional in this snapshot. Retrieved 11 December 2026. National figures are not allocated to cities or hexes.|Izvor za BDP u tekućim cenama i realni godišnji rast je nama_10_gdp, a za BDP po stanovniku nama_10_pc. Savetnik prikazuje i inflaciju, pokazatelje radne snage i bruto investicije u osnovna sredstva. Srbija (RS), 2022–2025. Podaci za 2024. i 2025. označeni su kao prethodni u izvodu od 11. decembra 2026. Republički podaci se ne raspodeljuju na gradove ili polja.
+Serbia’s constitution identifies Kosovo and Metohija as part of Serbia. Kosovo declared independence in 2008. Its international status is disputed. The map traces the extent claimed by Serbia and marks the shared boundary with dashes. RZS did not conduct the 2022 census in Kosovo.|Prema Ustavu Srbije, Kosovo i Metohija je deo Srbije. Kosovo je 2008. proglasilo nezavisnost. Međunarodni status je sporan. Karta prikazuje teritoriju na koju Srbija polaže pravo i isprekidanom linijom označava zajedničku granicu. RZS nije sproveo popis 2022. na Kosovu.
+Serbia’s constitution identifies Kosovo and Metohija as part of Serbia. Kosovo declared independence in 2008. Its international status is disputed. RZS census data is unavailable here.|Prema Ustavu Srbije, Kosovo i Metohija je deo Srbije. Kosovo je 2008. proglasilo nezavisnost. Međunarodni status je sporan. Za ovo područje nema popisnih podataka RZS.
+Mapping towns and boundaries…|Ucrtavanje mesta i granica…
+Matching statistics to places…|Povezivanje podataka sa mestima…
+The atlas could not load.|Učitavanje atlasa nije uspelo.
+Could not load map code.|Nije moguće učitati kod karte.
+Inside cities…|Delovi gradova…
+Farm resources…|Poljoprivredni resursi…
+Offline|Van mreže
+Offline access|Pristup van mreže
+Available offline|Dostupno van mreže
+Save offline|Sačuvaj za rad van mreže
 `;
