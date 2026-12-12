@@ -13,8 +13,10 @@ await loadLayers(atlas,(x,y)=>[x,y]);
 await loadEconomicGeography(atlas);
 await loadTourism(atlas);
 const areas=atlas.provinces;
+const census=await (await fetch('data/population-history.json')).json();
 assert.equal(areas.length,145);
 for(const p of areas){
+  p.census=census.areas[p.id].census;
   assert.ok(regionOf[p.id]);
   assert.equal(trends(p,atlas.municipalEconomy,'net')[0].index[0],100);
   const {borders,similar}=related(p,areas);
@@ -30,11 +32,13 @@ assert.equal(growth(200,150),-25);
 assert.equal(growth(0,1),null);
 assert.equal(growth(1,null),null);
 for(const key of Object.keys(measures)){
-  if(key==='censusChange')continue;
   const rows=ranking(areas,key);
   assert.ok(rows.length>100,key);
   assert.ok(rows.every((r,i)=>r.rank===1+rows.filter(q=>q.value>r.value).length && (!i||rows[i-1].value>=r.value)));
 }
+assert.equal(ranking(areas,'censusChange').length,145);
+assert.deepEqual(ranking([{name:'A',population:4},{name:'B',population:4},{name:'C',population:2}],'population')
+  .map(r=>r.rank),[1,1,3]);
 assert.equal(ranking(areas,'population')[0].place.name,'Belgrade');
 assert.equal(ranking(areas,'tourism').length,areas.filter(p=>p.tourism?.total.every(Number.isFinite)).length);
 console.log('Verified regional series, rank ties, full-year tourism and neighbours for 145 areas.');

@@ -24,6 +24,23 @@ function pulse(region,places,key,label) {
     <small>#${row.rank} / ${rows.length} ↗</small></button>`;
 }
 
+function indicateSection(root) {
+  const scroller=root.closest('.city-scroll');
+  const nav=scroller.querySelector('.cv-tabs');
+  const tabs=Array.from(nav.querySelectorAll('[data-city-section]'));
+  let current;
+  function sync(){
+    const line=nav.getBoundingClientRect().bottom+14;
+    const active=tabs.findLast(b=>document.getElementById(b.dataset.citySection)?.getBoundingClientRect().top<=line) || tabs[0];
+    if(current===active)return;
+    current?.removeAttribute('aria-current');
+    current=active;
+    active.setAttribute('aria-current','true');
+  }
+  scroller.addEventListener('scroll',sync,{passive:true});
+  sync();
+}
+
 function observations(model,places) {
   const {industries,region}=model;
   const largest=industries[0];
@@ -97,7 +114,7 @@ export function bindProfile(model,data,actions) {
     <details class="pr-notes"><summary>How to read these figures</summary>
       <p>The population estimate covers the full administrative area over 2022. Census counts refer to census day. A settlement can be one of several places in an administrative area.</p>
       <p>Local jobs count workplaces. Employed residents and monthly pay follow home addresses. The 2022 job figures are preliminary.</p>
-      <p>${link(p.populationSourceUrl,'RZS population estimate')} · ${link(p.sourceUrl,'RZS employment tables')}</p>
+      <p>${link('https://www.stat.gov.rs/en-us/vesti/20240222-uporedni-pregled-br-stanovnika-i-domacinstava/?a=0&s=1102','RZS census 2022')} · ${link(p.populationSourceUrl,'RZS population estimate')} · ${link(p.sourceUrl,'RZS employment tables')}</p>
     </details>
     <div class="pr-commuting"></div>
     <h3>Neighbours</h3><div class="pr-places">${links(borders)}</div>
@@ -117,24 +134,27 @@ export function bindProfile(model,data,actions) {
     if(b.dataset.jump)jump(data,actions,b.dataset.jump);
   };
   bindFlows(root.querySelector('.pr-commuting'),p,data);
+  indicateSection(root);
 }
 
 // Lazily join tourism only when a comparison or ranking calls for it.
 // This leaves the map's active month, visitor group and loading state alone.
 async function withTourism(data,container,draw) {
   if(data.tourism || data.provinces.some(p=>p.tourism))return draw();
-  container.textContent='Loading tourism records…';
+  const status=document.createElement('span');
+  status.textContent='Loading tourism records…';
+  container.replaceChildren(status);
   try {
-    const {loadTourism}=await import('./tourism.js');
+    const {loadTourism}=await import('./tourism.js?v=6072f66295');
     await loadTourism(data);
   } catch {
-    if(container.isConnected){
+    if(status.isConnected){
       container.innerHTML='<button class="hud-button">Retry tourism</button>';
       container.firstChild.onclick=()=>withTourism(data,container,draw);
     }
     return;
   }
-  if(container.isConnected)draw();
+  if(status.isConnected)draw();
 }
 
 const coverage='<p class="pr-caption">Whole cities and municipalities only. Each rank counts places with a reported value. Tourism requires all twelve months. Pay is in current dinars.</p>';
@@ -155,7 +175,7 @@ function comparePlaces(data,actions,a,b) {
     const values=([label,get,fmt=count])=>`<tr><th scope="row">${esc(label)}</th>
       ${pair.map(p=>`<td>${fmt(get(p))}</td>`).join('')}</tr>`;
     table.innerHTML=`<table><thead><tr><th>Measure</th>${pair.map(p=>
-      `<th scope="col"><button class="pr-link" data-jump="${esc(p.id)}">${esc(areaName(p))} ↗</button></th>`).join('')}</tr></thead>
+      `<th scope="col"><button class="pr-link" data-jump="${esc(p.id)}"><span>${esc(areaName(p))}</span> ↗</button></th>`).join('')}</tr></thead>
       <tbody>${Object.entries(measures).filter(([k])=>k!=='tourism').map(([,m])=>values(m)).join('')}</tbody></table>
       <div class="pr-tourism"></div>`;
     const slot=table.querySelector('.pr-tourism');
@@ -178,7 +198,7 @@ export function openRankings(data,actions,initial='net',focus=null) {
     <div class="pr-selects"><label>Measure<select id="pr-measure">${options}</select></label>
       <label>Sort<select id="pr-sort"><option value="desc">Highest first</option>
       <option value="asc">Lowest first</option><option value="name">Place name</option></select></label></div>
-    <div id="pr-list" tabindex="0"></div>${coverage}</section>`);
+    <div id="pr-label" aria-live="polite"></div><div id="pr-list" tabindex="0" aria-labelledby="pr-label"></div>${coverage}</section>`);
   const measure=document.querySelector('#pr-measure'), sort=document.querySelector('#pr-sort');
   const container=document.querySelector('#pr-list');
   measure.value=initial;
@@ -200,7 +220,11 @@ export function openRankings(data,actions,initial='net',focus=null) {
     const b=e.target.closest('tr')?.querySelector('[data-jump]');
     if(b)jump(data,actions,b.dataset.jump);
   };
-  measure.onchange=sort.onchange=()=>measure.value==='tourism'?withTourism(data,container,draw):draw();
+  measure.onchange=sort.onchange=()=>{
+    document.querySelector('#pr-label').textContent=measures[measure.value][0];
+    if(measure.value==='tourism')withTourism(data,container,draw);
+    else draw();
+  };
   measure.onchange();
 }
 
@@ -228,7 +252,12 @@ export function bindFlows(host,p,data) {
     <small>Regular travel to another settlement. The public tables group destinations.
     ${link(data.commutingSource,'RZS census 2022')}</small>${reportedOrigins(p)}`;
   if(host.classList.contains('pr-commuting'))host.append(panel);
-  else host.querySelector('.municipal-value').after(panel);
+  else {
+    // A tap on an origin should reveal its worker count above the fold.
+    const report=panel.querySelector('.pr-reported');
+    if(report)panel.prepend(report);
+    host.querySelector('.municipal-value').after(panel);
+  }
   function render(group) {
     const [total,...counts]=p.commuting[group];
     const routes=panel.querySelector('.pr-reported');
