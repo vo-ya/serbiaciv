@@ -70,7 +70,18 @@ export function renderMap({ctx,canvas,dpr,W,H,cam,project,screen,grid,data,artWo
     }else drawCityBoundaries(ctx,cityDetail.groups.get(localCity).places,selectedLocation,cam.s);
   }
   if(display.rivers&&lens!=='landcover')for(const river of data.rivers){ctx.beginPath();river.points.forEach((p,i)=>{const a=project(...p);i?ctx.lineTo(...a):ctx.moveTo(...a)});ctx.strokeStyle='#518e9b';ctx.lineWidth=/Danube|Dunav/.test(river.name)?Math.min(1.8,5/cam.s):Math.min(.8,2.5/cam.s);ctx.lineJoin='round';ctx.stroke();ctx.strokeStyle='#b8d8d0';ctx.lineWidth=Math.min(.3,.9/cam.s);ctx.stroke();}
-  if (['terrain','cities','industry'].includes(lens)) drawTransport(ctx,artWorld.routes.filter(r=>r.kind==='rail'?display.rail:display.roads),detail,cam.s);
+  if (['terrain','cities','industry'].includes(lens)&&detail.roadRank){
+    const visible=r=>r.kind==='rail'?display.rail:display.roads;
+    if(display.context){
+      if(!artWorld.nearby)artWorld.ensureRegional();
+      else{
+        ctx.save();ctx.globalAlpha=.6;
+        drawTransport(ctx,artWorld.nearby.filter(visible),detail,cam.s);
+        ctx.restore();
+      }
+    }
+    drawTransport(ctx,artWorld.routes.filter(visible),detail,cam.s);
+  }
   if(selected>=0 && !municipalLenses[lens] && lens!=='landcover'){hex(grid.cx(selected),grid.cy(selected),r);ctx.fillStyle='#f9e3a443';ctx.fill();ctx.strokeStyle='#fff2b8';ctx.lineWidth=Math.min(1.2,2.8/cam.s);ctx.stroke();}
   const cityLens = ['terrain','cities','population','elevation'].includes(lens);
   const focusedPlace = cityFocus?.model.place;
@@ -117,7 +128,16 @@ export function renderMap({ctx,canvas,dpr,W,H,cam,project,screen,grid,data,artWo
     ctx.restore();
   }
   if(lens==='population'){for(const p of data.centres){const [x,y]=screen(...position(p));const radius=Math.sqrt(p.population/Math.PI)*.035;ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fillStyle='#b8934655';ctx.fill();ctx.strokeStyle='#8d7136';ctx.lineWidth=1.5;ctx.stroke();}}
-  ctx.font='italic 14px Georgia';ctx.fillStyle='#53604aa3';ctx.textAlign='center';for(const [t,lo,la] of [['H U N G A R Y',19.68,46.49],['R O M A N I A',22.55,45.2],['B U L G A R I A',23,43.4],['B O S N I A',18.7,44.4],['M O N T E N E G R O',19.4,42.7],['N. MACEDONIA',21.9,41.74],['C R O A T I A',18.55,45.25]]){const a=screen(...project(lo,la));ctx.fillText(t,...a);}const markers=[];
+  ctx.font='italic 14px Georgia';ctx.fillStyle='#53604aa3';ctx.textAlign='center';
+  const countries=[['Hungary',19.68,46.49],['Romania',22.55,45.2],['Bulgaria',23.42,43.4],
+    ['Bosnia and Herzegovina',18.3,44.4],['Montenegro',19.4,42.7],['North Macedonia',21.9,41.74],
+    ['Croatia',18.55,45.25],['Albania',19.9,41.98]];
+  for(const [country,lon,lat] of countries){
+    const [x,y]=screen(...project(lon,lat));
+    const text=translate(country).toUpperCase(),half=ctx.measureText(text).width/2;
+    if(x-half>3&&x+half<W-3&&y>14&&y<H-62)ctx.fillText(text,x,y);
+  }
+  const markers=[];
   const [kx,anchorY]=screen(...project(20.89,42.58));
   // At overview scale the regional label sits below the cluster of city symbols.
   const ky=anchorY+(cam.s<3 ? 18+cam.s*22 : 0);
@@ -126,7 +146,7 @@ export function renderMap({ctx,canvas,dpr,W,H,cam,project,screen,grid,data,artWo
   if(statusVisible) {
     ctx.save();ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=3;
     ctx.strokeStyle='#f7f2df';ctx.fillStyle='#493c2e';
-    ctx.font='600 13px Georgia';ctx.strokeText('Kosovo i Metohija',kx,ky);ctx.fillText('Kosovo i Metohija',kx,ky);
+    ctx.font='600 13px Georgia';ctx.strokeText(placeName('Kosovo i Metohija'),kx,ky);ctx.fillText(placeName('Kosovo i Metohija'),kx,ky);
     ctx.font='600 10px system-ui';ctx.strokeText(translate('Claimed by Serbia · disputed'),kx,ky+13);ctx.fillText(translate('Claimed by Serbia · disputed'),kx,ky+13);
     ctx.restore();
   }
@@ -150,7 +170,7 @@ export function renderMap({ctx,canvas,dpr,W,H,cam,project,screen,grid,data,artWo
   if (!cityFocus && (cityLens || municipalLenses[lens] || lens==='landcover')) {
     markers.push(...drawKosovoCities(ctx,(lon,lat)=>screen(...project(lon,lat)),W,H,occupied,selectedLocation));
   }
-  if(display.context && !cityFocus)drawContext(ctx,(lon,lat)=>screen(...project(lon,lat)),occupied);
+  if(display.context && !cityFocus)drawContext(ctx,(lon,lat)=>screen(...project(lon,lat)),occupied,W,H);
   if (display.banners && !cityFocus && (lens==='terrain' || lens==='cities')) {
     // Smaller place names can sit beside a hex when a full population banner cannot fit.
     const labelled=new Set(banners.map(b=>b.city));

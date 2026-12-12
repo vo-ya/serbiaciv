@@ -336,6 +336,9 @@ if(p.kind==='city'||p.kind==='town'||p.kind==='settlement'){
       document.getElementById(cityFocus.tab)?.scrollIntoView({block:'start'});
       navigate('#'+mapState());
     };
+    $('.city-scroll').addEventListener('scroll',()=>{
+      if(cityFocus)cityFocus.tab=$('.cv-tabs [aria-current=true]')?.dataset.citySection;
+    });
     navigate('#'+mapState({place:p.name,kind:p.kind},true));
     requestDraw();return;
   }
@@ -530,7 +533,8 @@ function mapState(overrides={},clean=false){
   for(const [k,v] of Object.entries(timelineState(lens,other)))state.set(k,v);
   if(other){state.set('compare',other);state.set('split',split);}
   if(cityFocus){
-    if(cityFocus.tab)state.set('tab',cityFocus.tab);
+    const section=cityFocus.tab||$('.cv-tabs [aria-current=true]')?.dataset.citySection;
+    if(section&&section!=='cv-overview')state.set('tab',section);
     if(cityFocus.model.place.id)state.set('id',cityFocus.model.place.id);
     const trend=$('[data-trend][aria-pressed=true]')?.dataset.trend;
     if(trend)state.set('trend',trend);
@@ -667,7 +671,7 @@ function mountTourismControls(controls,location){
   function update(){
     tourMonth=Number(month.value);tourGroup=group.value;
     tourism.applyTourism(data,data.tourism,tourMonth,tourGroup);
-    syncTourismControls();
+    syncTourismControls();updateComparison();
     $('#legend-title').textContent=(municipalLenses.tourism.label+' · '+municipalLenses.tourism.unit+' · '+lensPeriod()).toUpperCase();
     if(selectedRegion && $('#tour-card-data')){
       $('#detail .tag').textContent='Municipality · '+lensPeriod();
@@ -891,6 +895,12 @@ overview=createOverview($('#overview'),{atlas:data,landCover,borders:artWorld.bo
   if(!$('#detail').hidden)closeDetail();
   coverFocus=null;cam.x=W/2-x*cam.s;cam.y=H/2-y*cam.s;requestDraw();
 }});
+const ensureRegional=optionalLayer('Regional connections',async()=>{
+  const response=await fetch('data/regional-routes.json');
+  if(!response.ok)throw Error('Regional routes unavailable');
+  artWorld.nearby=prepareTransport(await response.json(),project);
+},requestDraw);
+artWorld.ensureRegional=ensureRegional;
 resize();
 $('#loading').classList.add('loading-progress');
 $('#loading').textContent='Matching statistics to places…';
@@ -932,6 +942,7 @@ setLens(Object.hasOwn(mapNotes,params.get('lens'))||Object.hasOwn(municipalLense
     $('#divider').value=params.get('split')??50;
     $('#divider').oninput({target:$('#divider')});updateComparison();
   }
+  if(other&&selectedRegion){showRegion(selectedRegion);if(W>700)atlasMenu.showKey();}
   if(cityFocus){
     [...document.querySelectorAll('[data-city-section]')].find(b=>b.dataset.citySection===params.get('tab'))?.click();
     if(params.get('trend')==='employed')$('[data-trend=employed]')?.click();

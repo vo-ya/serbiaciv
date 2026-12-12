@@ -43,13 +43,24 @@ export function discover({data,openModal,selectPlace,switchLens,closeDetail,menu
     const rows=ranking(data.provinces,'manufacturing'),r=rows.find(r=>r.place===p.region);
     prompt(p.name,r?'Manufacturing accounts for '+r.label+' of classified jobs here. Rank '+r.rank+' of '+rows.length+' in 2022.':'Explore the local workforce.','Another',random);
   }
+  function followDanube(){
+    modal.close();leave();closeDetail();menu.closeMenus();
+    const sites=['Petrovaradin Fortress','Belgrade Fortress','Golubac Fortress','Lepenski Vir'];
+    function visit(i){
+      const site=data.wonders.find(p=>p.name===sites[i]);
+      reset();selectPlace(site);
+      const last=i===sites.length-1;
+      prompt((i+1)+' / 4 · '+site.name,site.description,last?'Finish':'Next',last?leave:()=>visit(i+1));
+    }
+    visit(0);
+  }
   function story(key,lens){
     modal.close();leave();menu.closeMenus();
     const rows=ranking(data.provinces,key);
     const stops=[rows[0],rows[Math.floor(rows.length/2)],rows.at(-1)];
     function visit(i){
       const row=stops[i];
-      closeDetail();switchLens(lens);reset();selectPlace(row.place,false);
+      closeDetail();switchLens(lens);reset();selectPlace(row.place);
       prompt((i+1)+' / 3 · '+areaName(row.place),measures[key][0]+' · '+row.label+' · #'+row.rank+' / '+rows.length,
         i===2?'Finish':'Next',i===2?leave:()=>visit(i+1));
     }
@@ -57,23 +68,26 @@ export function discover({data,openModal,selectPlace,switchLens,closeDetail,menu
   }
   function quiz(round=0,score=0){
     leave();menu.closeMenus();
-    const key=['population','manufacturing','net','professionals','employment'][round];
+    const key=['north','manufacturing','net','east','employment'][round];
     if(!key){
       openModal('<h2>Quiz complete</h2><p>'+score+' / 5</p><button class="hud-button" id="again">Play again</button>');
       q('#again').onclick=()=>quiz();return;
     }
-    const rows=ranking(data.provinces,key),options=[];
+    const axes={north:'lat',east:'lon'},axis=axes[key];
+    const rows=axis?data.centres.map(place=>({place,value:+place[axis].toFixed(2),label:place[axis].toFixed(2)+'° '+(axis==='lat'?'N':'E')})):ranking(data.provinces,key);
+    const options=[];
     if(!rows.length){openModal('<h2>Data unavailable</h2>');return;}
     const pool=[...new Map(rows.map(r=>[r.value,r])).values()];
     while(options.length<3&&pool.length)options.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
     const best=[...options].sort((a,b)=>b.value-a.value)[0];
-    openModal('<div class="eyebrow">Quiz · '+(round+1)+' / 5</div><h2>Which area ranks highest?</h2><p>'+esc(measures[key][0])+'</p><div class="discovery-list" id="answers">'+
+    const question=axis?(axis==='lat'?'Which seat is farthest north?':'Which seat is farthest east?'):'Which area ranks highest?';
+    openModal('<div class="eyebrow">Quiz · '+(round+1)+' / 5</div><h2>'+question+'</h2><p>'+esc(measures[key]?.[0]||'')+'</p><div class="discovery-list" id="answers">'+
       options.map(r=>'<button class="hud-button">'+esc(areaName(r.place))+'</button>').join('')+'</div><p id="feedback" role="status"></p><button class="hud-button" id="next" hidden>Next</button>');
     const buttons=[...document.querySelectorAll('#answers button')];
     buttons.forEach((button,i)=>button.onclick=()=>{
       buttons.forEach((b,j)=>{b.disabled=true;b.textContent=areaName(options[j].place)+' · '+options[j].label;});
       const correct=options[i]===best;
-      q('#feedback').textContent=(correct?'Correct! ':'Highest · ')+areaName(best.place)+' · '+best.label;
+      q('#feedback').textContent=(correct?'Correct! · ':'Answer · ')+areaName(best.place)+' · '+best.label;
       q('#next').hidden=false;q('#next').onclick=()=>quiz(round+1,score+Number(correct));q('#next').focus();
     });
   }
@@ -111,6 +125,7 @@ export function discover({data,openModal,selectPlace,switchLens,closeDetail,menu
   q('#discover').onclick=()=>{
     menu.closeMenus();leave();
     const choices=[['Quick tour',start],['Random place',random],['Geography quiz',()=>quiz()],['Saved places',saved],
+      ['Follow the Danube',followDanube],
       ['Where manufacturing jobs cluster',()=>story('manufacturing','manufacturing')],
       ['Farming and the workforce',()=>story('agriculture','agriculture')],
       ['Professional occupations',()=>story('professionals','professionals')]];

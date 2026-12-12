@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 import shapefile
-from shapely.geometry import shape
+from shapely.geometry import box, shape
 
 DATA = Path(__file__).resolve().parents[1] / 'dist/data'
 
@@ -46,5 +46,11 @@ if __name__ == '__main__':
     border = shape(next(c['geometry'] for c in countries if c['name'] == 'Republic of Serbia'))
     out = {'roads': clipped_routes(args.roads, border, False),
            'rail': clipped_routes(args.rail, border, True)}
+    # Keep neighbouring sections of primary corridors separate so the
+    # display switch does not hide the domestic network.
+    context = box(17.9, 41.6, 23.8, 46.65).difference(border)
+    nearby = {k: [r for r in clipped_routes(source, context, k == 'rail') if r['rank'] <= 5]
+              for k, source in [('roads', args.roads), ('rail', args.rail)]}
+    (DATA / 'regional-routes.json').write_text(json.dumps(nearby, separators=(',', ':')) + '\n')
     (DATA / 'transport.json').write_text(json.dumps(out, separators=(',', ':')) + '\n')
     print('Clipped', len(out['roads']), 'road and', len(out['rail']), 'rail segments.')

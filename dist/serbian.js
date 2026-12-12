@@ -2,6 +2,20 @@
 // uses the same wording. Keep dataset identifiers and brand names intact.
 export const messages = `
 Serbia|Srbija
+Neighbouring cities and routes|Susedni gradovi i saobraćajnice
+Regional connections|Regionalne veze
+Hungary|Mađarska
+Bulgaria|Bugarska
+Romania|Rumunija
+Bosnia and Herzegovina|Bosna i Hercegovina
+North Macedonia|Severna Makedonija
+Montenegro|Crna Gora
+Croatia|Hrvatska
+Albania|Albanija
+Follow the Danube|Duž Dunava
+Which seat is farthest north?|Koje sedište je najsevernije?
+Which seat is farthest east?|Koje sedište je najistočnije?
+Answer|Odgovor
 Offline atlas|Atlas van mreže
 Download atlas|Preuzmi atlas
 Remove download|Ukloni preuzete podatke

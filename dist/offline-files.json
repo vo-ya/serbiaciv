@@ -1,6 +1,6 @@
 {
-  "version": "5f7a62bb691b4592",
-  "bytes": 12807276,
+  "version": "1a5eae01cb798103",
+  "bytes": 12825378,
   "files": [
     "app.js",
     "atlas-menu.css",
@@ -55,6 +55,7 @@
     "data/novi-sad-settlements.json",
     "data/occupations.json",
     "data/population-history.json",
+    "data/regional-routes.json",
     "data/settlements.json",
     "data/terrain-art.json",
     "data/terrain-art/0-0.webp",

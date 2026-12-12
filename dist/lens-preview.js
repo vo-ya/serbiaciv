@@ -13,14 +13,23 @@ export const hints={
 
 export function previewMaps(container,data,{borders,cover,project}){
   const {left,top,right,bottom}=borders.bounds;
+  // The outer stroke is split at the disputed border. Clip to the two
+  // closed polygons so their individual paths don't cut across the preview.
+  const outline=new Path2D();
+  for(const country of data.countries.filter(c=>['Republic of Serbia','Kosovo'].includes(c.name))){
+    for(const ring of country.geometry.coordinates){
+      ring.forEach((pt,i)=>i?outline.lineTo(...project(...pt)):outline.moveTo(...project(...pt)));
+      outline.closePath();
+    }
+  }
   for(const canvas of container.querySelectorAll('canvas')){
     const id=canvas.closest('button').dataset.lens;
     const ctx=canvas.getContext('2d'),scale=Math.min(72/(right-left),94/(bottom-top));
     ctx.setTransform(scale,0,0,scale,38-scale*(left+right)/2,49-scale*(top+bottom)/2);
     ctx.save();
-    ctx.clip(borders.outer,'evenodd');
+    ctx.clip(outline,'evenodd');
     if(municipalLenses[id]){
-      ctx.fillStyle='#bec1b8';ctx.fill(borders.outer);
+      ctx.fillStyle='#bec1b8';ctx.fill(outline,'evenodd');
       for(const p of data.provinces){
         ctx.fillStyle=metricColor(id,p.metrics[id]);ctx.fill(p.path,'evenodd');
       }
