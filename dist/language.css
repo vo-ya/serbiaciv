@@ -1,0 +1,39 @@
+#language {
+  position:relative;
+  display:inline-grid;
+  flex:none;
+  place-items:center;
+  min-width:43px;
+  min-height:33px;
+  padding:0 5px;
+  border:1px solid var(--hud-edge);
+  border-radius:4px;
+  background:linear-gradient(#304356,#1d2a39);
+  color:var(--hud-gold);
+  font:650 12px system-ui,sans-serif;
+}
+#language:empty{display:none}
+#language span::after{content:'▾';margin-left:4px;font-size:10px}
+#language select{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  cursor:pointer;
+  font:16px system-ui,sans-serif;
+}
+#language:focus-within{outline:2px solid var(--hud-gold);outline-offset:2px}
+#language:hover{border-color:var(--hud-gold)}
+html:lang(sr) .cv-tabs button{letter-spacing:0;white-space:normal}
+html:lang(sr) .lens-tile{overflow-wrap:anywhere}
+html:lang(sr) #legend-title{overflow-wrap:anywhere;letter-spacing:.03em}
+@media(max-width:1190px){html:lang(sr) #ribbon-actions .button-name{display:none}}
+@media(max-width:830px){#national-totals{display:none}}
+@media(max-width:440px){#ribbon h1 a>span{display:none}}
+@media(max-width:360px){#ribbon{gap:4px}#language{min-width:38px}#language span::after{margin-left:2px}}
+@media(pointer:coarse){#language{min-height:44px}}
+html:lang(sr) #detail .cv-tabs button{flex-shrink:1;min-width:0;overflow-wrap:anywhere}
+@media (min-width:701px) and (max-width:850px){
+  html:lang(sr) #detail .cv-tabs{display:grid;grid-template-columns:repeat(2,1fr)}
+}

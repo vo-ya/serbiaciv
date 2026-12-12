@@ -1,0 +1,809 @@
+// One English message and its Serbian Latin translation per line. Cyrillic
+// uses the same wording. Keep dataset identifiers and brand names intact.
+export const messages = `
+Serbia|Srbija
+Serbia Civ home|Serbia Civ, početna strana
+National indicators|Pokazatelji za Srbiju
+Search places and industry|Pretraži mesta i industriju
+Search Serbia…|Pretraži Srbiju…
+Search…|Pretraži…
+Matching places|Rezultati pretrage
+Atlas tools|Alatke atlasa
+Advisors|Savetnici
+Share|Podeli
+Share this view|Podeli prikaz
+Almanac|Almanah
+Almanac and sources|Almanah i izvori
+Close advisors|Zatvori savetnike
+Economy|Privreda
+National indicators and municipal pay|Pokazatelji za Srbiju i zarade po opštinama
+Explorer|Istraživač
+Compare growth on the map|Uporedi rast na karti
+Place directory|Spisak mesta
+Cities, towns and points of interest|Gradovi, naselja i znamenitosti
+Close share panel|Zatvori prozor za deljenje
+Link to this lens or place|Veza do ovog sloja ili mesta
+Copy link|Kopiraj vezu
+Copied.|Kopirano.
+Select Copy in your browser.|Izaberi „Kopiraj” u pregledaču.
+Save image|Sačuvaj sliku
+Download image|Preuzmi sliku
+Download map|Preuzmi kartu
+Interactive hex map of Serbia. Use search or the place directory for keyboard access.|Interaktivna karta Srbije sa šestougaonim poljima. Za pristup pomoću tastature koristi pretragu ili spisak mesta.
+Place details|Podaci o mestu
+Municipal growth Explorer|Istraživač rasta po opštinama
+Map navigation|Kretanje po karti
+Zoom in|Približi
+Zoom out|Udalji
+Reset map view|Vrati početni prikaz
+Toggle overview map|Prikaži ili sakrij preglednu kartu
+Overview|Pregled
+Overview map. Click to recenter, or use the arrow keys and Enter.|Pregledna karta. Klikom promeni centar prikaza ili koristi strelice i Enter.
+Choose a lens|Izaberi sloj
+Choose a map lens (L)|Izaberi sloj karte (L)
+Close lens picker|Zatvori izbor slojeva
+Close map key|Zatvori legendu
+Map key|Legenda karte
+Map lenses|Slojevi karte
+Key|Legenda
+Lenses|Slojevi
+Lens|Sloj
+Road|Put
+Rail|Pruga
+Roads|Putevi
+Railways|Železnice
+Disputed boundary|Sporna granica
+Surveying Serbia…|Učitavanje karte Srbije…
+Close dialog|Zatvori prozor
+Close|Zatvori
+Try again|Pokušaj ponovo
+Retry|Pokušaj ponovo
+No data|Nema podataka
+Not available|Nije dostupno
+Unavailable|Nedostupno
+Data unavailable|Podaci nisu dostupni
+No matching places.|Nema pronađenih mesta.
+Showing the first 60 results. Type more to narrow the list.|Prikazano je prvih 60 rezultata. Unesi još slova da suziš izbor.
+The atlas could not load. Please refresh to try again.|Učitavanje atlasa nije uspelo. Osveži stranicu za novi pokušaj.
+Terrain|Teren
+Land cover|Pokrivač tla
+Elevation|Nadmorska visina
+People|Stanovništvo
+Cities & towns|Gradovi i mesta
+Cities and towns|Gradovi i mesta
+Population|Broj stanovnika
+Population density|Gustina naseljenosti
+Inside cities|Delovi gradova
+Registered jobs|Radna mesta
+Registered employment|Registrovana zaposlenost
+Net salary growth|Rast neto zarade
+Employment growth|Rast zaposlenosti
+Where people work|Mesto rada
+Workforce|Radna snaga
+Manufacturing|Prerađivačka industrija
+Farm workers|Poljoprivrednici
+Agricultural workers|Poljoprivrednici
+Professionals|Stručnjaci
+Specialization|Specijalizacija
+Industry specialization|Privredna specijalizacija
+Resources|Resursi
+Farm resources|Poljoprivredni resursi
+Power & mines|Elektrane i rudnici
+Culture & travel|Kultura i turizam
+Heritage|Baština
+Cultural heritage|Kulturna baština
+Natural wonders|Čuda prirode
+Seasonal tourism|Sezonski turizam
+Density|Gustina
+Farms|Gazdinstva
+Net pay|Neto zarada
+Employment|Zaposlenost
+Workplaces|Mesta rada
+Tourism|Turizam
+Tourist overnight stays|Noćenja turista
+Select a municipality or census settlement.|Izaberi opštinu ili popisno naselje.
+Select an emblem to see the 2023 agricultural census figures for its municipality.|Izaberi simbol za podatke iz Popisa poljoprivrede 2023. za tu opštinu.
+Select a national park to explore its landscape, protected area and designation.|Izaberi nacionalni park za opis predela, površinu i godinu proglašenja.
+Select a point for its 2021 satellite land cover and the mix across its hex.|Izaberi tačku da vidiš pokrivač tla prema satelitskim snimcima iz 2021. i njegov sastav u polju.
+Ridges are shaded from the northwest. Zoom in for woodland and 200 m elevation contours.|Reljef je osvetljen sa severozapada. Približi kartu za prikaz šuma i izohipsi na svakih 200 m.
+Height above sea level at each hex centre.|Nadmorska visina u središtu svakog polja.
+Explore city and town seats. Zoom in for more names or search for any place.|Istraži sedišta gradova i opština. Približi kartu za više naziva ili potraži mesto.
+Explore power stations and mineral resources.|Istraži elektrane i mineralne resurse.
+UNESCO properties and their mapped locations.|Dobra sa liste UNESCO i njihove lokacije.
+Circle area represents the 2022 population of each city or municipality.|Površina kruga predstavlja broj stanovnika grada ili opštine 2022. godine.
+Change in average net monthly pay by residence, in current dinars. Colour bands divide municipalities into approximately equal groups for the selected period.|Promena prosečne mesečne neto zarade prema prebivalištu, u tekućim dinarima. Boje dele opštine u približno jednake grupe za izabrani period.
+Percentage change in registered employed residents between two annual averages.|Procentualna promena prosečnog godišnjeg broja registrovanih zaposlenih prema prebivalištu.
+Compare jobs by workplace with employed residents, then select a municipality to see its census commuting figures.|Uporedi radna mesta sa zaposlenim stanovnicima. Izaberi opštinu da vidiš podatke o dnevnim migracijama iz popisa.
+Monthly overnight stays in registered accommodation. Choose a month and visitor group.|Mesečni broj noćenja u registrovanom smeštaju. Izaberi mesec i grupu gostiju.
+Annual-average registered jobs by workplace, 2022.|Godišnji prosek registrovanih radnih mesta prema mestu rada, 2022.
+2022 resident population per square kilometre of mapped municipal area.|Broj stanovnika 2022. po kvadratnom kilometru prikazane teritorije opštine.
+Manufacturing as a share of local jobs classified by industry, 2022.|Udeo prerađivačke industrije u lokalnim radnim mestima razvrstanim po delatnostima, 2022.
+Skilled agricultural, forestry and fishery workers as a share of working residents in the 2022 census.|Udeo poljoprivrednika, šumara i ribara među zaposlenim stanovnicima prema popisu 2022.
+Professionals and artists as a share of working residents in the 2022 census.|Udeo stručnjaka i umetnika među zaposlenim stanovnicima prema popisu 2022.
+The most specialized district’s local job share divided by its share across Serbia. Sectors need at least 5% of local classified jobs.|Odnos lokalnog i republičkog udela radnih mesta u sektoru sa najvećom specijalizacijom. Sektor mora da obuhvata najmanje 5% lokalnih radnih mesta razvrstanih po delatnostima.
+Jobs|Radna mesta
+jobs per 100 employed residents|radnih mesta na 100 zaposlenih stanovnika
+nights|noćenja
+residents/km²|stanovnika/km²
+metres|metri
+Diversified|Raznovrsno
+Diversified economy|Raznovrsna privreda
+Municipal agricultural specialities|Poljoprivredne specijalnosti opština
+Five designated national parks|Pet nacionalnih parkova
+Power stations by fuel|Elektrane prema gorivu
+Mines by commodity|Rudnici prema sirovini
+○ Circle area = city or municipal population|○ Površina kruga = broj stanovnika grada ili opštine
+◇ Inscribed|◇ Upisano
+△ Tentative|△ Na preliminarnoj listi
+Lowland|Nizija
+Lowlands|Nizije
+Hills|Brda
+Highlands|Visoravni
+Mountains|Planine
+Rivers|Reke
+Tree cover|Drveće
+Shrubland|Žbunje
+Grassland|Travnate površine
+Cropland|Obradive površine
+Built-up|Izgrađene površine
+Bare or sparse vegetation|Golo tlo ili retka vegetacija
+Snow and ice|Sneg i led
+Permanent water|Stalne vode
+Herbaceous wetland|Močvarna vegetacija
+Mangroves|Mangrove
+Moss and lichen|Mahovine i lišajevi
+Land and relief|Tlo i reljef
+Land cover in this hex|Pokrivač tla u ovom polju
+At this point|Na ovoj tački
+No land-cover sample at this point|Za ovu tačku nema uzorka pokrivača tla
+Shares of classified area inside the mapped outline.|Udeli klasifikovane površine unutar prikazanih granica.
+Source|Izvor
+Source record|Izvor podataka
+ESA WorldCover 2021|ESA WorldCover 2021
+10 m source, generalized for display.|Izvor rezolucije 10 m, uopšten za prikaz.
+Map location|Tačka na karti
+Boundaries|Granice
+Kosovo|Kosovo
+Kosovo i Metohija|Kosovo i Metohija
+Kosovo i Metohija · disputed|Kosovo i Metohija · sporno
+disputed|sporno
+Claimed by Serbia · disputed|Srbija polaže pravo · sporno
+Serbia’s constitution identifies Kosovo and Metohija as part of Serbia. Kosovo declared independence in 2008. Its international status is disputed.|Prema Ustavu Srbije, Kosovo i Metohija je deo Srbije. Kosovo je 2008. proglasilo nezavisnost. Međunarodni status je sporan.
+The solid outer line follows the territory claimed by Serbia. The dashed line marks the disputed boundary. RZS municipal statistics cover the area surveyed in the 2022 census.|Puna spoljna linija označava teritoriju na koju Srbija polaže pravo. Isprekidana linija označava spornu granicu. Opštinska statistika RZS obuhvata područje popisa iz 2022.
+Government of Serbia|Vlada Srbije
+International Court of Justice|Međunarodni sud pravde
+Atlas almanac|Almanah atlasa
+Atlas guide and screenshots|Vodič kroz atlas i snimci ekrana
+Where the data comes from|Izvori podataka
+Municipal resources and growth|Resursi i rast opština
+How to read this world|Kako čitati kartu
+Original code license|Licenca izvornog koda
+Open City View|Otvori prikaz grada
+City View|Prikaz grada
+City|Grad
+Town|Mesto
+Municipality|Opština
+Settlement|Naselje
+Settlement location|Položaj naselja
+City municipality|Gradska opština
+Census settlement|Popisno naselje
+Census settlements|Popisna naselja
+City municipalities|Gradske opštine
+City area|Teritorija grada
+Whole city|Ceo grad
+Cities|Gradovi
+Towns|Mesta
+Settlements|Naselja
+Municipalities|Opštine
+Administrative area|Administrativno područje
+Hide details|Sakrij detalje
+Show details|Prikaži detalje
+Return to atlas|Povratak na kartu
+See local land cover|Pokrivač tla
+Residents|Stanovnici
+Resident population|Broj stanovnika
+Men|Muškarci
+Women|Žene
+All municipalities|Sve opštine
+All settlements|Sva naselja
+Explore census settlements|Istraži popisna naselja
+Explore city municipalities|Istraži gradske opštine
+RZS publishes salary and registered employment for the City of Novi Sad as a whole.|RZS objavljuje zarade i registrovanu zaposlenost za ceo Grad Novi Sad.
+RZS census by settlement|Popis RZS po naseljima
+Population layer|Sloj stanovništva
+1 km² estimate|Procena za 1 km²
+1 km² census|Popis za 1 km²
+Population grid|Mreža stanovništva
+1 km² cell|Polje od 1 km²
+2020 population estimate|Procena stanovništva 2020.
+2022 census|Popis 2022.
+RZS census 2022|Popis RZS 2022.
+Estimated residents per 1 km²|Procenjeni broj stanovnika po km²
+Residents per 1 km²|Stanovnika po km²
+Retry grid|Učitaj mrežu ponovo
+Confidential|Poverljivo
+Loading the bundled estimate…|Učitavanje sačuvane procene…
+Loading the stored census grid…|Učitavanje sačuvane popisne mreže…
+2022 RZS cells have not been archived. Showing the 2020 JRC estimate.|Polja RZS za 2022. nisu sačuvana. Prikazana je procena JRC za 2020.
+Census file unavailable. Showing the 2020 JRC estimate.|Datoteka popisa nije dostupna. Prikazana je procena JRC za 2020.
+Grid unavailable. Showing census settlements.|Mreža nije dostupna. Prikazana su popisna naselja.
+The bundled estimate could not be loaded.|Nije moguće učitati sačuvanu procenu.
+Bundled with the atlas.|Uključeno u atlas.
+Select a cell for its published census count.|Izaberi polje za objavljeni broj stanovnika iz popisa.
+Select a 1 km² cell on the map.|Izaberi polje od 1 km² na karti.
+Select a settlement to see its 2022 census population.|Izaberi naselje za broj stanovnika iz popisa 2022.
+Count withheld by RZS|RZS nije objavio broj
+Under 1 estimated resident|Procena je manja od jednog stanovnika
+0 estimated residents|Procena je 0 stanovnika
+The figure covers the full cell, including any part outside the city boundary.|Broj se odnosi na celo polje, uključujući deo van granice grada.
+JRC estimated the 2020 population using census inputs and the distribution of built-up land. The Serbian inputs include the 2011 census.|JRC je procenio stanovništvo za 2020. na osnovu popisa i rasporeda izgrađenog zemljišta. Podaci za Srbiju uključuju popis iz 2011.
+Citizens|Građani
+Districts|Četvrti
+Occupations|Zanimanja
+All occupation groups|Sve grupe zanimanja
+Counts follow where people lived on census day.|Podaci su razvrstani prema prebivalištu na dan popisa.
+RZS occupation table|Tabela zanimanja RZS
+Working residents by occupation in 20 figures|Zaposleni stanovnici po zanimanjima u 20 figura
+Municipal occupation counts are unavailable.|Podaci o zanimanjima za ovu opštinu nisu dostupni.
+Managers and senior officials|Rukovodioci i funkcioneri
+Professionals and artists|Stručnjaci i umetnici
+Technicians and associate professionals|Inženjeri, stručni saradnici i tehničari
+Clerical support workers|Administrativni službenici
+Service and sales workers|Uslužna i trgovačka zanimanja
+Skilled agricultural, forestry and fishery workers|Poljoprivrednici, šumari i ribari
+Craft and related trades workers|Zanatlije i srodna zanimanja
+Machine operators, assemblers and drivers|Rukovaoci mašinama, monteri i vozači
+Elementary occupations|Jednostavna zanimanja
+Armed forces occupations|Vojna zanimanja
+Occupation unknown|Nepoznato zanimanje
+Agricultural district|Poljoprivredna četvrt
+Agriculture|Poljoprivreda
+Mining district|Rudarska četvrt
+Mining|Rudarstvo
+Industrial zone|Industrijska zona
+Industry|Industrija
+Power district|Energetska četvrt
+Power|Energetika
+Waterworks|Vodovod
+Builders’ district|Građevinska četvrt
+Builders|Građevinari
+Commercial hub|Trgovački centar
+Trade|Trgovina
+Logistics district|Logistička četvrt
+Logistics|Logistika
+Hospitality district|Ugostiteljska četvrt
+Hospitality|Ugostiteljstvo
+Communications district|Četvrt komunikacija
+Communications|Komunikacije
+Financial district|Finansijska četvrt
+Finance|Finansije
+Property district|Četvrt nekretnina
+Property|Nekretnine
+Research district|Istraživačka četvrt
+Research|Istraživanje
+Business services|Poslovne usluge
+Government plaza|Trg uprave
+Government|Uprava
+Campus|Kampus
+Medical district|Medicinska četvrt
+Medical|Zdravstvo
+Theater square|Pozorišni trg
+Theater|Pozorište
+Service district|Uslužna četvrt
+Services|Usluge
+Agriculture, forestry and fishing|Poljoprivreda, šumarstvo i ribarstvo
+Mining and quarrying|Rudarstvo
+Electricity, gas, steam and air conditioning|Snabdevanje strujom, gasom i parom i klimatizacija
+Electricity and gas|Struja i gas
+Water, sewerage and waste management|Vodosnabdevanje, kanalizacija i upravljanje otpadom
+Water and waste|Voda i otpad
+Construction|Građevinarstvo
+Wholesale and retail trade; motor vehicle repair|Trgovina na veliko i malo i popravka motornih vozila
+Trade and vehicle repair|Trgovina i popravka vozila
+Transport and storage|Saobraćaj i skladištenje
+Accommodation and food services|Usluge smeštaja i ishrane
+Accommodation and food|Smeštaj i ishrana
+Information and communication|Informisanje i komunikacije
+Finance and insurance|Finansije i osiguranje
+Real estate|Poslovanje nekretninama
+Professional, scientific and technical activities|Stručne, naučne i tehničke delatnosti
+Professional and scientific services|Stručne i naučne usluge
+Administrative and support services|Administrativne i pomoćne usluge
+Administrative services|Administrativne usluge
+Public administration, defence and social security|Državna uprava, odbrana i socijalno osiguranje
+Public administration|Državna uprava
+Education|Obrazovanje
+Health and social work|Zdravstvena i socijalna zaštita
+Arts, entertainment and recreation|Umetnost, zabava i rekreacija
+Arts and recreation|Umetnost i rekreacija
+Other services|Ostale usluge
+Across Serbia|U Srbiji
+of classified jobs|razvrstanih radnih mesta
+Plaques around the city are schematic. A district needs at least 5% of local classified jobs and an above-average share for Serbia. The multiplier compares its local and national shares.|Položaji oznaka su simbolični. Svaka četvrt predstavlja delatnost koja ima najmanje 5% lokalnih razvrstanih radnih mesta i udeo veći od proseka Srbije. Broj pokazuje odnos lokalnog i republičkog udela.
+compares an industry's share of jobs with its share across Serbia.|poredi lokalni udeo delatnosti u zaposlenosti sa udelom u celoj Srbiji.
+No industry data.|Nema podataka o delatnostima.
+Registered jobs by workplace, 2022. Separately registered individual farmers are excluded from the sector shares.|Registrovana radna mesta prema mestu rada, 2022. Posebno registrovani individualni poljoprivrednici nisu uključeni u udele delatnosti.
+RZS employment tables|Tabele zaposlenosti RZS
+Municipal profile|Profil opštine
+Largest sector|Najveći sektor
+Workforce by industry|Zaposleni po delatnosti
+Share of jobs|Udeo radnih mesta
+RZS annual-average population and registered employment by workplace. Employment release uses preliminary figures.|Godišnji prosek broja stanovnika i registrovane zaposlenosti prema mestu rada, prema RZS. Podaci o zaposlenosti su prethodni.
+Districts use the strongest relative specialization among sectors employing at least 5% of the local classified workforce.|Četvrti prikazuju najizraženiju relativnu specijalizaciju među sektorima sa najmanje 5% razvrstanih radnih mesta.
+RZS employment|Zaposlenost, RZS
+RZS population|Stanovništvo, RZS
+RZS population estimate|Procena stanovništva, RZS
+RZS registered employment|Registrovana zaposlenost, RZS
+RZS census occupations|Zanimanja prema popisu, RZS
+2017 boundaries|Granice iz 2017.
+Compare|Uporedi
+Rankings|Rang-liste
+Population change|Promena broja stanovnika
+Employed residents|Zaposleni stanovnici
+Local jobs|Lokalna radna mesta
+Job mix|Struktura zaposlenosti
+Similar economies|Slične privrede
+Neighbours|Susedi
+Daily commuters|Dnevni migranti
+Workers|Radnici
+Pupils & students|Učenici i studenti
+Same municipality|Ista opština
+Same district|Ista oblast
+Another district|Druga oblast
+Abroad|Inostranstvo
+National rankings|Rang-liste za Srbiju
+Compare places|Uporedi mesta
+Growth|Rast
+Regional trend|Regionalni trend
+Annual figures|Godišnji podaci
+Travel to work and school|Putovanje do posla i škole
+Total|Ukupno
+Within the municipality|U istoj opštini
+Elsewhere in the same district|Druga opština iste oblasti
+In another district|U drugoj oblasti
+registered jobs by workplace and|registrovanih radnih mesta prema mestu rada i
+employed residents. A value above 100 means there are more local jobs than employed residents.|zaposlenih stanovnika. Vrednost veća od 100 znači da lokalnih radnih mesta ima više nego zaposlenih stanovnika.
+Destination|Odredište
+The 2022 census counted people who regularly travelled from home to a different settlement for work or study.|Popisom iz 2022. obuhvaćena su lica koja su redovno putovala u drugo naselje radi posla ili školovanja.
+RZS jobs by workplace (preliminary)|Radna mesta prema mestu rada, RZS (prethodni podaci)
+Census commuting tables|Popisne tabele dnevnih migracija
+Municipal Explorer|Opštinski istraživač
+Open growth Explorer|Istraži rast
+Pay and employment|Zarade i zaposlenost
+Salary growth|Rast zarade
+Net salary|Neto zarada
+end year (RSD)|završna godina (RSD)
+end year|završna godina
+Close Explorer|Zatvori istraživač
+From|Od
+To|Do
+Colour map by|Oboji kartu prema
+Chart axes and sources|Ose grafikona i izvori
+X axis|Osa X
+Y axis|Osa Y
+Each dot is one mapped municipality or whole city. Pay is average net monthly salary in current dinars. Growth is the percentage change between the selected years.|Svaka tačka predstavlja opštinu ili grad u celini. Zarada je prosečna mesečna neto zarada u tekućim dinarima. Rast je procentualna promena između izabranih godina.
+Pay up, employment down|Rast zarada i pad zaposlenosti
+Clear selection|Poništi izbor
+Find a municipality|Pronađi opštinu
+Find a municipality…|Pronađi opštinu…
+Average monthly net pay|Prosečna mesečna neto zarada
+Registered employed residents|Registrovani zaposleni stanovnici
+Monthly net pay (RSD)|Mesečna neto zarada (RSD)
+Net pay (RSD)|Neto zarada (RSD)
+Measure|Pokazatelj
+Change|Promena
+Net pay is the annual average in current dinars. Employment counts registered employed residents. Change is the percentage difference between the two years.|Neto zarada je godišnji prosek u tekućim dinarima. Zaposlenost se odnosi na registrovane zaposlene stanovnike. Promena je procentualna razlika između dve godine.
+No municipal observations for this area.|Nema opštinskih podataka za ovo područje.
+RZS earnings|Zarade, RZS
+RZS pay|Zarade, RZS
+Serbia’s economy|Privreda Srbije
+The economy advisor|Savetnik za privredu
+Year|Godina
+Economic geography|Ekonomska geografija
+National overview|Pregled za Srbiju
+Compare municipalities|Uporedi opštine
+Municipal comparison|Poređenje opština
+Output and investment|Proizvodnja i ulaganja
+Prices and labour|Cene i rad
+Gross domestic product|Bruto domaći proizvod
+GDP per person|BDP po stanovniku
+Real GDP growth|Realni rast BDP-a
+GDP|BDP
+Fixed investment|Investicije u osnovna sredstva
+Consumer price inflation|Inflacija potrošačkih cena
+Employment rate|Stopa zaposlenosti
+Unemployment rate|Stopa nezaposlenosti
+Current prices|Tekuće cene
+Per resident|Po stanovniku
+Annual change|Godišnja promena
+Share of GDP|Udeo u BDP-u
+Annual average|Godišnji prosek
+Ages 20–64|Uzrast 20–64
+Labour force, ages 15–74|Radna snaga, uzrast 15–74
+* Provisional Eurostat observation|* Prethodni podatak Evrostata
+* Provisional.|* Prethodni podatak.
+Serbia’s total economic output at current market prices. Values are in billions of euros.|Ukupna vrednost proizvodnje Srbije u tekućim tržišnim cenama, u milijardama evra.
+GDP at current prices divided by the resident population, in euros per person.|BDP u tekućim cenama podeljen brojem stanovnika, u evrima po osobi.
+Annual change in GDP after adjusting for price changes.|Godišnja promena BDP-a nakon usklađivanja za promene cena.
+Percentage change in the annual average all-items Harmonised Index of Consumer Prices compared with the previous year.|Procentualna promena godišnjeg proseka ukupnog harmonizovanog indeksa potrošačkih cena u odnosu na prethodnu godinu.
+Employed residents aged 20–64 as a percentage of all residents aged 20–64. Annual Labour Force Survey, both sexes.|Udeo zaposlenih stanovnika uzrasta od 20 do 64 godine među svim stanovnicima tog uzrasta. Godišnja anketa o radnoj snazi, oba pola.
+Unemployed people aged 15–74 as a percentage of the labour force aged 15–74. Annual Labour Force Survey, both sexes.|Udeo nezaposlenih lica uzrasta od 15 do 74 godine u radnoj snazi tog uzrasta. Godišnja anketa o radnoj snazi, oba pola.
+Gross fixed capital formation as a percentage of GDP. This measures acquisitions less disposals of fixed assets in the national accounts.|Bruto investicije u osnovna sredstva kao udeo u BDP-u. U nacionalnim računima predstavljaju nabavke osnovnih sredstava umanjene za otuđenja.
+Average net salary|Prosečna neto zarada
+Average gross salary|Prosečna bruto zarada
+Average net monthly pay|Prosečna mesečna neto zarada
+RSD per month|RSD mesečno
+First municipality|Prva opština
+Compare with|Uporedi sa
+Rank by|Rangiraj prema
+Municipality ranking|Rang-lista opština
+RZS total|Ukupno prema RZS
+Monthly salaries are annual averages per employee. Net pay excludes taxes and employee contributions. Registered employment is the annual average number of employed residents. RZS assigns both measures by place of residence. Coverage excludes Kosovo i Metohija.|Mesečne zarade su godišnji proseci po zaposlenom. Neto iznos ne uključuje poreze i doprinose zaposlenog. Registrovana zaposlenost je prosečan godišnji broj zaposlenih stanovnika. RZS oba pokazatelja razvrstava prema prebivalištu. Podaci ne obuhvataju Kosovo i Metohiju.
+Whole-city totals that overlap their city municipalities are excluded from this ranking.|Da bi se izbeglo dvostruko računanje, ova rang-lista ne uključuje ukupne podatke za gradove podeljene na opštine.
+RZS salaries|Zarade, RZS
+Loading Eurostat indicators…|Učitavanje pokazatelja Evrostata…
+Could not load the indicators. Reopen the advisor to retry.|Pokazatelji nisu učitani. Ponovo otvori savetnika za novi pokušaj.
+Loading RZS municipal data…|Učitavanje opštinskih podataka RZS…
+Could not load the RZS comparison.|Poređenje podataka RZS nije učitano.
+No published observations for these years.|Za ove godine nema objavljenih podataka.
+Select a place to locate it on the map. City and town population figures cover the whole administrative area, including surrounding settlements. RZS annual-average estimates, 2022; these are not census counts.|Izaberi mesto za prikaz na karti. Broj stanovnika se odnosi na celo administrativno područje, uključujući okolna naselja. Prikazane su procene godišnjeg proseka RZS za 2022, koje se razlikuju od popisnih podataka.
+Show|Prikaži
+Sort|Poređaj
+Name|Naziv
+Place|Mesto
+Type|Vrsta
+Estimate|Procena
+Hex elev.|Visina polja
+Administrative cities only|Samo gradovi
+Settlement gazetteer|Imenik naselja
+Power stations|Elektrane
+Mapped MW|Prikazana snaga u MW
+Mines|Rudnici
+Cultural wonders|Kulturne znamenitosti
+Agricultural resources|Poljoprivredni resursi
+National parks|Nacionalni parkovi
+Mapped output|Prikazana snaga
+Commodity|Sirovina
+Gazetteer rank|Rang u imeniku
+Designation|Status
+Resource|Resurs
+Output|Snaga
+Designated|Godina proglašenja
+Populated place|Naseljeno mesto
+Unspecified|Nije navedeno
+Farm|Gazdinstvo
+Mine|Rudnik
+Plant|Elektrana
+Park|Park
+Wonder|Znamenitost
+UNESCO tentative list|Preliminarna lista UNESCO
+World Heritage|Svetska baština
+Read the UNESCO record ↗|Pročitaj zapis UNESCO ↗
+Signature resource|Glavni resurs
+All resources|Svi resursi
+Wheat & spelt|Pšenica i spelta
+Grain maize|Kukuruz za zrno
+Vineyards|Vinogradi
+Raspberries|Maline
+Apples|Jabuke
+Plums|Šljive
+Cattle|Goveda
+Sheep|Ovce
+Beehives|Košnice
+Serbian Intellectual Property Office|Zavod za intelektualnu svojinu Republike Srbije
+is a protected appellation of origin for raspberries grown in the Arilje hills. The census figure covers all raspberry land in the municipality.|je zaštićeno ime porekla za malinu gajenu u ariljskom kraju. Popisni podatak obuhvata sve zasade maline u opštini.
+Crop values measure area in hectares. Livestock and beehives were counted on 30 September 2023.|Površine pod usevima i zasadima izražene su u hektarima. Stoka i košnice su popisane sa stanjem na dan 30. septembra 2023.
+The emblem marks the municipal seat. Each figure covers the entire administrative area.|Simbol obeležava sedište opštine. Svaki podatak obuhvata celo administrativno područje.
+Census tables|Popisne tabele
+Workbook|Radna sveska
+National park|Nacionalni park
+Fruška gora|Fruška gora
+Tara|Tara
+Kopaonik|Kopaonik
+Đerdap|Đerdap
+Šar-planina|Šar-planina
+A long wooded ridge rises above the Pannonian plain. Oak, beech and silver lime grow along its slopes.|Iznad Panonske nizije izdiže se dugačak šumoviti greben. Na padinama rastu hrast, bukva i srebrna lipa.
+The Danube threads a succession of gorges and basins along the Iron Gates. In the Kazan section, steep rock faces crowd the river.|Dunav u Đerdapu prolazi kroz niz klisura i kotlina. U Kazanu se strme stene nadvijaju nad reku.
+Above a bend in the Drina, forested slopes shelter the Serbian spruce. Its narrow spire gives Tara’s emblem its shape.|Iznad okuke Drine, na šumovitim padinama raste Pančićeva omorika. Njena uska krošnja daje oblik simbolu Tare.
+Spruce forest gives way to low juniper and open high-mountain vegetation on the approach to Pančićev vrh.|Na prilazu Pančićevom vrhu šuma smrče ustupa mesto kleki i otvorenim visokoplaninskim predelima.
+Glaciers carved hollows among the high ridges. Their lakes are locally known as mountain eyes.|Glečeri su izdubili udubljenja između visokih grebena. Jezera u njima poznata su kao gorske oči.
+This park lies in Kosovo i Metohija, whose international status is disputed. The area shown follows the Serbian national-park designation in the RZS table.|Ovaj park se nalazi na Kosovu i Metohiji, čiji je međunarodni status sporan. Površina je navedena prema tabeli nacionalnih parkova RZS.
+Month|Mesec
+Visitors|Posetioci
+All visitors|Svi posetioci
+Domestic|Domaći
+Foreign|Strani
+All|Sve
+All guests|Svi gosti
+Domestic guests|Domaći gosti
+Foreign guests|Strani gosti
+Municipal overnight stays|Noćenja u opštini
+Registered arrivals|Registrovani dolasci
+RZS tourist destinations|Turistička mesta, RZS
+The monthly release gives no verified municipal breakdown by guest residence here.|U mesečnom saopštenju za ovu opštinu nema potvrđene podele prema prebivalištu gosta.
+RZS municipal table|Opštinska tabela RZS
+Municipal extract|Izvod za opštine
+No municipal observation is available for this month.|Za ovaj mesec nema opštinskog podatka.
+Loading tourism records…|Učitavanje podataka o turizmu…
+Tourism records could not be loaded.|Nije uspelo učitavanje podataka o turizmu.
+January|Januar
+February|Februar
+March|Mart
+April|April
+May|Maj
+June|Jun
+July|Jul
+August|Avgust
+September|Septembar
+October|Oktobar
+November|Novembar
+December|Decembar
+Census population|Stanovništvo po popisu
+Net monthly pay|Mesečna neto zarada
+Internal migration|Unutrašnje migracije
+Play|Pokreni
+Pause|Pauziraj
+Period|Period
+Census year|Godina popisa
+RZS census|Popis RZS
+RZS internal migration|Unutrašnje migracije, RZS
+RZS annual table|Godišnja tabela RZS
+Census residents of municipalities and whole cities. 2011 counts for Preševo and Bujanovac are incomplete and omitted.|Popisni broj stanovnika opština i celih gradova. Podaci za Preševo i Bujanovac za 2011. su nepotpuni i izostavljeni.
+Change between census counts includes births, deaths and migration. 2011 counts for Preševo and Bujanovac are incomplete and omitted.|Promena između dva popisa obuhvata rođene, umrle i migracije. Podaci za Preševo i Bujanovac za 2011. su nepotpuni i izostavljeni.
+2011 counts for Preševo and Bujanovac are incomplete and omitted.|Podaci za Preševo i Bujanovac za 2011. su nepotpuni i izostavljeni.
+Annual average of monthly net pay by residence, in current dinars.|Godišnji prosek mesečnih neto zarada prema prebivalištu, u tekućim dinarima.
+Annual average of registered employed residents, including people working elsewhere.|Godišnji prosek broja registrovanih zaposlenih stanovnika, uključujući one koji rade u drugom mestu.
+Arrivals minus departures among people changing permanent residence within Serbia. Moves within the same area cancel out.|Razlika između broja doseljenih i odseljenih pri promeni prebivališta unutar Srbije. Selidbe unutar istog područja nemaju uticaja na saldo.
+Whole administrative areas. The 2002 figures follow 2011 boundaries. Census definitions and boundaries can change over time.|Cela administrativna područja. Podaci za 2002. prate granice iz 2011. Popisne definicije i granice mogu da se menjaju.
+Census and migration data unavailable.|Podaci o popisima i migracijama nisu dostupni.
+Loading census data…|Učitavanje popisnih podataka…
+Arrivals|Doseljeni
+Departures|Odseljeni
+Coverage|Obuhvat
+−200 to −51|−200 do −51
+−50 to +50|−50 do +50
++51 to +200|+51 do +200
+Relief, rivers and towns|Reljef, reke i mesta
+Satellite land classes|Satelitski snimak tla
+Metres above sea level|Metri iznad nivoa mora
+City and town seats|Sedišta gradova i opština
+Size by residents|Prema broju stanovnika
+People per km²|Stanovnika po km²
+Explore six cities|Istraži šest gradova
+Jobs by workplace|Prema mestu rada
+Change in net pay|Promena neto zarade
+Change in employed residents|Promena broja zaposlenih
+Jobs vs working residents|Radna mesta i zaposleni
+Factory job share|Udeo radnih mesta u fabrikama
+Skilled farm occupations|Poljoprivredna zanimanja
+Professional occupations|Stručna zanimanja
+Strongest industry cluster|Vodeća delatnost
+Signature farm products|Glavni poljoprivredni proizvodi
+Power plants and mines|Elektrane i rudnici
+Monuments and sites|Spomenici i lokaliteti
+Monthly overnight stays|Mesečni broj noćenja
+Residents by census|Broj stanovnika po popisu
+Internal net migration|Saldo unutrašnjih migracija
+Growth and decline|Rast i pad
+Monthly net pay|Mesečna neto zarada
+City banners|Oznake gradova
+Banner populations|Broj stanovnika na oznakama
+Municipal outlines on terrain|Granice opština na terenu
+Trees and peaks|Drveće i vrhovi
+Neighbouring cities|Okolni gradovi
+High contrast statistical colours|Kontrastne boje za statistiku
+Map display|Prikaz karte
+Layers, colour and full map|Slojevi, boje i karta bez komandi
+Zoom in to see minor routes and trees. The high contrast scale runs from light to dark. Grey means no data.|Približi kartu za manje puteve i drveće. Kontrastna skala ide od svetle ka tamnoj. Siva boja označava da nema podataka.
+Hide controls|Sakrij komande
+Show controls|Prikaži komande
+Resize details|Promeni visinu kartice
+Comparison divider|Razdelnik za poređenje
+Compare on the right|Uporedi zdesna
+Off|Isključeno
+None|Bez poređenja
+Employed|Zaposleni
+Administrative city area|Teritorija grada
+Figures cover all settlements in this area.|Podaci obuhvataju sva naselja na ovoj teritoriji.
+of classified jobs in 2022|razvrstanih radnih mesta tokom 2022.
+Highest first|Od najveće vrednosti
+Lowest first|Od najmanje vrednosti
+Census|Popis
+Index|Indeks
+Monthly net pay in current dinars.|Mesečna neto zarada u tekućim dinarima.
+Registered employed residents. Regional totals sum the mapped city and municipal areas.|Registrovani zaposleni stanovnici. Regionalni zbir obuhvata prikazane gradove i opštine.
+Local|Lokalno
+Region|Region
+Beogradski region|Beogradski region
+Region Južne i Istočne Srbije|Region Južne i Istočne Srbije
+Region Vojvodine|Region Vojvodine
+Region Šumadije i Zapadne Srbije|Region Šumadije i Zapadne Srbije
+How to read these figures|Kako čitati ove podatke
+The population estimate covers the full administrative area over 2022. Census counts refer to census day. A settlement can be one of several places in an administrative area.|Procena stanovništva obuhvata celo administrativno područje tokom 2022. Popisni podaci se odnose na dan popisa. Administrativno područje može obuhvatati više naselja.
+Local jobs count workplaces. Employed residents and monthly pay follow home addresses. The 2022 job figures are preliminary.|Radna mesta se broje prema mestu rada. Zaposleni stanovnici i mesečne zarade se računaju prema prebivalištu. Podaci o radnim mestima za 2022. su prethodni.
+Closest shares of classified jobs across 19 industries in 2022.|Najsličniji udeli razvrstanih radnih mesta u 19 delatnosti tokom 2022.
+Regular travel to another settlement. The census reports destination groups only.|Redovna putovanja u drugo naselje. U popisu su prikazane samo grupe odredišta.
+Whole cities and municipalities only. Each rank counts places with a reported value. Tourism requires all twelve months. Pay is in current dinars.|Samo celi gradovi i opštine. Pri rangiranju se računaju mesta sa objavljenim podatkom. Za turizam su potrebni podaci za svih dvanaest meseci. Zarade su u tekućim dinarima.
+First place|Prvo mesto
+Second place|Drugo mesto
+Place name|Naziv mesta
+Value|Vrednost
+Population estimate|Procena stanovništva
+Skilled farm, forestry and fishery workers|Poljoprivrednici, šumari i ribari
+Net pay growth|Rast neto zarade
+Commuting workers|Dnevni migranti na radu
+Tourist nights|Noćenja turista
+Natural wonder|Čudo prirode
+Designated in|Godina proglašenja
+of protected land and water.|zaštićenog zemljišta i voda.
+Park landscape|Predeo parka
+RZS park figures, 2024|Podaci o parku, RZS 2024.
+Marker at a|Oznaka predstavlja
+published representative park location|objavljenu reprezentativnu tačku parka
+● Settlement centre|● Centar naselja
+symbol size shows census population|veličina simbola prikazuje broj stanovnika prema popisu
+Locations|Lokacije
+Under 100k|Ispod 100 hiljada
+RZS 2022 estimate|Procena RZS za 2022.
+UNESCO sites and selected cultural landmarks.|Lokaliteti UNESCO i odabrane kulturne znamenitosti.
+✦ Landmark|✦ Znamenitost
+Cultural landmark|Kulturna znamenitost
+Read the source record ↗|Otvori izvor ↗
+UNESCO World Heritage|Svetska baština UNESCO
+In Danger|U opasnosti
+Fortress|Tvrđava
+Monastery|Manastir
+Archaeological site|Arheološko nalazište
+Belgrade Fortress|Beogradska tvrđava
+Petrovaradin Fortress|Petrovaradinska tvrđava
+Niš Fortress|Niška tvrđava
+Golubac Fortress|Golubačka tvrđava
+Žiča|Žiča
+Lepenski Vir|Lepenski Vir
+Look down from Kalemegdan to the meeting of the Sava and Danube.|Sa Kalemegdana se vidi ušće Save u Dunav.
+The fortress overlooks the Danube opposite Novi Sad. Its clock tower has a long hour hand.|Tvrđava se nadvija nad Dunavom naspram Novog Sada. Duža kazaljka na njenom satu pokazuje sate.
+The red church near Kraljevo served as the first seat of the Serbian archbishopric.|Crvena crkva kod Kraljeva bila je prvo sedište srpske arhiepiskopije.
+Trapezoidal house floors and carved stone figures survive from a settlement in the Iron Gates gorge.|U naselju u Đerdapskoj klisuri sačuvani su trapezoidni podovi kuća i klesane kamene figure.
+The walls of this Ottoman fortress stand on the north bank of the Nišava.|Zidine ove osmanske tvrđave nalaze se na severnoj obali Nišave.
+Towers climb the hillside where the Danube enters the Iron Gates.|Na ulazu Dunava u Đerdapsku klisuru kule se uzdižu uz padinu.
+Studenica Monastery|Manastir Studenica
+Gamzigrad–Romuliana, Palace of Galerius|Gamzigrad–Romulijana, Galerijeva palata
+Mediaeval Town of Ras|Srednjovekovni grad Ras
+Sopoćani Monastery|Manastir Sopoćani
+St. Peter’s Church|Petrova crkva
+Đurđevi Stupovi Monastery|Manastir Đurđevi stupovi
+Dečani Monastery|Manastir Visoki Dečani
+Patriarchate of Peć Monastery|Pećka patrijaršija
+Church of the Virgin of Leviša|Crkva Bogorodice Ljeviške
+Gračanica Monastery|Manastir Gračanica
+Mramorje, Perućac|Mramorje, Perućac
+Mramorje, Rastište|Mramorje, Rastište
+Grčko groblje, Hrta|Grčko groblje, Hrta
+Deliblato Sands Special Natural Reserve|Specijalni rezervat prirode Deliblatska peščara
+Đavolja Varoš — Devil’s Town|Đavolja Varoš
+Fortified Manasija Monastery|Utvrđeni manastir Manasija
+Smederevo Fortress|Smederevska tvrđava
+Caričin Grad — Iustiniana Prima|Caričin Grad — Justinijana Prima
+Papratski do — Fruška gora|Papratski do — Fruška gora
+Zvezda — Tara|Zvezda — Tara
+Klisura Rače — Tara|Klisura Rače — Tara
+Kozje stene — Kopaonik|Kozje stene — Kopaonik
+A medieval monastic complex with marble churches and Byzantine frescoes. A single inscribed property.|Srednjovekovni manastirski kompleks sa mermernim crkvama i vizantijskim freskama. Upisan je kao celina.
+Roman imperial palace and associated memorial complex. A single inscribed property.|Rimska carska palata i memorijalni kompleks. Upisani su kao celina.
+The fortified town component of the Stari Ras and Sopoćani World Heritage property.|Utvrđeni grad je deo svetske baštine Stari Ras i Sopoćani.
+Monastery component of Stari Ras and Sopoćani, known for its medieval frescoes.|Manastir je deo celine Stari Ras i Sopoćani, poznat po srednjovekovnim freskama.
+The Church of the Holy Apostles Peter and Paul, one of four components of Stari Ras and Sopoćani.|Crkva Svetih apostola Petra i Pavla, jedan od četiri dela celine Stari Ras i Sopoćani.
+Monastery component of the Stari Ras and Sopoćani World Heritage property.|Manastir je deo svetske baštine Stari Ras i Sopoćani.
+One of four components of Medieval Monuments in Kosovo. The property is on UNESCO’s List of World Heritage in Danger (since 2006). UNESCO lists it under Serbia; the map does not imply a position on territorial status.|Jedan od četiri srednjovekovna spomenika na Kosovu. Od 2006. je na listi ugrožene svetske baštine UNESCO. Na listi se vodi pod Srbijom. Karta ne zauzima stav o teritorijalnom statusu.
+One of the three Serbian graveyards in the transnational Stećci World Heritage property, which has 28 components across four countries.|Jedno od tri groblja u Srbiji koja su deo međunarodne celine Stećci, sa 28 lokaliteta u četiri zemlje.
+A landscape of wind-shaped inland dunes. On Serbia’s Tentative List; not inscribed on the World Heritage List.|Predeo kontinentalnih dina nastalih delovanjem vetra. Nalazi se na preliminarnoj listi Srbije i još nije upisan na listu svetske baštine.
+Erosion-sculpted stone towers on Mount Radan. On the Tentative List; not an inscribed World Heritage property.|Kamene kule nastale erozijom na planini Radan. Nalazi se na preliminarnoj listi i još nije upisana kao svetska baština.
+A fortified medieval monastery in the Resava gorge. On the Tentative List; not an inscribed World Heritage property.|Utvrđeni srednjovekovni manastir u klisuri Resave. Nalazi se na preliminarnoj listi i još nije upisan kao svetska baština.
+A late-medieval fortified city at the confluence of the Jezava and Danube. On the Tentative List, not the World Heritage List.|Kasnosrednjovekovni utvrđeni grad na ušću Jezave u Dunav. Nalazi se na preliminarnoj listi i još nije upisan na listu svetske baštine.
+An early Byzantine archaeological city associated with Justinian I. On the Tentative List; not an inscribed World Heritage property.|Ranovizantijski grad povezan sa Justinijanom I. Nalazi se na preliminarnoj listi i još nije upisan kao svetska baština.
+A proposed Serbian component of the European beech-forest property’s extension, submitted in 2025. Tentative only: this component is not inscribed.|Lokalitet predložen 2025. za proširenje celine evropskih bukovih šuma. Nalazi se na preliminarnoj listi i još nije upisan.
+Through time|Kroz vreme
+Single map|Jedna karta
+Compare all mapped areas|Uporedi sva prikazana područja
+Map PNG|Karta PNG
+City PNG|Grad PNG
+Retry tourism|Učitaj turizam ponovo
+Workers to Belgrade|Radnici koji putuju u Beograd
+Selected origins only. Lines connect administrative seats, not travel routes.|Prikazana su izabrana polazišta. Linije povezuju administrativna sedišta i ne prikazuju stvarne putanje.
+2022 census · RZS via N1 and eKapija|Popis 2022. · RZS preko N1 i eKapija
+Lines show six reported worker flows to Belgrade in 2022. Select an origin for details.|Linije prikazuju šest zabeleženih tokova radnika ka Beogradu 2022. Izaberi polazište za detalje.
+Regular travel to another settlement. The public tables group destinations.|Redovno putovanje u drugo naselje. U objavljenim tabelama odredišta su grupisana.
+2022 estimate|Procena za 2022.
+RZS|RZS
+RZS 2022|RZS 2022
+RZS 2023|RZS 2023
+RZS 2002 / 2011|RZS 2002 / 2011
+RSD|RSD
+Public domain|Javno vlasništvo
+Open elevation data|Otvoreni podaci o visini
+National accounts|Nacionalni računi
+Szeged|Segedin
+Osijek|Osijek
+Timișoara|Temišvar
+Sofia|Sofija
+Skopje|Skoplje
+Sarajevo|Sarajevo
+H U N G A R Y|M A Đ A R S K A
+R O M A N I A|R U M U N I J A
+C R O A T I A|H R V A T S K A
+B U L G A R I A|B U G A R S K A
+B O S N I A|B O S N A
+M O N T E N E G R O|C R N A  G O R A
+A L B A N I A|A L B A N I J A
+N. M A C E D O N I A|S. M A K E D O N I J A
+S E R B I A|S R B I J A
+Belgrade|Beograd
+Generic|Opšte
+Discover Serbia|Otkrij Srbiju
+Tours, quiz, random place and collections|Obilasci, kviz, nasumično mesto i zbirke
+Saved places|Sačuvana mesta
+Dismiss guide|Zatvori vodič
+Explore Serbia|Istraži Srbiju
+Choose a banner on the map to see the surrounding area, or start with Novi Sad.|Izaberi oznaku na karti za prikaz okoline ili počni od Novog Sada.
+Select a statistic to see its rank. Try a district plaque to see the jobs behind it.|Izaberi podatak za prikaz ranga. Izaberi oznaku četvrti da vidiš podatke o radnim mestima.
+Lenses colour the same places by different measures. Try comparing population density.|Slojevi boje ista mesta prema različitim pokazateljima. Uporedi gustinu naseljenosti.
+Read the key|Pročitaj legendu
+Select a municipality for its value. Compare on the right adds a second measure.|Izaberi opštinu za prikaz vrednosti. Opcija „Uporedi zdesna” dodaje drugi pokazatelj.
+Finish|Završi
+Explore the local workforce.|Istraži lokalnu radnu snagu.
+Another|Još jedno
+Next|Dalje
+Quiz complete|Kviz je završen
+Play again|Igraj ponovo
+Quiz|Kviz
+Which area ranks highest?|Koje područje je najbolje rangirano?
+Correct!|Tačno!
+Highest|Najviša vrednost
+Save the current map to a collection on this device.|Sačuvaj trenutni prikaz karte u zbirci na ovom uređaju.
+Collection|Zbirka
+Save view|Sačuvaj prikaz
+Remove|Ukloni
+Saved on this device.|Sačuvano na ovom uređaju.
+Storage unavailable. Changes are temporary.|Čuvanje nije dostupno. Promene su privremene.
+Favourites|Omiljeno
+Quick tour|Kratak obilazak
+Random place|Nasumično mesto
+Geography quiz|Geografski kviz
+Where manufacturing jobs cluster|Gde su radna mesta u prerađivačkoj industriji
+Farming and the workforce|Poljoprivreda i radna snaga
+Guided stories|Vođene priče
+New to the atlas?|Prvi put u atlasu?
+Start with a city, then explore the map.|Kreni od grada, pa istraži kartu.
+N. MACEDONIA|S. MAKEDONIJA
+Serbia Civ is an explorable, Civilization-inspired atlas. It draws on the MIT-licensed hex grid, terrain and city art, and City View components of|Serbia Civ je interaktivni atlas inspirisan igrom Civilization. Mreža polja, ilustracije terena i gradova i elementi prikaza grada pod licencom MIT preuzeti su iz projekta
+Andrej Karpathy’s USA Civ|USA Civ Andreja Karpatija
+. Each layer identifies its data source and geographic coverage.|. Za svaki sloj navedeni su izvor podataka i geografski obuhvat.
+GISCO reuse terms|Uslovi korišćenja GISCO
+. Novi Sad settlement counts come from the|. Podaci o naseljima Novog Sada potiču iz
+2022 RZS census|popisa RZS iz 2022.
+. Locations come from GeoNames (CC BY 4.0) and Wikidata (CC0).|. Lokacije su iz baza GeoNames (CC BY 4.0) i Wikidata (CC0).
+Citizen figures use all eleven published occupation categories, including unknown occupations, from the|Figure građana predstavljaju svih jedanaest objavljenih grupa zanimanja, uključujući nepoznata zanimanja, iz
+RZS 2022 census occupation table|tabele zanimanja RZS iz popisa 2022.
+. The 28 city seats cover the RZS reporting area. The|. Prikazano je 28 sedišta gradova sa područja obuhvaćenog podacima RZS.
+official administrative register|Zvanični administrativni registar
+lists 29 cities including Priština, outside this census coverage.|navodi 29 gradova, uključujući Prištinu koja nije obuhvaćena ovim popisom.
+The map also shows the seats of all 117 municipalities in the RZS reporting area. Seat coordinates come from GeoNames. Roads and railways at closer zooms are generalized Natural Earth 1:10m routes.|Karta prikazuje i sedišta svih 117 opština na području obuhvaćenom podacima RZS. Koordinate su preuzete iz baze GeoNames. Pri uvećanju se prikazuju uopštene trase puteva i pruga prema podacima Natural Earth razmere 1 prema 10 miliona.
+Additional settlements from|Dodatna naselja iz baze
+(CC BY 4.0). Municipal polygons from|(CC BY 4.0). Granice opština iz izvora
+Republički zavod za statistiku — Census 2022|Republički zavod za statistiku — Popis 2022.
+National total: 6,647,003 from the final 2022 census. All 28 city populations use the separate RZS 2022 annual-average estimates (release G20231179, Table 4). These describe administrative city areas including surrounding settlements; they are not census settlement counts.|Konačan broj stanovnika Srbije po popisu 2022. je 6.647.003. Podaci o stanovništvu svih 28 gradova potiču iz posebnih procena godišnjeg proseka RZS za 2022. (saopštenje G20231179, tabela 4). Obuhvataju celu teritoriju grada sa okolnim naseljima i razlikuju se od popisnih podataka po naseljima.
+City estimates: RZS Table 4 ↗|Procene za gradove, tabela 4 RZS ↗
+1:10m country boundaries, rivers and seven city locations. Eighteen locations are curated approximations. The seats of Pančevo, Loznica and Prokuplje come from GeoNames.|Granice država, reke i položaji sedam gradova u razmeri 1 prema 10 miliona. Osamnaest lokacija je približno određeno. Podaci o sedištima Pančeva, Loznice i Prokuplja su iz baze GeoNames.
+UNESCO World Heritage Centre|Centar za svetsku baštinu UNESCO
+Component records link to their UNESCO property. Each designation appears on its place card.|Zapisi o lokalitetima vode do pripadajućeg dobra UNESCO. Status je naveden na kartici mesta.
+The Explorer links the USA Civ scatter plot to RZS earnings and registered employment by residence, 2022–2025. Farm emblems use nine products from the|Istraživač povezuje dijagram rasipanja USA Civ sa podacima RZS o zaradama i registrovanoj zaposlenosti prema prebivalištu za period 2022–2025. Poljoprivredne oznake obuhvataju devet proizvoda iz
+2023 agricultural census|Popisa poljoprivrede 2023.
+. The workplace lens links|. Sloj mesta rada povezuje
+2022 census commuting tables|tabele dnevnih migracija iz popisa 2022.
+to the municipal map. The tourism lens uses RZS monthly registered stays and identifies which places have a verified visitor-origin breakdown. Natural wonders use the|sa opštinskom kartom. Sloj turizma prikazuje registrovana noćenja po mesecima prema RZS i mesta sa potvrđenim podacima o poreklu gostiju. Čuda prirode koriste
+RZS national parks table|tabelu nacionalnih parkova RZS
+. Each place card links its underlying source.|. Kartica svakog mesta sadrži vezu do izvora.
+The grid uses 4 km radius hexes and a local equirectangular approximation. Terrain classes follow elevation thresholds. Terrain colours show the 2021 satellite classification. Game trees and city emblems are symbols. The Land cover lens shows the underlying classification and reports a sample when you select a point. No GDP, employment or resource yields have been invented.|Mreža se sastoji od šestougaonih polja poluprečnika 4 km u lokalnoj pravougaonoj projekciji. Vrsta terena zavisi od nadmorske visine, a boje prate satelitsku klasifikaciju iz 2021. Drveće i oznake gradova su simboli. Sloj pokrivača tla prikazuje klasifikaciju i očitava uzorak u izabranoj tački. Podaci o BDP-u, zaposlenosti i prinosima potiču iz izvora.
+On a touchscreen, drag with one finger to pan, pinch with two fingers to zoom, and tap a city or hex to inspect it. With a mouse, drag to pan and scroll to zoom. Press / to search or L to choose a lens. Terrain and your three recent lenses appear in the bottom dock. Choose Advisors for the Economy advisor, Explorer or place directory. Escape closes the open menu or place card.|Na ekranu osetljivom na dodir pomeraj kartu jednim prstom, promeni uvećanje sa dva prsta i dodirni grad ili polje za detalje. Mišem prevuci kartu ili okreći točkić za uvećanje. Pritisni / za pretragu ili L za izbor sloja. Teren i poslednja tri sloja su na donjoj traci. U Savetnicima su privreda, istraživač i spisak mesta. Taster Escape zatvara meni ili karticu.
+Dataset assembled 11 December 2026|Podaci prikupljeni 11. decembra 2026.
+`;
