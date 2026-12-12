@@ -90,6 +90,7 @@ export function createAtlasMenu({chooseLens,showEconomy,showExplorer,showDirecto
     }).join('');
   }
   function drawCatalogue(){
+    tiles.onscroll=()=>catalogue.classList.toggle("at-end",tiles.scrollTop+tiles.clientHeight>=tiles.scrollHeight-1);
     tiles.innerHTML=groups.map(([title,glyph,rows])=>'<section><h3>'+icon(glyph,15)+title+'</h3><div class="lens-tiles">'+rows.map(([id])=>{
       const l=items.get(id),colors=l.ramp||municipalLenses[id].colors;
       return '<button data-lens="'+id+'" class="lens-tile" aria-pressed="'+(active===id)+'" style="--ramp:linear-gradient(90deg,'+colors.join(',')+')"><span class="tile-icon">'+icon(l.icon,21)+'</span><span>'+l.name+'</span></button>';

@@ -1,3 +1,4 @@
+import {normalize as norm} from './search.js';
 import {createScatter} from './usaciv/ext/advisors/core/scatter.js';
 import {esc} from './usaciv/format.js';
 import {changeLabel,growthKeys} from './economic-geography.js?v=baa9c5d8c3';
@@ -10,7 +11,6 @@ const measures={
 };
 const dotColor = '#ecc478';
 const number=new Intl.NumberFormat('en-GB');
-const norm=s=>s.toLowerCase().replaceAll('đ','dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const matches=(p,term)=>norm(p.name).includes(term)||(p.name==='Belgrade'&&'beograd београд'.includes(term));
 const labels={'salary-growth':'Salary growth','employment-growth':'Employment growth'};
 const choices=items=>items.map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('');
