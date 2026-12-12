@@ -1,6 +1,6 @@
 import {discover} from './discover.js';
 import {setupTimeline,timelineState,timelineControls,timelineLenses,timelinePeriod,timelineDetails} from './timeline.js';
-import {bindProfile,bindFlows,openRankings} from './profiles.js';
+import {drawCommuters,bindProfile,bindFlows,openRankings} from './profiles.js';
 import {navigate,startHistory,restoreCamera,saveCamera} from './navigation.js';
 import {downloadView} from './export.js';
 import {previewMaps} from './lens-preview.js';
@@ -315,6 +315,7 @@ if(!cityFocus && (lens==='farms'||lens==='parks'||lens==='terrain'&&cam.s>=3)){
   drawDiscoveryPlaces(ctx,places,{screenPoint:p=>screen(...project(p.lon,p.lat)),width:W,height:H,scale:cam.s,focused:places.includes(selectedLocation)?selectedLocation:null,occupied,markers,dedicated:lens!=='terrain'});
 }
 if(lens==='city-detail' && !displayedGrid())drawLocalPlaces(ctx,cityDetail.groups.get(localCity).places,selectedLocation,p=>screen(...project(p.lon,p.lat)),W,H,markers);
+if(lens==='workplace'&&!other)drawCommuters(ctx,data,screen,project,markers,selectedRegion);
 const routeKey=$('#route-key');
 const routeLayer=['terrain','cities','industry'].includes(lens) && !cityFocus;
 routeKey.hidden=!routeLayer || !(display.roads&&detail.roadRank||display.rail&&detail.railRank);
@@ -674,7 +675,7 @@ function hoverMap(x,y){
   canvas.style.cursor=marker||region?'pointer':'grab';
   const tooltip=$('#tooltip');
   if(i<0 && !region){tooltip.hidden=true;return;}
-  tooltip.textContent=region?region.name+' · '+metricLabel(metric,region)+rankSuffix(data.provinces,metric,region):marker?marker.place.name:relief(data.cells[i].e)+' · '+fmt(data.cells[i].e)+' m';
+  tooltip.textContent=marker?.place.kind==='flow'?marker.place.name:region?region.name+' · '+metricLabel(metric,region)+rankSuffix(data.provinces,metric,region):marker?marker.place.name:relief(data.cells[i].e)+' · '+fmt(data.cells[i].e)+' m';
   tooltip.style.left=Math.max(4,Math.min(W-325,x+15))+'px';
   tooltip.style.top=Math.max(5,y-35)+'px';
   tooltip.hidden=false;
@@ -696,6 +697,7 @@ function tapMap(x,y){
     if(region)growthExplorer.pick(region.id);
     return;
   }
+  if(place?.kind==='flow'){selectPlace(place.origin,false);return;}
   if(place?.hasStatistics===false){selectPlace(place,false);return;}
   if(municipalLenses[lens]){
     const region=regionAt(x,y);
@@ -805,7 +807,7 @@ function renderLensControls(){
     const m=municipalLenses[lens];
     $('#legend-title').textContent=(m.label+' · '+m.unit+' · '+lensPeriod()).toUpperCase();
     updateComparison();
-    if(selectedRegion)showRegion(selectedRegion);
+    if(selectedRegion){showRegion(selectedRegion);atlasMenu.showKey();}
     navigate('#'+mapState());requestDraw();
   }))return;
   if(lens==='city-detail'){
@@ -909,6 +911,7 @@ function setLens(l){
   navigate('#'+mapState());
   atlasMenu.setLens(l);
   $('#lens-note').textContent=municipalLenses[l]?.note ?? mapNotes[l];
+  if(l==='workplace')$('#lens-note').textContent+=' Lines show six reported worker flows to Belgrade in 2022. Select an origin for details.';
   const legend=$('#legend-items');
   legend.parentElement.classList.toggle('metric-legend',Boolean(municipalLenses[l]));
   if(municipalLenses[l]){
