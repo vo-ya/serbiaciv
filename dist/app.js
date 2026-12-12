@@ -1,3 +1,4 @@
+import {initLanguage,registerPlaces,placeName,translate} from './language.js';
 import {discover} from './discover.js';
 import {setupTimeline,timelineState,timelineControls,timelineLenses,timelinePeriod,timelineDetails} from './timeline.js';
 import {drawCommuters,bindProfile,bindFlows,openRankings} from './profiles.js';
@@ -198,9 +199,9 @@ if(lens==='landcover'){
     ctx.beginPath();ctx.arc(x,y,focus?3.5:1.9,0,2*Math.PI);
     ctx.fillStyle='#493a2f';ctx.fill();ctx.strokeStyle='#fcf3dd';ctx.lineWidth=1;ctx.stroke();
     if(!focus && (cam.s<3 ? p.population<100000 : cam.s<7 && p.population<20000))continue;
-    const w=ctx.measureText(p.name).width+7;
+    const w=ctx.measureText(placeName(p.name)).width+7;
     if(!focus && placed.some(([px,py,pw])=>x<px+pw&&x+w>px&&Math.abs(y-py)<16))continue;
-    ctx.lineWidth=3;ctx.strokeText(p.name,x+6,y+4);ctx.fillText(p.name,x+6,y+4);
+    ctx.lineWidth=3;ctx.strokeText(placeName(p.name),x+6,y+4);ctx.fillText(placeName(p.name),x+6,y+4);
     placed.push([x,y,w]);
   }
   ctx.restore();
@@ -216,7 +217,7 @@ if(statusVisible) {
   ctx.save();ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=3;
   ctx.strokeStyle='#f7f2df';ctx.fillStyle='#493c2e';
   ctx.font='600 13px Georgia';ctx.strokeText('Kosovo i Metohija',kx,ky);ctx.fillText('Kosovo i Metohija',kx,ky);
-  ctx.font='600 10px system-ui';ctx.strokeText('Claimed by Serbia · disputed',kx,ky+13);ctx.fillText('Claimed by Serbia · disputed',kx,ky+13);
+  ctx.font='600 10px system-ui';ctx.strokeText(translate('Claimed by Serbia · disputed'),kx,ky+13);ctx.fillText(translate('Claimed by Serbia · disputed'),kx,ky+13);
   ctx.restore();
 }
 $('#territory-key').hidden=!statusVisible;
@@ -227,7 +228,7 @@ const blockedRects=['.controls','#overview-wrap','#lens-dock','#detail','#map-ke
 const banners=cityLens && display.banners ? drawBanners(ctx,{w:W,h:H,scale:cam.s,toScreen:screen},artWorld,{
   cities, selectedCity:focusedPlace, bannerFocus:focusedPlace,
   populationFloor:detail.bannerFloor,
-  hidePopulation:!display.population,
+  placeName,hidePopulation:!display.population,
   plaqueBounds:blockedRects.concat(statusVisible ? [statusBox] : cityFocus?.layout.map(({cell})=>{
     const [x,y]=screen(grid.cx(cell),grid.cy(cell));
     const m=Math.min(30,grid.R*cam.s*.46);
@@ -248,7 +249,7 @@ if (display.banners && !cityFocus && (lens==='terrain' || lens==='cities')) {
   for (const place of cities) {
     if(!budget)break;
     if(labelled.has(place))continue;
-    const [x,y]=screen(...position(place)), w=Math.ceil(ctx.measureText(place.name).width)+5;
+    const [x,y]=screen(...position(place)), w=Math.ceil(ctx.measureText(placeName(place.name)).width)+5;
     if(x<0 || y<0 || x>W || y>H)continue;
     const pad=Math.max(6,Math.min(15,grid.R*cam.s*.6));
     const box=[[x+pad,y-7],[x-pad-w,y-7],[x-w/2,y+pad]].find(([bx,by])=>
@@ -257,7 +258,7 @@ if (display.banners && !cityFocus && (lens==='terrain' || lens==='cities')) {
     if(!box)continue;
     const [bx,by]=box;
     ctx.lineWidth=3;ctx.strokeStyle='#f8f2df';ctx.fillStyle='#384938';
-    ctx.strokeText(place.name,bx+2,by+7);ctx.fillText(place.name,bx+2,by+7);
+    ctx.strokeText(placeName(place.name),bx+2,by+7);ctx.fillText(placeName(place.name),bx+2,by+7);
     occupied.push([bx,by,w,14]);markers.push({x:bx,y:by,w,h:14,place});budget--;
   }
   ctx.textBaseline='alphabetic';
@@ -265,9 +266,9 @@ if (display.banners && !cityFocus && (lens==='terrain' || lens==='cities')) {
 if((lens==='terrain'&&!cityFocus)||lens==='heritage')for(const c of data.wonders){let [x,y]=screen(...project(c.lon,c.lat));
  if(lens==='terrain' && (c.designation==='tentative' || occupied.some(([bx,by,bw,bh])=>x+8>bx && x-8<bx+bw && y>by && y-12<by+bh)))continue;
  ctx.font=lens==='heritage'?'22px Georgia':'bold 16px Georgia';ctx.fillStyle='#765c27';ctx.strokeStyle='#fff6d4';ctx.lineWidth=3;const glyph=c.designation==='landmark'?'✦':c.designation==='tentative'?'△':'◇';ctx.strokeText(glyph,x,y);ctx.fillText(glyph,x,y);if(lens==='heritage' && cam.s>2.8){ctx.font='600 12px Georgia';
- const w=ctx.measureText(c.name).width+6;
+ const w=ctx.measureText(translate(c.name)).width+6;
  const by=[y+6,y-34].find(t=>!occupied.some(([a,b,c,d])=>a<x+w/2&&a+c>x-w/2&&t<b+d&&t+16>b));
- if(by!=null){ctx.strokeText(c.name,x,by+12);ctx.fillText(c.name,x,by+12);occupied.push([x-w/2,by,w,16]);}}markers.push({x:x-13,y:y-20,w:26,h:35,place:c});}
+ if(by!=null){ctx.strokeText(translate(c.name),x,by+12);ctx.fillText(translate(c.name),x,by+12);occupied.push([x-w/2,by,w,16]);}}markers.push({x:x-13,y:y-20,w:26,h:35,place:c});}
 const showPlaces=(lens==='cities'||lens==='terrain') && !cityFocus;
 const sites=lens==='industry'||(showPlaces && detail.resources) ? data.industry : [];
 const settlements=showPlaces && detail.lod!=='far' ? data.otherSettlements : [];
@@ -291,10 +292,10 @@ for (const place of [...sites,...settlements]) {
   markers.push({x:x-hit,y:y-hit,w:2*hit,h:2*hit,place});
   if (detail.localLabels || (lens==='industry' && detail.resources)) {
     ctx.font='12px Georgia';ctx.textAlign='center';
-    const w=ctx.measureText(place.name).width+5,bx=x-w/2,by=y+hit+1;
+    const w=ctx.measureText(placeName(place.name)).width+5,bx=x-w/2,by=y+hit+1;
     if(occupied.some(([ox,oy,ow,oh])=>bx<ox+ow && bx+w>ox && by<oy+oh && by+14>oy))continue;
     ctx.strokeStyle='#faf5da';ctx.fillStyle='#293e32';ctx.lineWidth=3;
-    ctx.strokeText(place.name,x,by+11);ctx.fillText(place.name,x,by+11);
+    ctx.strokeText(placeName(place.name),x,by+11);ctx.fillText(placeName(place.name),x,by+11);
     occupied.push([bx,by,w,14]);
     markers.push({x:bx,y:by,w,h:14,place});
   }
@@ -1077,7 +1078,9 @@ overview=createOverview($('#overview'),{atlas:data,landCover,borders:artWorld.bo
 }});
 data.previewElevation=data.cells.flatMap((p,i)=>p.o?[{x:grid.cx(i),y:grid.cy(i),color:'hsl('+(105-75*Math.min(1,p.e/1800))+' 30% '+(73-27*Math.min(1,p.e/1800))+'%)'}]:[]);
 data.previewCities=cityAreas;
+registerPlaces([...data.centres,...data.profiles,...data.settlements,...cityDetail.settlements,...kosovoCities]);
 atlasMenu.enable(data);
+initLanguage(requestDraw);
 $('#loading').remove();resize();const params=new URLSearchParams(location.hash.slice(1));
 const openLensMenu=params.get('menu')==='lenses';
 if(params.has('menu')){params.delete('menu');navigate('#'+params);}

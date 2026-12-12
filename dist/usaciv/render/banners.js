@@ -610,7 +610,8 @@ export function drawBanners(ctx, cam, w, state, yields, nation = state.nation) {
     if (sx < -200 || sy < -80 || sx > cam.w + 200 || sy > cam.h + 100) continue;
 
     const focused = focus == null || inFocus(focus, city, sel);
-    const m = measure(ctx, city, yields, nation, L, state.hidePopulation);
+    const displayName=state.placeName?.(city.name)??city.name;
+    const m = measure(ctx, displayName===city.name?city:{...city,name:displayName}, yields, nation, L, state.hidePopulation);
     // the yield tier: the selected and hovered cities, then the biggest few in view (or the focus cities)
     const tierOk = pinned || city === hov || (focus != null ? focused : tiers < tierMax);
     let tiered = showYields && m.parts.length > 0 && tierOk;
@@ -659,7 +660,7 @@ export function drawBanners(ctx, cam, w, state, yields, nation = state.nation) {
     const alpha = Math.min(focused || city === hov ? 1 : FOCUS_FADE, dimmed ? 0.5 : 1);
     const badge = tab ? badge0 : null;
     const flags = { selected, showYields: tiered, ptr, badge };
-    const key = `${city.id}|${L.name}|${tiered ? 1 : 0}|${selected ? 1 : 0}|${scale}|${col.join(",")}|${width}|${ptr ?? ""}|${badge ? `${badge.label}|${badge.color}` : ""}`;
+    const key = `${city.id}|${displayName}|${state.hidePopulation}|${L.name}|${tiered ? 1 : 0}|${selected ? 1 : 0}|${scale}|${col.join(",")}|${width}|${ptr ?? ""}|${badge ? `${badge.label}|${badge.color}` : ""}`;
     const sp = bannerSprite(key, m, L, col, width, height, scale, flags);
     if (alpha < 1) ctx.globalAlpha = alpha;
     if (sp) {

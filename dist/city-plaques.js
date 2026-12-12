@@ -1,3 +1,4 @@
+import {placeName,translate} from './language.js';
 import {drawPlaque, captionFont} from './usaciv/ext/cityView/plaque.js';
 
 // Opposite neighbours first, so even a city with only two districts has a balanced plan.
@@ -42,7 +43,7 @@ export function drawDistricts(ctx, grid, layout, screen, scale, markers, banners
   for (const p of plaques) {
     const d = p.district;
     ctx.font=captionFont;
-    const text=d.plaque+' ×'+d.lq.toFixed(1);
+    const text=translate(d.plaque)+' ×'+d.lq.toFixed(1);
     const w=ctx.measureText(text).width+12, h=16;
     const captionSpots=[
       [p.x,p.y+radius], [p.x,p.y-radius], [p.x+radius+w/2,p.y], [p.x-radius-w/2,p.y]

@@ -1,3 +1,4 @@
+import {placeName,translate} from './language.js';
 import {esc,int} from './usaciv/format.js';
 
 export const cityAreas=['Belgrade','Niš','Novi Sad','Užice','Požarevac','Vranje'];
@@ -88,7 +89,7 @@ export function drawLocalPlaces(ctx,places,selected,position,w,h,markers){
     if(x<-8||y<-8||x>w+8||y>h+8)continue;
     const point=!p.localPath;
     const radius=point?3+Math.sqrt(p.population/260438)*10:2;
-    const label=p.name.replace(/ \((Niš|Beograd)\)$/,'');
+    const label=placeName(p.name).replace(/ \((Niš|Beograd)\)$/,'');
     const ink=point?settlementColor:'#263f39';
     ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);
     ctx.fillStyle=p===selected?'#f8ce66':ink;ctx.fill();ctx.strokeStyle=point?'#fff4d4':'#e8e8d0';ctx.lineWidth=1.6;ctx.stroke();

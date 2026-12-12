@@ -1,8 +1,7 @@
+import {latin} from './language.js';
 // Index both scripts on the same Latin key. Keep the human label intact.
-const alphabet=Object.fromEntries([...'абвгдђежзијклљмнњопрстћуфхцчџш'].map((c,i)=>
-  [c,'a b v g d đ e ž z i j k l lj m n nj o p r s t ć u f h c č dž š'.split(' ')[i]]));
 export function normalize(name){
-  return name.toLowerCase().replace(/[а-яђјљњћџ]/gu,c=>alphabet[c]||c)
+  return latin(name).toLowerCase()
     .replaceAll('đ','dj').normalize('NFD').replace(/\p{M}/gu,'')
     .replace(/[^a-z0-9]/g,'').replaceAll('beograd','belgrade');
 }

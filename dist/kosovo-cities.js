@@ -1,3 +1,4 @@
+import {placeName,translate} from './language.js';
 // Point locations from https://download.geonames.org/export/dump/cities500.zip
 // (CC BY 4.0), keyed by GeoNames ID.
 // Labels follow https://publikacije.stat.gov.rs/G2022/pdfE/G202213049.pdf#page=24 .
@@ -38,14 +39,14 @@ export function drawKosovoCities(ctx, projectToScreen, width, height, occupied, 
   }
   const ordered=selected?[...visible].sort((a,b)=>Number(b.place===selected)-Number(a.place===selected)):visible;
   for (const {place,x,y} of ordered) {
-    const w=Math.ceil(ctx.measureText(place.name).width)+4;
+    const w=Math.ceil(ctx.measureText(placeName(place.name)).width)+4;
     const positions=[[x+8,y-7],[x-w-8,y-7],[x-w/2,y-22],[x-w/2,y+8]];
     const box=positions.find(([bx,by])=>bx>=1 && by>=1 && bx+w<width && by+15<height &&
       !occupied.some(([ox,oy,ow,oh])=> bx<ox+ow+1 && bx+w+1>ox && by<oy+oh+1 && by+16>oy));
     if(!box)continue;
     const [bx,by]=box;
     ctx.lineWidth=3;ctx.strokeStyle='#f8f2df';ctx.fillStyle='#3d372d';
-    ctx.strokeText(place.name,bx+2,by+7);ctx.fillText(place.name,bx+2,by+7);
+    ctx.strokeText(placeName(place.name),bx+2,by+7);ctx.fillText(placeName(place.name),bx+2,by+7);
     occupied.push([bx,by,w,15]);
     hits.push({place,x:bx,y:by,w,h:15});
   }

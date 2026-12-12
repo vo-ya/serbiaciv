@@ -1,3 +1,4 @@
+import {placeName,translate} from './language.js';
 import {drawFarmMarker} from './farm-resources.js';
 import {drawParkMarker} from './natural-wonders.js';
 
@@ -19,7 +20,7 @@ export function drawDiscoveryPlaces(ctx,places,{screenPoint,width,height,scale,f
     markers.push({x:x-b,y:y-b,w:2*b,h:2*b,place:p});
     if(!park && scale<2.3 && p!==focused)continue;
     if(!dedicated && scale<4)continue;
-    const name=park?p.name:p.shortLabel,w=ctx.measureText(name).width+6,bx=x-w/2,by=y+b;
+    const name=park?placeName(p.name):translate(p.shortLabel),w=ctx.measureText(name).width+6,bx=x-w/2,by=y+b;
     if(intersects(bx,by,w,16)||bx<0||bx+w>width)continue;
     ctx.lineWidth=3;ctx.strokeStyle='#fbf5df';ctx.fillStyle='#273e32';
     ctx.strokeText(name,bx+3,by+12);ctx.fillText(name,bx+3,by+12);
