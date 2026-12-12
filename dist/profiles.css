@@ -101,3 +101,5 @@
   #pr-list td button { padding-block: 12px; min-height: 44px; }
   #pr-list .pr-value span { height: 2px; }
 }
+.pr-reported { border-top: 1px solid var(--rule); margin-top: 10px; }
+.pr-reported > div { display: flex; justify-content: space-between; gap: 5px; font-size: 13px; padding: 4px 0; }

@@ -1,5 +1,7 @@
+import {toBelgrade,routeSource} from './commuter-routes.js';
+export {drawCommuters} from './commuter-routes.js';
 import {esc} from './usaciv/format.js';
-import {areaName, alphabetical, count, growth, measures, percent, ranking, related, trends} from './profile-data.js';
+import {areaName, alphabetical, count, measures, percent, ranking, related, trends} from './profile-data.js';
 import {regionOf} from './profile-regions.js';
 
 const link=(url,text)=>url ? `<a href="${esc(url)}" target="_blank" rel="noreferrer">${text}</a>` : text;
@@ -202,6 +204,16 @@ export function openRankings(data,actions,initial='net',focus=null) {
   measure.onchange();
 }
 
+function reportedOrigins(p) {
+  const name=areaName(p);
+  if(name!=='Belgrade' && !toBelgrade.has(name))return '';
+  const rows=[...toBelgrade].filter(([origin])=>name==='Belgrade'||origin===name);
+  return `<div class="pr-reported"><h3>Workers to Belgrade</h3>
+    ${rows.map(([origin,value])=>`<div><span>${esc(origin)}</span><b>${count(value)}</b></div>`).join('')}
+    <small>Selected origins only. Lines connect administrative seats, not travel routes.</small>
+    <small>${link(routeSource,'2022 census · RZS via N1 and eKapija')}</small></div>`;
+}
+
 // Destination categories describe movements to a different settlement.
 // The RZS release has no destination municipality IDs for route mapping.
 export function bindFlows(host,p,data) {
@@ -213,12 +225,14 @@ export function bindFlows(host,p,data) {
     <div class="pr-actions"><button class="hud-button" data-group="workers">Workers</button>
     <button class="hud-button" data-group="students">Pupils &amp; students</button></div>
     <div class="pr-streams" aria-live="polite"></div>
-    <small>Regular travel to another settlement. The census reports destination groups only.
-    ${link(data.commutingSource,'RZS census 2022')}</small>`;
+    <small>Regular travel to another settlement. The public tables group destinations.
+    ${link(data.commutingSource,'RZS census 2022')}</small>${reportedOrigins(p)}`;
   if(host.classList.contains('pr-commuting'))host.append(panel);
   else host.querySelector('.municipal-value').after(panel);
   function render(group) {
     const [total,...counts]=p.commuting[group];
+    const routes=panel.querySelector('.pr-reported');
+    if(routes)routes.hidden=group!=='workers';
     for(const b of panel.querySelectorAll('[data-group]'))b.setAttribute('aria-pressed',b.dataset.group===group);
     const output=panel.querySelector('.pr-streams');
     if(!total){output.textContent=total===0?'0':'No data';return;}
