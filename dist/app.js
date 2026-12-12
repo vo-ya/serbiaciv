@@ -1,3 +1,4 @@
+import {discover} from './discover.js';
 import {setupTimeline,timelineState,timelineControls,timelineLenses,timelinePeriod,timelineDetails} from './timeline.js';
 import {bindProfile,bindFlows,openRankings} from './profiles.js';
 import {navigate,startHistory,restoreCamera,saveCamera} from './navigation.js';
@@ -1094,6 +1095,7 @@ setLens(Object.hasOwn(mapNotes,params.get('lens'))||Object.hasOwn(municipalLense
   motion.cancel({...cam});
   restoreCamera(params,cam,W,H);
   navigate('#'+viewState());
+  discover({data,openModal,selectPlace,switchLens,closeDetail,menu:atlasMenu,reset,viewState,first:!initial.size});
   startHistory();requestDraw();
   let timer;
   const settle=()=>{

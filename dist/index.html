@@ -33,6 +33,7 @@
   <section id="advisors-panel" class="floating-panel" role="dialog" aria-labelledby="advisors-title" hidden>
     <div class="panel-heading"><h2 id="advisors-title">Advisors</h2><button data-dismiss aria-label="Close advisors">×</button></div>
     <div class="advisor-links">
+      <button id="discover"><span data-icon="terrain"></span><span><strong>Discover Serbia</strong><small>Tours, quiz, random place and collections</small></span></button>
       <button id="header-economy"><span data-icon="y-gold"></span><span><strong>Economy</strong><small>National indicators and municipal pay</small></span></button>
       <button id="header-explorer"><span data-icon="l-density"></span><span><strong>Explorer</strong><small>Compare growth on the map</small></span></button>
       <button id="rankings"><span data-icon="y-gold"></span><span><strong>National rankings</strong><small>Compare all mapped areas</small></span></button>
@@ -42,13 +43,14 @@
   </section>
   <section id="share-panel" class="floating-panel" role="dialog" aria-labelledby="share-title" hidden>
     <div class="panel-heading"><h2 id="share-title">Share this view</h2><button data-dismiss aria-label="Close share panel">×</button></div>
-    <div class="share-body"><label for="share-link">Link to this lens or place</label><input id="share-link" readonly><button class="hud-button" id="copy-link">Copy link</button><button id="download-map" class="hud-button">Map PNG</button> <button id="download-card" class="hud-button" hidden>City PNG</button><span id="share-status" role="status"></span></div>
+    <div class="share-body"><label for="share-link">Link to this lens or place</label><input id="share-link" readonly><button class="hud-button" id="copy-link">Copy link</button><button id="download-map" class="hud-button">Map PNG</button> <button id="download-card" class="hud-button" hidden>City PNG</button><button id="save-bookmark" class="hud-button">Saved places</button><span id="share-status" role="status"></span></div>
   </section>
 </header>
 <main>
   <canvas id="map" aria-label="Interactive hex map of Serbia. Use search or the place directory for keyboard access." tabindex="0"></canvas>
   <div id="split-line" hidden></div><input id="divider" hidden type="range" min="0" max="100" value="50" aria-label="Comparison divider">
   <button class="hud-button" id="restore-ui">Show controls</button>
+  <aside id="guide" class="floating-panel" aria-live="polite" hidden></aside>
   <div class="vignette"></div>
   <aside id="detail" class="detail" aria-label="Place details" hidden></aside>
   <section id="growth-explorer" aria-label="Municipal growth Explorer" hidden></section>
