@@ -9,8 +9,8 @@ const coords=(lon,lat)=>[lon,lat];
 globalThis.Path2D=class {moveTo(){}lineTo(){}closePath(){}};
 globalThis.fetch=async name=>Response.json(await read(name.split('/').at(-1)));
 const {groups,settlements}=await loadCityDetail({profiles},coords);
-assert.deepEqual(cityAreas.map(name=>groups.get(name).places.length),[17,5,16]);
-assert.equal(new Set(boundaries.features.map(f=>f.properties.id)).size,22);
+assert.deepEqual(cityAreas.map(name=>groups.get(name).places.length),[17,5,16,2,2,2]);
+assert.equal(new Set(boundaries.features.map(f=>f.properties.id)).size,28);
 const contains=(ring,x,y)=>ring.reduce((inside,[x1,y1],i)=>{
   const [x2,y2]=ring.at(i-1);
   return ((y1>y)!==(y2>y) && x<(x2-x1)*(y-y1)/(y2-y1)+x1)?!inside:inside;
@@ -52,7 +52,7 @@ const cells=await loadNoviSadGrid({boundaries:cityBoundary});
 assert.deepEqual(cells.map(p=>p.population),[0,null,null]);
 assert.deepEqual(cells.map(gridReading),['0 residents','Count withheld by RZS','No data']);
 fail=true;await assert.rejects(loadNoviSadGrid({boundaries:cityBoundary}),/incomplete/);
-console.log('Verified all 22 municipal boundary joins, 16 settlement census totals and grid confidentiality and completeness.');
+console.log('Verified all 28 municipal boundary joins, 16 settlement census totals and grid confidentiality and completeness.');
 
 const {loadPopulationLayer}=await import('../dist/novi-sad-grid.js');
 const {prepareGrid,gridLegend}=await import('../dist/city-detail.js');

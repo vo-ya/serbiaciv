@@ -1,6 +1,6 @@
 import {esc,int} from './usaciv/format.js';
 
-export const cityAreas=['Belgrade','Niš','Novi Sad'];
+export const cityAreas=['Belgrade','Niš','Novi Sad','Užice','Požarevac','Vranje'];
 export const boundaryCredit='© EuroGeographics for the administrative boundaries';
 export const estimateSource='https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE';
 export const geoCensus='https://geocensus.stat.gov.rs/?popis=PS22&jezik=3';

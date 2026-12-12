@@ -26,7 +26,7 @@ DIST = ROOT / 'dist/data'
 GISCO_ARCHIVE = 'https://gisco-services.ec.europa.eu/distribution/v2/lau/shp/LAU_RG_01M_2022_4326.shp.zip'
 GISCO_TERMS = 'https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units'
 RZS_BOOK = 'https://publikacije.stat.gov.rs/G2023/Pdf/G20234003.pdf#page=110'
-PARENTS = {'Belgrade': 'Belgrade', 'Grad Niš': 'Niš'}
+PARENTS = {'Belgrade': 'Belgrade', 'Grad Niš': 'Niš', 'Grad Užice':'Užice', 'Grad Vranje':'Vranje', 'Grad Požarevac':'Požarevac'}
 
 
 def city_municipalities(archive):
@@ -39,10 +39,13 @@ def city_municipalities(archive):
         for p in json.loads((DIST / 'municipalities.json').read_text())
         if p.get('parentCity') in PARENTS
     }
+    standalone = {name: parent for parent,name in profiles if parent not in ('Belgrade','Niš')}
     features = []
     with shapefile.Reader(str(archive)) as src:
         for record in src.iterRecords(fields=['CNTR_CODE', 'LAU_NAME', 'LAU_ID']):
             parent, _, name = record.LAU_NAME.partition(' - ')
+            if not name and parent in standalone:
+                parent, name = standalone[parent], parent
             if record.CNTR_CODE != 'RS' or parent not in PARENTS.values():
                 continue
             profile = profiles.pop((parent, name))
@@ -61,7 +64,7 @@ def city_municipalities(archive):
             }
             features.append({'type': 'Feature', 'properties': properties, 'geometry': mapping(polygon)})
     counts = Counter(f['properties']['parent'] for f in features)
-    if profiles or counts != {'Belgrade': 17, 'Niš': 5}:
+    if profiles or counts != {'Belgrade': 17, 'Niš': 5, 'Požarevac':2, 'Užice':2, 'Vranje':2}:
         raise ValueError(f'Incomplete LAU coverage: {counts}; unmatched profiles: {list(profiles)}')
     return {
         'type': 'FeatureCollection',
