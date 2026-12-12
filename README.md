@@ -6,9 +6,18 @@ Explore Serbia through the terrain renderer and City View from Andrej Karpathy�
 
 ![Terrain map of Serbia with city banners, rivers and the lens selector](dist/screenshots/terrain.jpg)
 
+## Start exploring
+
+The atlas has 25 lenses and 145 mapped administrative areas. The language menu beside the crest switches between English, Serbian Latin and Serbian Cyrillic. The browser remembers your choice. Some source descriptions retain their original wording.
+
+- **Find a place.** Press `/` and type `Niš`, `Nis` or `Ниш`. Enter opens the first match. The arrow keys move through grouped results. Try `Beograd` or `Београд` for Belgrade.
+- **Take a tour.** Open **Advisors → Discover Serbia**. Follow the Danube from Petrovaradin to Lepenski Vir, compare three places by occupation or industry, visit a random town or play the five-question geography quiz. The introductory tour can be skipped and replayed.
+- **Customize the map.** Under **Advisors → Map display**, switch banners, population labels, municipal outlines, roads, railways, rivers, trees and peaks, or neighbouring cities and routes. The high contrast scale runs from light to dark. Grey marks unavailable values. **Hide controls** clears the map. Press Escape or use **Show controls** to return.
+- **Save your view.** Open **Share** for a link, a map PNG or a City View card PNG. Links record the map centre and zoom, selected place, lens, filters and comparison divider. Use browser Back and Forward to revisit selections. **Saved places** stores named collections locally in this browser.
+
 ## Try City View on your phone
 
-Drag the map with one finger to pan. Spread two fingers to zoom in around the point between them, or pinch them together to zoom out. Lift one finger to keep panning with the other.
+Drag the map with one finger to pan. Spread two fingers to zoom in around the point between them, or pinch them together to zoom out. Lift one finger to keep panning with the other. Drag the City View heading up for a full card or down to return to half height and then to the folded card.
 
 1. Tap a town banner to open City View. To follow the example in the screenshot, [open Prijepolje](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#place=Prijepolje&kind=town&lens=terrain).
 2. Choose **Workforce**, then **Hide details**. The card folds down to the town name, leaving its district plaques visible.
@@ -18,15 +27,32 @@ Drag the map with one finger to pan. Spread two fingers to zoom in around the po
 
 ## Find a map lens
 
-Open **Lenses** in the lower-right dock, or press **L**. The picker groups all 20 lenses by subject. Each tile previews its map colours. Terrain and your three most recent lenses stay in the dock between visits. **Key** shows the active legend and its controls. Search in the top bar, or open **Advisors** for Economy, Explorer and the place directory. Click the overview map to recenter. [Open the lens picker](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#menu=lenses)
+Open **Lenses** in the lower-right dock, or press **L**. The picker groups all 25 lenses by subject. Each tile has a miniature map and a short description. Desktop keeps Terrain and the three most recent lenses in the dock. Phones show the active lens. **Key** shows the active legend and its controls. Search in the top bar, or open **Advisors** for Economy, Explorer and the place directory. Click the overview map to recenter. [Open the lens picker](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#menu=lenses)
 
 ![Serbia Civ’s grouped lens picker with terrain, people, economy, workforce, resources, and culture and travel](dist/screenshots/lens-picker.jpg)
 
-## Inside Belgrade, Niš and Novi Sad
+## Compare maps through time
+
+Open **Lenses → Through time** and choose a metric. Drag the slider, select a year or press **Play**. Each lens keeps the same colour breaks between years. In the key of a municipal statistics lens, select **Compare on the right** and drag the divider. Both sides pan and zoom together. Choose **Single map** to finish.
+
+![Change in census population on the left and net monthly pay on the right](dist/screenshots/time.jpg)
+
+| Lens | Period | Interpretation |
+| --- | --- | --- |
+| Census population | 2002, 2011, 2022 | Residents counted in each census, aggregated to whole cities and municipalities |
+| Population change | 2002–2011, 2011–2022, 2002–2022 | Percentage change between census counts, including the effects of births, deaths and migration |
+| Internal migration | 2022–2025 | Arrivals minus departures for permanent changes of residence within Serbia |
+| Net monthly pay | 2022–2025 | Annual average of net monthly pay in current RSD by residence |
+| Employed residents | 2022–2025 | Annual average of registered employed residents, wherever they work |
+
+The historical series uses [RZS comparative 2002 and 2011 figures](https://publikacije.stat.gov.rs/G2014/Pdf/G20144008.pdf#page=24) on the 2011 administrative division and [2022 census totals](https://publikacije.stat.gov.rs/G2023/Pdf/G20234010.pdf#page=34). Whole-city totals avoid double-counting subdivisions. The map keeps the same simplified outlines as years change. Census definitions and boundaries can differ between releases. [Incomplete 2011 coverage](https://www.stat.gov.rs/en-us/vesti/20240222-uporedni-pregled-br-stanovnika-i-domacinstava/?a=0&s=1102) excludes Preševo and Bujanovac from that year's map and any change involving 2011. The [bundled series](dist/data/population-history.json) retains the raw counts for reconciliation and links all four migration releases.
+
+## Inside six cities
 
 Open **Lenses → People → Inside cities** or follow the link in City View. Select a city in the key, then click a municipality on the map or choose its name from the list.
 
 - **Belgrade (17 municipalities) and Niš (5).** Boundary colours show average net monthly pay in 2025. Each profile includes pay and employed residents from 2022 through 2025, workplace industries, and occupations from the 2022 Census. Choose **Compare with the whole city** on a profile to open both areas in the Economy advisor. Vračar averaged 181,664 RSD a month and Niška Banja averaged 86,426 RSD. [Explore Belgrade](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=city-detail&area=Belgrade) · [Explore Niš](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=city-detail&area=Ni%C5%A1)
+- **Užice, Požarevac and Vranje** each have two mapped municipalities. Compare Užice with Sevojno, Požarevac with Kostolac or Vranje with Vranjska Banja. All five cities with subdivision boundaries together cover 28 city municipalities.
 - **Novi Sad (16 settlements).** Markers show the 2022 census population of each settlement. The Novi Sad settlement counted 260,438 residents, within a city-wide total of 368,967. Pay and employment are available for the city as a whole. Under **Population layer**, choose **1 km² estimate · JRC 2020** to view the 794 cells bundled with the atlas. **1 km² census · RZS 2022** reads the official snapshot when one has been archived. Until then, the key explains the gap and shows the JRC estimate. Browsing the atlas makes no requests to RZS. [Open the bundled grid](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=city-detail&area=Novi+Sad&grid=estimate) · [RZS census tables](https://publikacije.stat.gov.rs/G2023/Pdf/G20234003.pdf#page=110)
 
 The 2020 grid is a residential population model. JRC combined census inputs, including Serbia’s 2011 census, with mapped built-up land. Cells retain their original 1 km² footprints and values, including zeroes. Cells along the city boundary include people on both sides. [GHS-POP R2023A, Schiavina et al.](https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE) · [Method, Pesaresi et al.](https://doi.org/10.1080/17538947.2024.2390454) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
@@ -54,8 +80,11 @@ The **Farm resources** lens assigns an emblem to every mapped municipality using
 ## Commuting, tourism and national parks
 
 - **Where people work** compares local registered jobs with registered employed residents in 2022. A card shows census counts of workers and students travelling to another settlement, with destinations grouped by municipality, district or abroad. Prijepolje recorded 3,541 workers and 2,258 students making these journeys. [Prijepolje on the map](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=workplace&place=Prijepolje&kind=municipality) · [RZS daily migrations](https://www.stat.gov.rs/en-US/vesti/20240719-dnevne-migracije)
+- **Worker flows to Belgrade.** Select one of the six origins in the workplace lens to see its 2022 count. The lines connect administrative seats schematically. The public census tables give destination groups across Serbia. The six specific connections come from [RZS figures reported by N1 and reproduced by eKapija](https://ba.ekapija.com/sr/news/5648718/mirniji-zivot-i-niza-rata-za-stan-zasto-ljudi-sve-vise-biraju). Other connections may exist even where no line appears.
 - **Seasonal tourism** maps monthly registered overnight stays in 2025. Total stays are available for 132–140 of 145 areas in any given month and 142 across the year. The domestic and foreign split is verified for 12 whole areas. Cards show separately published resorts such as Zlatar under their own names. The 12 monthly municipal sums reconcile to **12,282,212** national overnight stays. Municipal totals come from a republication of RZS data, cross-checked against its monthly releases. [July in Nova Varoš](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=tourism&month=7&place=Nova%20Varo%C5%A1&kind=municipality) · [RZS tourism table](https://data.stat.gov.rs/Home/Result/220205?languageCode=en-US) · [Municipal extract](https://epreduzetnik.rs/statistika-turizam/)
 - **Natural wonders** gives Fruška gora, Đerdap, Tara, Kopaonik and Šar-planina individual illustrated markers. Each card links its landscape, representative coordinates, designation year and protected area to published sources. [Open Tara](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=parks&place=Tara&kind=park) · [RZS national parks table](https://publikacije.stat.gov.rs/G2025/pdf/G20252058.pdf#page=291)
+
+![Reported worker flows to Belgrade with the Pančevo origin selected](dist/screenshots/routes.jpg)
 
 ![July overnight stays in Nova Varoš and the separately reported guest breakdown for Zlatar](dist/screenshots/seasonal-tourism.jpg)
 
@@ -79,6 +108,14 @@ Both Prijepolje and Nova Varoš have built-up centres. Tree cover occupies 74.9%
 
 ## Explore a city
 
+Open a banner and select **Overview**. The card identifies the reporting area, its largest industry, an unusual rank and the change between censuses. Select a figure to open its ranking, or **Compare** to examine two places side by side. Neighbours share a mapped edge. Similar economies have the closest distribution of jobs across 19 industries.
+
+![Novi Sad with four ranked indicators and comparisons with other areas](dist/screenshots/profile.jpg)
+
+The regional trend chart sets 2022 to 100 for the selected area, its region and Serbia. Regional pay uses RZS's published values. Regional employment sums the non-overlapping mapped areas. Expand **Annual figures** to see the original units.
+
+**Advisors → National rankings** orders whole cities and municipalities by the selected measure. Ties share a rank. Coverage varies by indicator. The annual tourism ranking includes the 131 places with all twelve months reported. Select a row to open City View.
+
 In Sremska Mitrovica, the 2022 census counted **27,322 working residents**. Of those, **4,559 worked in service and sales** (16.7%). City View represents them with three of its 20 citizen figures. Select a figure for its count and percentage, or expand **All occupation groups** for the full breakdown. Whole figures are allocated by largest remainder, so small groups can appear only in the breakdown. [Open Sremska Mitrovica](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#place=Sremska%20Mitrovica&kind=city&lens=terrain)
 
 ![Sremska Mitrovica with district plaques around its city hex and a roster of citizen figures](dist/screenshots/city-view.jpg)
@@ -87,7 +124,7 @@ Districts use a second measure, **registered jobs by workplace**. A sector quali
 
 ## Compare municipalities
 
-The atlas has 20 lenses for terrain, settlements, population, the economy, agricultural resources, tourism and heritage. Choose **Population density** and select a municipality to see its population, area and residents per km². The calculation uses RZS’s 2022 annual-average population and the area of the simplified 2017 municipal polygon. Densities are approximate. [Open the density map](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=density)
+The atlas has 25 lenses for terrain, settlements, population, the economy, agricultural resources, tourism and heritage. Choose **Population density** and select a municipality to see its population, area and residents per km². The calculation uses RZS’s 2022 annual-average population and the area of the simplified 2017 municipal polygon. Densities are approximate. [Open the density map](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=density)
 
 ![Serbian municipalities coloured by residents per square kilometre, with the five density bands and no-data key](dist/screenshots/population-density.jpg)
 
@@ -96,7 +133,7 @@ The atlas has 20 lenses for terrain, settlements, population, the economy, agric
 | Cities and settlements | 28 administrative cities, 117 other municipal seats, and a 492-record settlement gazetteer. Pančevo, Loznica and Prokuplje complete the original roster of 25. Serbia’s administrative register counts 29 cities including Priština/Prishtina, outside the 2022 RZS census coverage. [RZS territorial classification](https://www.stat.gov.rs/en-us/oblasti/registar-prostornih-jedinica-i-gis/administrativno-teritorijalna-podela-i-nstj-nivoi-1-2-3/) |
 | Municipal statistics | 145 mapped areas and 173 searchable RZS profiles. Five whole-city profiles overlap their component municipalities. The other 168 sum to the national census occupation totals of 2,401,690 working residents, including 20,561 whose occupation was unknown. [Municipal metadata](dist/data/municipalities-meta.json) |
 | Population | City banners use 2022 annual-average estimates for the administrative area, including surrounding settlements. The header gives the national census-day count, 6,647,003. [Population estimates, Table 4](https://publikacije.stat.gov.rs/G2023/HtmlE/G20231179.html) · [Final census results](https://stat.gov.rs/en-us/vesti/20230428-konacnirezpopisa/) |
-| Places of industry and heritage | 129 power-plant and 19 mine or mineral-site records. Each carries its source, date or status where available. The heritage map distinguishes 13 component locations of five inscribed World Heritage properties from nine selected tentative locations. [Industry records](dist/data/industry.json) · [Heritage records](dist/data/heritage.json) |
+| Places of industry and heritage | 129 power-plant and 19 mine or mineral-site records. Each carries its source, date or status where available. The heritage map distinguishes 13 component locations of five inscribed World Heritage properties from nine selected tentative locations. Six additional [cultural landmarks](dist/landmarks.js) have separate symbols and source links. [Industry records](dist/data/industry.json) · [Heritage records](dist/data/heritage.json) |
 | Economy advisor | Seven national series for 2022–2025 cover GDP, GDP per person, real growth, fixed investment, inflation, employment and unemployment. The advisor preserves each observation’s source flags. [Eurostat GDP](https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=en) · [GDP per capita](https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table?lang=en) |
 
 ## Economy advisor
@@ -127,7 +164,42 @@ Open [localhost on port 4173](http://127.0.0.1:4173/). The prepared map, statist
 npm run check
 ```
 
-The checks cover grid geometry, official-data joins, national occupation totals, city coverage, district placement, municipal metrics and source flags.
+Use Node.js 20 or later. The checks validate geography, historical totals, ranks, commuter counts, translations, map gestures and the offline file inventory. After modifying files under `dist/`, run `npm run offline` to regenerate the inventory before running `npm test`.
+
+### Browser tests
+
+With the server running, use a second terminal for the Playwright checks. Only these checks need a browser dependency.
+
+```sh
+npm install
+npx playwright install chromium
+npm run check:browser
+```
+
+Alternatively, set `CHROME_CHANNEL=chrome` for an installed Chrome browser. The suite uses isolated browser contexts and exercises all lenses, the phone layout, search, Back and Forward, exports, language persistence, failed requests and an offline reload.
+
+### Use the atlas offline
+
+Serve the app on localhost or HTTPS. In **Advisors → Map display**, select **Download atlas** and wait for confirmation. This saves the app, maps, datasets and illustrated guide in the browser. External references still need a connection. Use **Refresh download** after a release or **Remove download** to free space. Browser storage can be cleared or evicted.
+
+### Implementation checkpoints
+
+The baseline before this review is `3c90992`. Use `git log --reverse --oneline 3c90992..HEAD` to see the full sequence. The following groups refer to the numbered review.
+
+| Recommendations | Changes | Commits in implementation order |
+| --- | --- | --- |
+| #29 | Three additional cities | `1fce78c` |
+| #02, #06, #33–38 | Search and mobile controls | `c3be049`, `024f8f6` |
+| #04–05, #08–15, #28, #30 | Map presentation, split view, routes and heritage | `618bca8`, `bbea38e` |
+| #16–23 | City profiles, regional trends and rankings | `badd8d5`, `8265fed`, `0aa9216`, `024f8f6` |
+| #24–26 | Time series, migration and commuting | `d7931d7`, `267eda8`, `0aa9216`, `7a89101`, `347788c`, `024f8f6` |
+| #03, #07, #27, #31–32 | Tours, quizzes and saved places | `9e8eaf0`, `bbea38e` |
+| #01 | Serbian localization | `48e3aac`, `de5d857`, `86c629b` |
+| #39–41 | Navigation, shared views and exports | `9912516`, `bbea38e`, `f2d1313` |
+| #42–46 | Loading, modular rendering, tests and offline use | `f5357c9`, `06abdf5`, `e7bc2da`, `f2d1313` |
+| Guide | Screenshots and instructions | `5660df1` |
+
+Inspect a change with `git show --stat <commit>`. To undo a self-contained change while preserving history, use `git revert <commit>` on a clean branch. Some groups share integration commits. Review those diffs before reverting, work from newest to oldest and keep imported modules with their callers. After a change, regenerate the offline inventory and run both test suites.
 
 ## Data and credits
 
@@ -139,6 +211,6 @@ The checks cover grid geometry, official-data joins, national occupation totals,
 - Mapzen Terrarium supplies shaded relief and hex-centre elevations. Buildings and district plaques are schematic. Natural Earth supplies the river and boundary geometry. [Mapzen tiles](https://registry.opendata.aws/terrain-tiles/) · [Natural Earth](https://www.naturalearthdata.com/)
 - The [Novi Sad grid importer](scripts/build_novi_sad_estimated_grid.py) extracts full cells intersecting the city boundary from a checksum-pinned JRC raster. To archive a complete official RZS release when available, run `node scripts/snapshot_novi_sad_census.mjs`. The importer reuses an existing snapshot unless passed `--refresh`. It stops after a failed request, honours retry delays, and updates the catalogue only after writing a complete snapshot with the original confidentiality flags.
 - The [municipal seat importer](scripts/build_towns.py) reads the [GeoNames Serbia extract](https://download.geonames.org/export/dump/RS.zip). It joins each RZS municipality to its corresponding administrative unit and seat. Inđija, Brus and Babušnica use unique same-name populated-place records within their units. Seat banners use whole-area RZS populations. Locations share the hex grid, and a few seats use a neighbouring hex to stay distinct at this resolution.
-- The [transport importer](scripts/build_transport.py) clips [Natural Earth roads](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/roads/) and [railways](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/railroads/) to the map boundary. Source scale rank controls the zoom at which each segment appears.
+- The [transport importer](scripts/build_transport.py) also stores 38 road and 26 rail segments in the neighbouring region separately from the domestic network. It clips [Natural Earth roads](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/roads/) and [railways](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/railroads/) to the map boundary. Source scale rank controls the zoom at which each segment appears.
 - Municipal geometry comes from geoBoundaries SRB ADM2 (2017), © OpenStreetMap contributors, ODbL 1.0. Settlement records come from GeoNames cities500, CC BY 4.0. [Municipal boundaries](dist/data/boundaries.geojson) · [GeoNames](https://www.geonames.org/)
 - USA Civ supplies the hex grid, terrain and city renderer, banners, district plaques, citizen artwork, City View components and the Explorer scatter plot under the MIT license. [USA Civ](https://karpathy.ai/usaciv/) · [Bundled license](dist/usaciv/LICENSE)
