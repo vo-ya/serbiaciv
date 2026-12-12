@@ -18,7 +18,7 @@ import {drawMappedTree} from './usaciv/render/art/terrain.js?v=07dbc195d9';
 import {drawBanners} from './usaciv/render/banners.js';
 import {drawCityTile} from './usaciv/render/art/city.js';
 import {districtHexes,drawDistricts} from './city-plaques.js';
-import {cityAreas,geoCensus,loadCityDetail,fitExtent,gridLegend,prepareGrid,drawGridCells,gridReading,drawCityBoundaries,drawLocalPlaces,cityDetailLegend,localCard,boundaryCredit} from './city-detail.js?v=0638085ea0';
+import {cityAreas,geoCensus,estimateSource,loadCityDetail,fitExtent,gridLegend,prepareGrid,drawGridCells,gridReading,drawCityBoundaries,drawLocalPlaces,cityDetailLegend,localCard,boundaryCredit} from './city-detail.js?v=d93afac550';
 import {cityView,cityModel,citizenRow} from './city-view.js?v=cacb8f0253';
 let selectedLocation=null, overview;
 let growthExplorer=null,highlightedIds=null,highlightedId=null;
@@ -31,8 +31,14 @@ const $=s=>document.querySelector(s), canvas=$('#map'), ctx=canvas.getContext('2
 const fmt=n=>n==null?'Not available':new Intl.NumberFormat('en-GB').format(n);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cityDetail,localCity='Belgrade';
-let censusGrid=null,gridWanted=false,gridPending=null,gridFailed=false,activeCell=null;
-const viewingGrid=()=>lens==='city-detail'&&localCity==='Novi Sad'&&gridWanted&&censusGrid?.length;
+let gridMode='settlements',activeCell=null;
+const gridLayers=new Map(),gridLoads=new Map(),gridErrors=new Map();
+function displayedGrid(){
+  if(lens!=='city-detail'||localCity!=='Novi Sad')return null;
+  if(gridLayers.has(gridMode))return gridMode;
+  if(gridMode==='census'&&gridErrors.has('census')&&gridLayers.has('estimate'))return 'estimate';
+  return null;
+}
 let data,grid,W,H,dpr,cam={x:0,y:0,s:1},lens='terrain',selected=-1,markers=[],dirty=false;
 const project=(lon,lat)=>[(lon-18)*79.9,(46.5-lat)*111.2];
 const screen=(x,y)=>[x*cam.s+cam.x,y*cam.s+cam.y];
@@ -115,7 +121,7 @@ for(const c of data.countries){
 drawTerritory(ctx,artWorld.borders,cam.s,Boolean(municipalLenses[lens])||lens==='population');
 if(lens==='city-detail'){
   if(localCity==='Novi Sad'){
-    if(viewingGrid())drawGridCells(ctx,censusGrid,cam.s,activeCell);
+    if(displayedGrid())drawGridCells(ctx,gridLayers.get(displayedGrid()),cam.s,activeCell);
     const city=data.centres.find(p=>p.name==='Novi Sad')?.region;
     if(city){ctx.strokeStyle='#647765';ctx.lineWidth=1.5/cam.s;ctx.setLineDash([5/cam.s,3/cam.s]);ctx.stroke(city.path);ctx.setLineDash([]);}
   }else drawCityBoundaries(ctx,cityDetail.groups.get(localCity).places,selectedLocation,cam.s);
@@ -267,7 +273,7 @@ if(!cityFocus && (lens==='farms'||lens==='parks'||lens==='terrain'&&cam.s>=3)){
   else places=cam.s>=6?[...naturalWonders,...data.farms]:naturalWonders;
   drawDiscoveryPlaces(ctx,places,{screenPoint:p=>screen(...project(p.lon,p.lat)),width:W,height:H,scale:cam.s,focused:places.includes(selectedLocation)?selectedLocation:null,occupied,markers,dedicated:lens!=='terrain'});
 }
-if(lens==='city-detail' && !viewingGrid())drawLocalPlaces(ctx,cityDetail.groups.get(localCity).places,selectedLocation,p=>screen(...project(p.lon,p.lat)),W,H,markers);
+if(lens==='city-detail' && !displayedGrid())drawLocalPlaces(ctx,cityDetail.groups.get(localCity).places,selectedLocation,p=>screen(...project(p.lon,p.lat)),W,H,markers);
 const routeKey=$('#route-key');
 const routeLayer=['terrain','cities','industry'].includes(lens) && !cityFocus;
 routeKey.hidden=!routeLayer || !detail.roadRank;
@@ -307,7 +313,7 @@ function frameLocal(place){
 function openLocalCity(city){
   if(!cityDetail.groups.has(city))return;
   closeDetail();
-  localCity=city;gridWanted=false;gridFailed=false;activeCell=null;
+  localCity=city;gridMode='settlements';activeCell=null;
   setLens('city-detail');
   history.replaceState(null,'','#'+mapState({},true));
   frameLocal();
@@ -326,38 +332,63 @@ function bindCitizens(){
   ranks.onpointerover=selectFigure;ranks.onfocusin=selectFigure;ranks.onclick=selectFigure;
 }
 function updateGridControls(){
-  if(lens!=='city-detail'||localCity!=='Novi Sad')return;
-  const button=$('#local-grid'),status=$('#local-grid-status');
-  if(!button)return;
-  button.textContent=gridPending?'Loading grid…':viewingGrid()?'Show settlements':gridFailed?'Retry 1 km² grid':'Show 1 km² grid';
-  button.disabled=Boolean(gridPending);
-  status.textContent=gridPending?'Requesting census cells from RZS.':viewingGrid()?'Select a cell for its published count.':gridFailed?'RZS grid unavailable. The map shows census settlements.':'';
-  $('#legend-items').innerHTML=viewingGrid()?gridLegend():cityDetailLegend(localCity);
+  const select=$('#local-grid'),status=$('#local-grid-status');
+  if(lens!=='city-detail'||localCity!=='Novi Sad'||!select)return;
+  const shown=displayedGrid();
+  select.value=gridMode;
+  const missing=gridErrors.get(gridMode)?.code==='NO_SNAPSHOT';
+  $('#retry-grid').hidden=!gridErrors.has(gridMode)||(missing&&shown==='estimate');
+  let message='';
+  if(gridLoads.has(gridMode))message=gridMode==='estimate'?'Loading the bundled estimate…':'Loading the stored census grid…';
+  else if(gridMode==='census'&&gridErrors.has('census')){
+    message=shown==='estimate'?(missing?'2022 RZS cells have not been archived. Showing the 2020 JRC estimate.':'Census file unavailable. Showing the 2020 JRC estimate.'):
+      gridLoads.has('estimate')?'Loading the bundled estimate…':'Grid unavailable. Showing census settlements.';
+  }else if(gridErrors.has(gridMode))message='The bundled estimate could not be loaded.';
+  else if(shown)message=shown==='estimate'?'Bundled with the atlas.':'Select a cell for its published census count.';
+  status.textContent=message;
+  $('#legend-title').textContent=shown?'NOVI SAD · POPULATION GRID':'NOVI SAD · CENSUS SETTLEMENTS';
+  $('#lens-note').textContent=shown?'Select a 1 km² cell on the map.':'Select a settlement to see its 2022 census population.';
+  $('#legend-items').innerHTML=shown?gridLegend(shown):cityDetailLegend(localCity);
 }
-async function toggleGrid(){
-  if(gridPending)return;
-  closeDetail();gridFailed=false;
-  if(viewingGrid()){gridWanted=false;}else{
-    gridWanted=true;
-    if(!censusGrid){
-      gridPending=import('./novi-sad-grid.js?v=061f4946fa').then(m=>m.loadNoviSadGrid()).then(rows=>{censusGrid=prepareGrid(rows,project);});
-      updateGridControls();
-      try{await gridPending;}catch{gridFailed=true;}finally{gridPending=null;}
+function fetchGrid(mode){
+  if(gridLayers.has(mode))return;
+  if(!gridLoads.has(mode)){
+    gridErrors.delete(mode);
+    const load=import('./novi-sad-grid.js?v=962ef485a9').then(m=>m.loadPopulationLayer(mode))
+      .then(cells=>gridLayers.set(mode,prepareGrid(cells,project)))
+      .catch(error=>gridErrors.set(mode,error)).finally(()=>gridLoads.delete(mode));
+    gridLoads.set(mode,load);
+  }
+  return gridLoads.get(mode);
+}
+async function showPopulationLayer(mode){
+  closeDetail();gridMode=mode;
+  history.replaceState(null,'','#'+mapState({},true));
+  if(mode!=='settlements'){
+    const load=fetchGrid(mode);
+    updateGridControls();requestDraw();await load;
+    // The pending census request must not switch a visitor away from another view.
+    if(mode==='census'&&gridErrors.has(mode)&&gridMode===mode&&lens==='city-detail'&&localCity==='Novi Sad'){
+      const fallback=fetchGrid('estimate');
+      updateGridControls();requestDraw();await fallback;
     }
   }
   updateGridControls();requestDraw();
-  if(lens==='city-detail'&&localCity==='Novi Sad')history.replaceState(null,'','#'+mapState());
 }
 function gridCellAt(x,y){
-  return viewingGrid()&&censusGrid.find(c=>hitContext.isPointInPath(c.path,(x-cam.x)/cam.s,(y-cam.y)/cam.s,'evenodd'));
+  return displayedGrid() && gridLayers.get(displayedGrid()).find(c=>hitContext.isPointInPath(c.path,(x-cam.x)/cam.s,(y-cam.y)/cam.s,'evenodd'));
 }
 function showGridCell(cell){
   selected=-1;
-  showDetail('<div class="tag">Novi Sad · 2022 census</div><h2>1 km² cell</h2><div class="value">'+esc(gridReading(cell))+'</div><p>'+esc(cell.id)+'</p><small>The count covers the full cell, including any part outside the city boundary.</small><p><a href="'+geoCensus+'" target="_blank" rel="noreferrer">RZS GeoCensus</a></p>');
+  const estimate=displayedGrid()==='estimate';
+  const context=estimate?'2020 population estimate':'2022 census';
+  const credit=estimate?'European Commission JRC · GHS-POP':'RZS GeoCensus';
+  const method=estimate?'<p>JRC estimated the 2020 population using census inputs and the distribution of built-up land. The Serbian inputs include the 2011 census.</p>':'';
+  showDetail('<div class="tag">Novi Sad · '+context+'</div><h2>1 km² cell</h2><div class="value">'+esc(gridReading(cell))+'</div><p>'+esc(cell.id)+'</p>'+method+'<small>The figure covers the full cell, including any part outside the city boundary.</small><p><a href="'+(estimate?estimateSource:geoCensus)+'" target="_blank" rel="noreferrer">'+credit+'</a></p>');
   activeCell=cell;history.replaceState(null,'','#'+mapState({},true));requestDraw();
 }
 function selectLocal(p){
-  gridWanted=false;gridFailed=false;activeCell=null;
+  gridMode='settlements';activeCell=null;
   const changed=localCity!==p.localParent || lens!=='city-detail';
   if(cityFocus)closeDetail();
   localCity=p.localParent;
@@ -643,7 +674,7 @@ function mapState(overrides={},clean=false){
   if(growthKeys.includes(lens) && data?.growthPeriod){
     state.set('from',data.growthPeriod[0]);state.set('to',data.growthPeriod[1]);
   }
-  if(lens==='city-detail'){state.set('area',localCity);if(localCity==='Novi Sad'&&gridWanted)state.set('grid','1km');}
+  if(lens==='city-detail'){state.set('area',localCity);if(localCity==='Novi Sad'&&gridMode!=='settlements')state.set('grid',gridMode==='census'?'1km':'estimate');}
   if(lens==='farms' && farmCategory!=='all')state.set('resource',farmCategory);
   if(lens==='tourism'){state.set('month',tourMonth);state.set('group',tourGroup);}
   for(const [key,value] of Object.entries(overrides))state.set(key,value);
@@ -714,14 +745,19 @@ function renderLensControls(){
     places.value=selectedLocation?.localParent===localCity?selectedLocation.name:'';
     places.onchange=()=>places.value?selectPlace(rows.find(p=>p.name===places.value)):openLocalCity(localCity);
     if(census){
-      const button=document.createElement('button'),status=document.createElement('small');
-      button.type='button';button.id='local-grid';button.onclick=toggleGrid;
+      const field=document.createElement('label'),gridSelect=document.createElement('select');
+      field.textContent='Population layer';gridSelect.id='local-grid';
+      gridSelect.add(new Option('Settlements · RZS census 2022','settlements'));
+      gridSelect.add(new Option('1 km² estimate · JRC 2020','estimate'));
+      gridSelect.add(new Option('1 km² census · RZS 2022','census'));
+      gridSelect.onchange=()=>showPopulationLayer(gridSelect.value);
+      const retry=document.createElement('button'),status=document.createElement('small');
+      retry.type='button';retry.id='retry-grid';retry.textContent='Retry grid';retry.onclick=()=>showPopulationLayer(gridMode);
       status.id='local-grid-status';status.setAttribute('role','status');
-      controls.append(button,status);
+      field.append(gridSelect);controls.append(field,status,retry);
+      const portal=document.createElement('a');portal.href=geoCensus;portal.target='_blank';portal.rel='noreferrer';portal.textContent='Open RZS GeoCensus';
+      const source=document.createElement('small');source.append(portal);controls.append(source);
       updateGridControls();
-      const guide=document.createElement('small');
-      guide.innerHTML='For the official 1 km² population grid, open <a href="'+geoCensus+'" target="_blank" rel="noreferrer">RZS GeoCensus ↗</a> and choose Territory → Grids, 1 km².';
-      controls.append(guide);
     }
     return;
   }
@@ -925,7 +961,7 @@ atlasMenu.enable(data);
 $('#loading').remove();resize();const params=new URLSearchParams(location.hash.slice(1));
 const openLensMenu=params.get('menu')==='lenses';
 if(params.has('menu')){params.delete('menu');history.replaceState(null,'','#'+params);}
-setLens(Object.hasOwn(mapNotes,params.get('lens'))||Object.hasOwn(municipalLenses,params.get('lens'))?params.get('lens'):'terrain');if(lens==='city-detail'){frameLocal();if(localCity==='Novi Sad' && params.get('grid')==='1km' && !params.has('place'))toggleGrid();}const place=[...data.centres,...kosovoCities,...data.farms,...naturalWonders,...data.wonders,...cityDetail.settlements,...data.settlements,...data.industry,...data.profiles].find(p=>params.has('place') && (normalize(p.name)===normalize(params.get('place'))||p.kind==='farm'&&normalize(p.municipality)===normalize(params.get('place')))&&(!params.get('kind')||p.kind===params.get('kind')));if(place){
+setLens(Object.hasOwn(mapNotes,params.get('lens'))||Object.hasOwn(municipalLenses,params.get('lens'))?params.get('lens'):'terrain');if(lens==='city-detail'){frameLocal();if(localCity==='Novi Sad' && !params.has('place')){const mode=params.get('grid');if(mode==='1km'||mode==='estimate')showPopulationLayer(mode==='1km'?'census':'estimate');}}const place=[...data.centres,...kosovoCities,...data.farms,...naturalWonders,...data.wonders,...cityDetail.settlements,...data.settlements,...data.industry,...data.profiles].find(p=>params.has('place') && (normalize(p.name)===normalize(params.get('place'))||p.kind==='farm'&&normalize(p.municipality)===normalize(params.get('place')))&&(!params.get('kind')||p.kind===params.get('kind')));if(place){
   const municipality=municipalLenses[lens] && place.region;
   selectPlace(municipality || place);
 }if(params.get('advisor')==='explorer')openGrowthExplorer();else if(params.get('advisor')==='economy')showEconomy();else if(openLensMenu)atlasMenu.openCatalogue();window.addEventListener('resize',resize);

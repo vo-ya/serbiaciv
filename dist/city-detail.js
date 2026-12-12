@@ -2,6 +2,7 @@ import {esc,int} from './usaciv/format.js';
 
 export const cityAreas=['Belgrade','Niš','Novi Sad'];
 export const boundaryCredit='© EuroGeographics for the administrative boundaries';
+export const estimateSource='https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE';
 export const geoCensus='https://geocensus.stat.gov.rs/?popis=PS22&jezik=3';
 const censusBook='https://publikacije.stat.gov.rs/G2023/Pdf/G20234003.pdf#page=110';
 const bands=[100000,125000,150000];
@@ -119,8 +120,12 @@ const gridScale=[
   [0,'#e4e5d7','0'],[1,'#cbdcb7','1–99'],[100,'#99bd99','100–999'],
   [1000,'#548e85','1,000–4,999'],[5000,'#2c606e','5,000+']
 ];
-export function gridLegend(){
-  return '<span>Residents per 1 km² · 2022 Census</span>'+gridScale.map(([,color,label])=>'<span><i style="background:'+color+'"></i>'+label+'</span>').join('')+'<span><i style="background:#beada6"></i>Confidential</span><span><i style="background:#ccc9bf"></i>No data</span>';
+export function gridLegend(mode){
+  const estimated=mode==='estimate';
+  const title=estimated?'Estimated residents per 1 km² · 2020':'Residents per 1 km² · 2022 census';
+  const labels=estimated?['0','>0–<100','100–<1,000','1,000–<5,000','5,000+']:gridScale.map(b=>b[2]);
+  const credit=estimated?'<small><a href="'+estimateSource+'" target="_blank" rel="noreferrer">European Commission JRC · GHS-POP R2023A</a></small>':'';
+  return '<span>'+title+'</span>'+gridScale.map(([,color],i)=>'<span><i style="background:'+color+'"></i>'+labels[i]+'</span>').join('')+(estimated?'':'<span><i style="background:#beada6"></i>Confidential</span>')+'<span><i style="background:#ccc9bf"></i>No data</span>'+credit;
 }
 export function prepareGrid(cells,project){
   return cells.map(cell=>{
@@ -129,7 +134,11 @@ export function prepareGrid(cells,project){
       ring.forEach((pt,i)=>{const xy=project(...pt);if(i)path.lineTo(...xy);else path.moveTo(...xy);});
       path.closePath();
     }
-    const color=cell.status==='published'?gridScale.findLast(([min])=>cell.population>=min)[1]:cell.status==='confidential'?'#beada6':'#ccc9bf';
+    let color=cell.status==='confidential'?'#beada6':'#ccc9bf';
+    if(cell.status==='published'||cell.status==='estimated'){
+      const band=cell.population>0&&cell.population<1?1:cell.population;
+      color=gridScale.findLast(([min])=>band>=min)[1];
+    }
     return {id:cell.id,status:cell.status,population:cell.population,path,color};
   });
 }
@@ -141,4 +150,12 @@ export function drawGridCells(ctx,cells,scale,focus){
   if(focus){ctx.lineWidth=2/scale;ctx.strokeStyle='#ffe08a';ctx.stroke(focus.path);}
   ctx.restore();
 }
-export const gridReading=cell=>cell.status==='published'?int(cell.population)+' residents':cell.status==='confidential'?'Count withheld by RZS':'No data';
+export function gridReading(cell){
+  if(cell.status==='estimated'){
+    if(cell.population===0)return '0 estimated residents';
+    if(cell.population<1)return 'Under 1 estimated resident';
+    return 'About '+int(cell.population)+(Math.round(cell.population)===1?' resident':' residents');
+  }
+  if(cell.status==='published')return int(cell.population)+' residents';
+  return cell.status==='confidential'?'Count withheld by RZS':'No data';
+}
