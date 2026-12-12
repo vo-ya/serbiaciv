@@ -247,6 +247,11 @@ function selectPlace(p,fly=true){
    if(p.kind==='municipality'){growthExplorer.pick(p.id);return;}
    closeGrowthExplorer();
  }
+ if(p.kind==='local-unit'&&!p.localPath&&!cityDetail.groups.size&&fly){
+   const intent=++localIntent;
+   ensureLocal().then(ok=>{if(intent===localIntent)selectPlace(p,ok&&!!p.localPath);});
+   return;
+ }
  if(p.localPath || p.kind==='census-settlement'){
    const changed=selectLocal(p);
    if(fly || changed)frameLocal(p);else requestDraw();
@@ -285,6 +290,7 @@ function selectPlace(p,fly=true){
      cityFocus.activeDistrict=p.code;
      card.scrollIntoView({block:'nearest'});
      card.focus({preventScroll:true});
+     cityFocus.tab='cv-districts';navigate('#'+mapState());
      requestDraw();
    }
    return;
@@ -308,7 +314,7 @@ if(p.kind==='city'||p.kind==='town'||p.kind==='settlement'){
   const containing=data.provinces.find(r=>hitContext.isPointInPath(r.path,...xy,'evenodd'));
   const region=p.kind==='settlement' ? containing : municipality || containing;
   if(region?.sectorsList){
-    if(!cityFocus) atlasCamera={...cam};
+    if(!cityFocus)atlasCamera={...cam};
     if(!['cities','terrain','population'].includes(lens))setLens('cities');
     selected=p.cell ?? grid.cellAt(...xy);
     p.cell=selected;
@@ -332,6 +338,7 @@ if(p.kind==='city'||p.kind==='town'||p.kind==='settlement'){
     $('#detail .close').setAttribute('aria-label','Return to atlas');
     $('#detail .close').title='Return to atlas';
     for(const btn of document.querySelectorAll('[data-city-section]'))btn.onclick=()=>{
+      cityFocus.activeDistrict=null;requestDraw();
       cityFocus.tab=btn.dataset.citySection;
       document.getElementById(cityFocus.tab)?.scrollIntoView({block:'start'});
       navigate('#'+mapState());
@@ -527,12 +534,13 @@ function lensPeriod(metric=lens){
 function mapState(overrides={},clean=false){
   const state=new URLSearchParams(clean?'':location.hash.slice(1));
   state.set('lens',lens);
-  for(const key of ['camera','compare','split','tab','trend','id'])state.delete(key);
-  if(state.get('advisor')!=='economy')state.delete('year');
+  for(const key of ['camera','compare','split','tab','trend','id','district'])state.delete(key);
+  state.delete('year');
   state.delete('base');state.delete('otherYear');
   for(const [k,v] of Object.entries(timelineState(lens,other)))state.set(k,v);
   if(other){state.set('compare',other);state.set('split',split);}
   if(cityFocus){
+    if(cityFocus.activeDistrict)state.set('district',cityFocus.activeDistrict);
     const section=cityFocus.tab||$('.cv-tabs [aria-current=true]')?.dataset.citySection;
     if(section&&section!=='cv-overview')state.set('tab',section);
     if(cityFocus.model.place.id)state.set('id',cityFocus.model.place.id);
@@ -592,7 +600,8 @@ function ensureTourism(){
     return tourism.loadTourism(data);
   }).then(dataset=>{
     data.tourism=dataset;tourism.applyTourism(data,dataset,tourMonth,tourGroup);
-    if(lens==='tourism'){setLens(lens);if(selectedRegion)showRegion(selectedRegion);}else{updateComparison();requestDraw();}
+    if(lens==='tourism'){setLens(lens);if(selectedRegion)showRegion(selectedRegion);}
+    else if(other==='tourism'){updateComparison();if(selectedRegion)showRegion(selectedRegion);requestDraw();}
   }).catch(()=>{
     tourError=true;
     if(lens==='tourism'){renderLensControls();if(selectedRegion)showRegion(selectedRegion);}
@@ -828,7 +837,7 @@ async function showEconomy(){
 modal.addEventListener('close',()=>{
   const state=new URLSearchParams(location.hash.slice(1));
   if(state.get('advisor')==='economy'){
-    for(const key of ['advisor','view','year','a','b'])state.delete(key);
+    for(const key of ['advisor','view','advisorYear','series','a','b'])state.delete(key);
     navigate('#'+state);
   }
 });
@@ -842,8 +851,8 @@ function shareView(){
   $('#download-card').hidden=!model;
   const metrics=[lens,other].filter(id=>municipalLenses[id]);
   const title=metrics.length?metrics.map(id=>municipalLenses[id].label+' · '+lensPeriod(id)).join('  /  '):$('#legend-title').textContent;
-  $('#download-map').onclick=()=>downloadView(canvas,title,'Serbia Civ · RZS · Natural Earth · ESA WorldCover 2021 · Mapzen · See Almanac for layer credits',null,metrics.map(id=>municipalLenses[id]));
-  $('#download-card').onclick=()=>downloadView(canvas,model.place.name+' · '+model.region.name,'RZS · Administrative area · 2022 and 2025   |   ESA WorldCover 2021 · Natural Earth · Mapzen',model,[]);
+  $('#download-map').onclick=()=>downloadView(canvas,title,'Serbia Civ · RZS · Natural Earth · ESA WorldCover 2021 · Mapzen · See Almanac for layer credits',null,metrics.map(id=>municipalLenses[id]),{split});
+  $('#download-card').onclick=()=>downloadView(canvas,model.place.name+' · '+model.region.name,'RZS · Administrative area · 2022 and 2025   |   ESA WorldCover 2021 · Natural Earth · Mapzen',model,[],{centre:screen(grid.cx(selected),grid.cy(selected))});
   return location.href.split('#')[0]+'#'+viewState();
 }
 Object.assign(municipalLenses,timelineLenses);
@@ -869,6 +878,11 @@ $('#loading').textContent='Mapping towns and boundaries…';
 data.farms=[];data.parks=naturalWonders;
 await loadLayers(data,project);data.wonders.push(...landmarks);palette();
 const initial=new URLSearchParams(location.hash.slice(1));
+// Older Economy links used year alone. Keep it independent of map time.
+if(initial.get('advisor')==='economy'&&!initial.has('advisorYear')&&!timelineLenses[initial.get('lens')]&&initial.has('year')){
+  initial.set('advisorYear',initial.get('year'));
+  navigate('#'+initial);
+}
 grid=makeGrid(data.grid);
 const cityByCell=placeCentres(data.centres,grid,data.cells,project);
 for(const city of data.centres){
@@ -932,10 +946,28 @@ if(data.missing?.length){
 $('#ribbon').inert=false;$('main').inert=false;$('#loading').remove();resize();const params=new URLSearchParams(initial);
 const openLensMenu=params.get('menu')==='lenses';
 if(params.has('menu')){params.delete('menu');navigate('#'+params);}
-setLens(Object.hasOwn(mapNotes,params.get('lens'))||Object.hasOwn(municipalLenses,params.get('lens'))?params.get('lens'):'terrain');if(lens==='city-detail'){frameLocal();if(localCity==='Novi Sad' && !params.has('place')){const mode=params.get('grid');if(mode==='1km'||mode==='estimate')showPopulationLayer(mode==='1km'?'census':'estimate');}}const place=[...data.centres,...kosovoCities,...data.farms,...naturalWonders,...data.wonders,...cityDetail.settlements,...data.settlements,...data.industry,...data.profiles].find(p=>params.has('place') && (normalize(p.name)===normalize(params.get('place'))||p.kind==='farm'&&normalize(p.municipality)===normalize(params.get('place')))&&(!params.get('kind')||p.kind===params.get('kind'))&&(!params.get('id')||String(p.id)===params.get('id')));if(place){
-  const municipality=municipalLenses[lens] && place.region;
-  selectPlace(municipality || place);
-}if(params.get('advisor')==='explorer')openGrowthExplorer();else if(params.get('advisor')==='economy')showEconomy();else if(openLensMenu)atlasMenu.openCatalogue();window.addEventListener('resize',resize);
+const requested=params.get('lens');
+setLens(Object.hasOwn(mapNotes,requested)||Object.hasOwn(municipalLenses,requested)?requested:'terrain');
+if(lens==='city-detail'){
+  frameLocal();
+  if(localCity==='Novi Sad' && !params.has('place')){
+    const mode=params.get('grid');
+    if(mode==='1km'||mode==='estimate')showPopulationLayer(mode==='1km'?'census':'estimate');
+  }
+}
+if(params.has('place')){
+  const name=normalize(params.get('place'));
+  const place=[...searchablePlaces(),...data.settlements].find(p=>{
+    if(params.has('id')&&String(p.id)!==params.get('id'))return false;
+    if(params.has('kind')&&p.kind!==params.get('kind'))return false;
+    return normalize(p.name)===name||(p.kind==='farm'&&normalize(p.municipality)===name);
+  });
+  if(place)selectPlace(municipalLenses[lens]&&place.region||place);
+}
+if(params.get('advisor')==='explorer')openGrowthExplorer();
+else if(params.get('advisor')==='economy')showEconomy();
+else if(openLensMenu)atlasMenu.openCatalogue();
+window.addEventListener('resize',resize);
   if(municipalLenses[lens]&&Object.hasOwn(municipalLenses,params.get('compare'))&&params.get('compare')!==lens){
     other=params.get('compare');
     if(other==='tourism')ensureTourism();
@@ -945,6 +977,8 @@ setLens(Object.hasOwn(mapNotes,params.get('lens'))||Object.hasOwn(municipalLense
   if(other&&selectedRegion){showRegion(selectedRegion);if(W>700)atlasMenu.showKey();}
   if(cityFocus){
     [...document.querySelectorAll('[data-city-section]')].find(b=>b.dataset.citySection===params.get('tab'))?.click();
+    const district=params.get('district');
+    if(cityFocus.model.districts.some(d=>d.code===district))selectPlace({kind:'district',code:district},false);
     if(params.get('trend')==='employed')$('[data-trend=employed]')?.click();
   }
   motion.cancel({...cam});

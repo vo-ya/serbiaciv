@@ -44,8 +44,8 @@ export function openEconomy(openModal,economy,additional) {
   const all={...economy.series,...additional.series};
   const years=additional.years;
   const initial=new URLSearchParams(location.hash.slice(1));
-  const requestedYear=Number(initial.get('year'));
-  let active='gdp', year=years.includes(requestedYear)?requestedYear:years.at(-1);
+  const requestedYear=Number(initial.get('advisorYear')??(initial.has('lens')?null:initial.get('year')));
+  let active=Object.hasOwn(all,initial.get('series'))?initial.get('series'):'gdp', year=years.includes(requestedYear)?requestedYear:years.at(-1);
   let municipalView=initial.get('view')==='municipalities', updateMunicipal, loadingMunicipal=false;
   let picked=[initial.get('a'),initial.get('b')];
   const title=k=>all[k].label || labels[k][0];
@@ -69,16 +69,17 @@ export function openEconomy(openModal,economy,additional) {
   cards.onclick=e=>{
     const button=e.target.closest('[data-series]');
     if(!button)return;
-    active=button.dataset.series;render();cards.querySelector('[data-series="'+active+'"]').focus({preventScroll:true});
+    active=button.dataset.series;saveView();render();cards.querySelector('[data-series="'+active+'"]').focus({preventScroll:true});
   };
   function saveView(){
     const state=new URLSearchParams(location.hash.slice(1));
-    for(const key of ['view','year','a','b'])state.delete(key);
+    for(const key of ['view','advisorYear','series','a','b'])state.delete(key);
     if(municipalView){
       state.set('view','municipalities');
       if(picked.every(Boolean)){state.set('a',picked[0]);state.set('b',picked[1]);}
     }
-    if(year!==years.at(-1))state.set('year',String(year));
+    if(active!=='gdp')state.set('series',active);
+    state.set('advisorYear',String(year));
     history.replaceState(null,'','#'+state);
   }
   async function showView(){
