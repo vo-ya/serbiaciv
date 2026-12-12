@@ -14,6 +14,11 @@ const groups=[
     ['density','Population density','l-density'],
     ['city-detail','Inside cities','d-government-plaza',['#e3d5ab','#bdc69c','#85af98','#4a8d88']]
   ]],
+  ['Through time','g-prosperity',[
+    ['census','Census population','pop'],['population-change','Population change','l-density'],
+    ['migration','Internal migration','l-commute'],['pay-history','Net monthly pay','l-income'],
+    ['employment-history','Employed residents','i-management']
+  ]],
   ['Economy','g-prosperity',[
     ['employment','Registered jobs','i-management'],['salary-growth','Net salary growth','l-income'],
     ['employment-growth','Employment growth','y-production'],['workplace','Where people work','l-commute']

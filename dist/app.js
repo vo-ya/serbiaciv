@@ -1,3 +1,5 @@
+import {setupTimeline,timelineState,timelineControls,timelineLenses,timelinePeriod,timelineDetails} from './timeline.js';
+import {bindProfile,bindFlows,openRankings} from './profiles.js';
 import {navigate,startHistory,restoreCamera,saveCamera} from './navigation.js';
 import {downloadView} from './export.js';
 import {previewMaps} from './lens-preview.js';
@@ -518,6 +520,7 @@ if(p.kind==='city'||p.kind==='town'||p.kind==='settlement'){
     const layout=districtHexes(grid,data.cells,selected,model.districts,artWorld.cityByCell);
     showDetail(cityView(model));
     cityFocus={model,layout,activeDistrict:null};
+    bindProfile(model,data,{selectPlace,openModal});
     cityFocus.resize=bindSheet($('#detail'),()=>frameCity(selected));
     frameCity(selected);
     $('.cover-link').onclick=()=>focusCover(p);
@@ -559,12 +562,18 @@ function showRegion(p){
     : lens==='density'?['RZS population estimate',p.populationSourceUrl]:['RZS registered employment',p.sourceUrl];
   const sourceLink=source[1] ? '<a class="source-link" target="_blank" rel="noreferrer" href="'+esc(source[1])+'">'+source[0]+'</a>' : '';
   const period=lensPeriod();
-  const extra=growthKeys.includes(lens)?growthDetail(data,p):lens==='workplace'?workplaceDetails(data,p):
-    lens==='tourism'?(data.tourism?tourism.tourismDetails(p,data.tourism,tourMonth,tourGroup):tourError?'<p>Tourism records could not be loaded.</p>':'<p>Loading tourism records…</p>'):'';
+  const extra=timelineDetails(lens,p)|| (growthKeys.includes(lens)?growthDetail(data,p):lens==='workplace'?workplaceDetails(data,p):
+    lens==='tourism'?(data.tourism?tourism.tourismDetails(p,data.tourism,tourMonth,tourGroup):tourError?'<p>Tourism records could not be loaded.</p>':'<p>Loading tourism records…</p>'):'');
   showDetail('<div class="tag">Municipality · '+esc(period)+'</div><h2>'+esc(p.name)+'</h2>'+
     '<div class="metric-name">'+esc(metric.label)+'</div><strong class="municipal-value">'+esc(metricLabel(lens,p))+'</strong>'+
     ((lens==='tourism'?'<div id="tour-card-controls"></div><div id="tour-card-data">'+extra+'</div>':extra)||'<p>'+esc(metricDetail(lens,p))+'</p>'+sourceLink)+(city?'<button class="city-link">Open City View</button>':'')+municipalDetails(p));
   selectedRegion=p;
+  if(other){
+    const side=document.createElement('p');
+    side.textContent=municipalLenses[other].label+' · '+lensPeriod(other)+' · '+metricLabel(other,p);
+    $('.municipal-value').after(side);
+  }
+  if(lens==='workplace')bindFlows($('#detail'),p,data);
   if(lens==='tourism' && data.tourism)mountTourismControls($('#tour-card-controls'),'card');
   if(city)$('.city-link').onclick=()=>selectPlace(city);
   navigate('#'+mapState({place:p.name,kind:p.kind}));
@@ -708,6 +717,7 @@ const mapNotes = {
   heritage:'UNESCO sites and selected cultural landmarks.', population:'Circle area represents the 2022 population of each city or municipality.'
 };
 function lensPeriod(metric=lens){
+  if(timelinePeriod(metric))return timelinePeriod(metric);
   if(growthKeys.includes(metric))return data.growthPeriod.join('–');
   if(metric==='tourism')return [months[tourMonth-1],data.tourism?.year].filter(Boolean).join(' ');
   return '2022';
@@ -717,6 +727,9 @@ function mapState(overrides={},clean=false){
   const state=new URLSearchParams(clean?'':location.hash.slice(1));
   state.set('lens',lens);
   for(const key of ['camera','compare','split','tab','trend','id'])state.delete(key);
+  if(state.get('advisor')!=='economy')state.delete('year');
+  state.delete('base');state.delete('otherYear');
+  for(const [k,v] of Object.entries(timelineState(lens,other)))state.set(k,v);
   if(other){state.set('compare',other);state.set('split',split);}
   if(cityFocus){
     if(cityFocus.tab)state.set('tab',cityFocus.tab);
@@ -787,6 +800,13 @@ function renderLensControls(){
   const controls=$('#lens-controls');
   controls.replaceChildren();
   controls.hidden=false;
+  if(timelineControls(lens,controls,()=>{
+    const m=municipalLenses[lens];
+    $('#legend-title').textContent=(m.label+' · '+m.unit+' · '+lensPeriod()).toUpperCase();
+    updateComparison();
+    if(selectedRegion)showRegion(selectedRegion);
+    navigate('#'+mapState());requestDraw();
+  }))return;
   if(lens==='city-detail'){
     const census=localCity==='Novi Sad';
     controls.innerHTML='<label>City <select id="local-city"></select></label><label>'+(census?'Settlement':'Municipality')+' <select id="local-place"></select></label>';
@@ -929,7 +949,7 @@ function updateComparison(){
   }).join('<br>');
 }
 $('#compact-key').onclick=()=>atlasMenu.showKey();
-$('#other-lens').onchange=e=>{other=e.target.value;if(other==='tourism')ensureTourism();updateComparison();navigate('#'+mapState());requestDraw();};
+$('#other-lens').onchange=e=>{other=e.target.value;if(other==='tourism')ensureTourism();updateComparison();if(selectedRegion)showRegion(selectedRegion);navigate('#'+mapState());requestDraw();};
 $('#divider').oninput=e=>{
   split=Number(e.target.value);$('#split-line').style.left=split+'%';requestDraw();
 };
@@ -1008,12 +1028,15 @@ function shareView(){
   $('#download-card').onclick=()=>downloadView(canvas,model.place.name+' · '+model.region.name,'RZS · Administrative area · 2022 and 2025   |   ESA WorldCover 2021 · Natural Earth · Mapzen',model,[]);
   return location.href.split('#')[0]+'#'+viewState();
 }
+Object.assign(municipalLenses,timelineLenses);
+$('#rankings').onclick=()=>{atlasMenu.closeMenus();openRankings(data,{selectPlace,openModal});};
 const atlasMenu=createAtlasMenu({shareView,preview:el=>previewMaps(el,data,{borders:artWorld.borders,cover:landCover,project}),chooseLens:switchLens,showEconomy,showExplorer:openGrowthExplorer,showDirectory:()=>{if(growthExplorer)closeGrowthExplorer();explorer();},showSources:sources});
 window.addEventListener('keydown',e=>{if(e.key==='Escape' && !modal.open){if(growthExplorer){closeGrowthExplorer();return;}closeDetail();$('#results').hidden=true;}if(e.key==='/'&&!modal.open&&document.activeElement.tagName!=='INPUT'){e.preventDefault();(growthExplorer?$('#gx-search'):$('#search')).focus();}if(document.activeElement===canvas){if(e.key==='+'||e.key==='=')zoom(1.2);if(e.key==='-')zoom(1/1.2);const dir={ArrowLeft:[30,0],ArrowRight:[-30,0],ArrowUp:[0,30],ArrowDown:[0,-30]}[e.key];if(dir){e.preventDefault();cam.x+=dir[0];cam.y+=dir[1];requestDraw();}}});
 try{const [response,cover]=await Promise.all([fetch('data/atlas.json'),loadLandCover(project,requestDraw)]);landCover=cover;if(!response.ok)throw Error(`Data request failed (${response.status})`);data=await response.json();await loadLayers(data,project);data.wonders.push(...landmarks);palette();
 const initial=new URLSearchParams(location.hash.slice(1));
 const [farms,,localDetail]=await Promise.all([loadFarmResources(data),loadEconomicGeography(data),loadCityDetail(data,project)]);
 cityDetail=localDetail;
+await setupTimeline(data,municipalLenses);
 const annualById=new Map(data.municipalEconomy.areas.map(a=>[a.id,a]));
 for(const p of data.profiles)if(p.localPath)p.annual=annualById.get(p.id);
 if(cityAreas.includes(initial.get('area')))localCity=initial.get('area');
