@@ -1,6 +1,6 @@
 {
-  "version": "fe5b4a0deea8615d",
-  "bytes": 12826798,
+  "version": "30023cbe1c775c53",
+  "bytes": 13713618,
   "files": [
     "app.js",
     "atlas-menu.css",
@@ -132,9 +132,12 @@
     "screenshots/novi-sad-population-grid.jpg",
     "screenshots/population-density.jpg",
     "screenshots/prijepolje-mobile.jpg",
+    "screenshots/profile.jpg",
+    "screenshots/routes.jpg",
     "screenshots/seasonal-tourism.jpg",
     "screenshots/tara-national-park.jpg",
     "screenshots/terrain.jpg",
+    "screenshots/time.jpg",
     "screenshots/western-serbia.jpg",
     "search.js",
     "serbian.js",
