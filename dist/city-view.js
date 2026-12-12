@@ -86,12 +86,13 @@ export function citizenRow(occupations) {
 export function cityView(model){
  const {place,region,industries,districts}=model;
  const cards=districts.map(s=>'<div id="district-'+s.code+'" tabindex="-1">'+districtCard(
-   {name:s.title,emp:s.jobs,share:s.share,natShare:s.natShare,lq:s.lq,color:s.color,icon:s.icon,cat:{description:s.label}},region,{},null
+   {name:s.title,emp:s.jobs,share:s.share,natShare:s.natShare,lq:s.lq,color:s.color,icon:s.icon,cat:{description:s.label,caveat:'The local share of classified jobs in this sector is '+s.lq.toFixed(2)+' times the national share.'}},region,{},null
  )+'</div>').join('');
  return '<article class="serbian-city"><div class="city-heading"><div><div class="cv-kind">City View · Serbia</div><h2>'+esc(place.name)+'</h2></div>'+
    '<button type="button" class="city-details-toggle" aria-expanded="true" aria-controls="city-details-body">Hide details</button></div>'+
-   '<div class="city-scroll" id="city-details-body"><p>Administrative area · '+esc(region.name)+' · RZS 2022 <button class="cover-link" type="button">See local land cover</button></p><div class="cv-headline"><div class="cv-big">Residents<b>'+int(region.population)+'</b></div><div class="cv-big">Registered jobs<b>'+int(region.employment)+'</b></div></div>'+
-   '<nav class="cv-tabs"><button data-city-section="cv-citizens">Citizens</button><button data-city-section="cv-districts">Districts</button><button data-city-section="cv-workforce">Workforce</button></nav>'+
+   '<div class="city-scroll" id="city-details-body"><p><strong>'+esc(region.geographicUnit)+' · '+esc(region.name)+'</strong><br>Figures cover all settlements in this area. <button class="cover-link" type="button">See local land cover</button></p>'+
+   '<nav class="cv-tabs"><button data-city-section="cv-overview">Overview</button><button data-city-section="cv-citizens">Citizens</button><button data-city-section="cv-districts">Districts</button><button data-city-section="cv-workforce">Workforce</button></nav>'+
+   '<section id="cv-overview"><div class="cv-headline"><div class="cv-big">Residents · 2022<b>'+int(region.population)+'</b></div><div class="cv-big">Registered jobs · 2022<b>'+int(region.employment)+'</b></div></div></section>'+
    citizenRow(region.occupations)+'<section id="cv-districts"><h3>Districts</h3><div class="cv-dcs">'+(cards||'Diversified economy')+'</div><p class="cv-note">Plaques around the city are schematic. A district needs at least 5% of local classified jobs and an above-average share for Serbia. The multiplier compares its local and national shares.</p></section>'+
    workforce({inds:industries,city:{employed:region.sectorEmployment},nation:{vintage:'Registered jobs by workplace, 2022'}})+'<p><a href="'+esc(region.sourceUrl)+'" target="_blank" rel="noreferrer">RZS employment tables</a></p></div></article>';
 }
