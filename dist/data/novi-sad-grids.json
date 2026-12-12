@@ -1,0 +1,14 @@
+{
+  "estimate": {
+    "year": 2020,
+    "source": "European Commission JRC · GHS-POP R2023A",
+    "sourceUrl": "https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE",
+    "file": "novi-sad-estimated-grid.json"
+  },
+  "census": {
+    "year": 2022,
+    "source": "Statistical Office of the Republic of Serbia · GeoCensus",
+    "sourceUrl": "https://geocensus.stat.gov.rs/?popis=PS22&jezik=3",
+    "file": null
+  }
+}
