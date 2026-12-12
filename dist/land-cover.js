@@ -95,7 +95,7 @@ export async function loadLandCover(project,redraw) {
   function paintContext(ctx) {
     ctx.drawImage(regionalRelief,context.x,context.y,context.w,context.h);
   }
-  function paint(ctx,view,terrain,drawTree) {
+  function paint(ctx,view,terrain,drawTree,decorate=true) {
     ctx.save();
     ctx.imageSmoothingEnabled=true;
     ctx.drawImage(terrain?terrainOverview:overviewImage,overview.x,overview.y,overview.w,overview.h);
@@ -109,13 +109,13 @@ export async function loadLandCover(project,redraw) {
         if(!terrain||view.scale>=7)loadCover(t,entry);
         const bitmap=terrain?entry.art:entry.bitmap;
         if(bitmap)ctx.drawImage(bitmap,t.x,t.y,t.w,t.h);
-        if(terrain&&view.scale>=7)visible.push(entry);
+        if(decorate&&terrain&&view.scale>=7)visible.push(entry);
       }
     }
     for(const entry of visible)for(const [x,y,v] of entry.trees){
       if(x>=view.left-2&&x<=view.right+2&&y>=view.top-2&&y<=view.bottom+2)drawTree(ctx,x,y,view.scale,v);
     }
-    if(terrain){
+    if(terrain&&decorate){
       const level=view.scale<2.8?0:view.scale<6?1:2;
       for(const {xy:[x,y],elevation,wooded,level:rank} of summits){
         if(rank>level||x<view.left-10||x>view.right+10||y<view.top-10||y>view.bottom+10)continue;

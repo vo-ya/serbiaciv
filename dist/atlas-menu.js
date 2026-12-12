@@ -1,3 +1,4 @@
+import {hints} from './lens-preview.js';
 import {svgIcon} from './usaciv/icons.js';
 import {municipalLenses} from './municipal-lenses.js?v=3f6f2e278e';
 
@@ -43,7 +44,7 @@ function recentLenses(){
   return [...new Set([...ids,'density','farms','salary-growth'])].filter(id=>id!=='terrain'&&items.has(id)).slice(0,3);
 }
 
-export function createAtlasMenu({chooseLens,showEconomy,showExplorer,showDirectory,showSources}){
+export function createAtlasMenu({preview,chooseLens,showEconomy,showExplorer,showDirectory,showSources}){
   const catalogue=q('#lens-catalogue'),key=q('#map-key'),advisors=q('#advisors-panel'),share=q('#share-panel');
   const panels=new Map([[catalogue,q('#lenses-button')],[key,q('#key-button')],[advisors,q('#advisors-button')],[share,q('#share-button')]]);
   const quick=q('#quick-lenses'),tiles=q('#lens-groups');
@@ -69,6 +70,7 @@ export function createAtlasMenu({chooseLens,showEconomy,showExplorer,showDirecto
     for(const p of panels.keys())showPanel(p,p===panel);
     q('#results').hidden=true;
     if(panel===key){keyWanted=true;manualKey=true;return;}
+    if(panel===catalogue&&ready)preview(tiles);
     if(panel===catalogue)(tiles.querySelector('[aria-pressed=true]')||tiles.querySelector('button'))?.focus({preventScroll:true});
     if(panel===advisors)q('#header-economy').focus({preventScroll:true});
     if(panel===share){
@@ -93,7 +95,7 @@ export function createAtlasMenu({chooseLens,showEconomy,showExplorer,showDirecto
     tiles.onscroll=()=>catalogue.classList.toggle("at-end",tiles.scrollTop+tiles.clientHeight>=tiles.scrollHeight-1);
     tiles.innerHTML=groups.map(([title,glyph,rows])=>'<section><h3>'+icon(glyph,15)+title+'</h3><div class="lens-tiles">'+rows.map(([id])=>{
       const l=items.get(id),colors=l.ramp||municipalLenses[id].colors;
-      return '<button data-lens="'+id+'" class="lens-tile" aria-pressed="'+(active===id)+'" style="--ramp:linear-gradient(90deg,'+colors.join(',')+')"><span class="tile-icon">'+icon(l.icon,21)+'</span><span>'+l.name+'</span></button>';
+      return '<button data-lens="'+id+'" class="lens-tile" aria-pressed="'+(active===id)+'" style="--ramp:linear-gradient(90deg,'+colors.join(',')+')"><canvas aria-hidden="true" width="76" height="98"></canvas><span>'+l.name+'<small>'+hints[id]+'</small></span></button>';
     }).join('')+'</div></section>').join('');
   }
   function pick(event){
@@ -174,11 +176,12 @@ export function createAtlasMenu({chooseLens,showEconomy,showExplorer,showDirecto
       ['y-gold','€'+(gdp.value/1000).toFixed(1)+'B',gdp.year+' GDP of €'+(gdp.value/1000).toFixed(1)+' billion at current prices'+(gdp.flag?' (provisional)':'')+'. Open the Economy advisor.',showEconomy],
       ['w-park',String(data.parks.length),data.parks.length+' mapped national parks. Open Natural wonders.',()=>chooseLens('parks')]
     ];
+    const labels=['Residents · 2022','Employed · '+lastYear,'GDP · '+gdp.year,'National parks'];
     for(const [glyph,value,title,fn] of totals){
       const b=document.createElement('button');b.type='button';b.title=title;b.setAttribute('aria-label',title);
-      b.innerHTML=icon(glyph,18)+'<span>'+value+'</span>';action(b,fn);q('#national-totals').append(b);
+      b.innerHTML=icon(glyph,18)+'<span>'+value+'<small>'+labels.shift()+'</small></span>';action(b,fn);q('#national-totals').append(b);
     }
   }
   function makeRoomForDetail(){if(media.matches){keyWanted=false;manualKey=false;showPanel(key,false);}}
-  return {setLens,enable,makeRoomForDetail,showKey:()=>{keyWanted=true;closeMenus();},openCatalogue:()=>toggle(catalogue)};
+  return {closeMenus,refresh:drawCatalogue,setLens,enable,makeRoomForDetail,showKey:()=>{keyWanted=true;closeMenus();},openCatalogue:()=>toggle(catalogue)};
 }

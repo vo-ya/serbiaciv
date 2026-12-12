@@ -33,6 +33,7 @@
     <div class="advisor-links">
       <button id="header-economy"><span data-icon="y-gold"></span><span><strong>Economy</strong><small>National indicators and municipal pay</small></span></button>
       <button id="header-explorer"><span data-icon="l-density"></span><span><strong>Explorer</strong><small>Compare growth on the map</small></span></button>
+      <button id="display"><span data-icon="layers"></span><span><strong>Map display</strong><small>Layers, colour and full map</small></span></button>
       <button id="place-directory"><span data-icon="terrain"></span><span><strong>Place directory</strong><small>Cities, towns and points of interest</small></span></button>
     </div>
   </section>
@@ -43,6 +44,8 @@
 </header>
 <main>
   <canvas id="map" aria-label="Interactive hex map of Serbia. Use search or the place directory for keyboard access." tabindex="0"></canvas>
+  <div id="split-line" hidden></div><input id="divider" hidden type="range" min="0" max="100" value="50" aria-label="Comparison divider">
+  <button class="hud-button" id="restore-ui">Show controls</button>
   <div class="vignette"></div>
   <aside id="detail" class="detail" aria-label="Place details" hidden></aside>
   <section id="growth-explorer" aria-label="Municipal growth Explorer" hidden></section>
@@ -66,7 +69,9 @@
         <div id="route-key" hidden><span class="road-key">Road</span><span class="rail-key">Rail</span></div>
         <button id="territory-key" type="button" hidden>Disputed boundary · Kosovo</button>
       </div>
+      <div id="split-controls" hidden><label>Compare on the right<select id="other-lens"></select></label><div id="split-legend"></div></div>
     </section>
+    <button id="compact-key" class="floating-panel" hidden></button>
     <nav id="lens-dock" aria-label="Map lenses">
       <button id="key-button" class="hud-button" aria-expanded="false" aria-controls="map-key" title="Map key"><span data-icon="map"></span><span class="key-label">Key</span></button>
       <div id="quick-lenses"></div>
