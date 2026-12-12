@@ -2,6 +2,15 @@
 // uses the same wording. Keep dataset identifiers and brand names intact.
 export const messages = `
 Serbia|Srbija
+Offline atlas|Atlas van mreže
+Download atlas|Preuzmi atlas
+Remove download|Ukloni preuzete podatke
+Refresh download|Osveži preuzete podatke
+Available offline on this device.|Dostupno van mreže na ovom uređaju.
+Keep a local copy of the maps and data.|Sačuvaj karte i podatke na ovom uređaju.
+Download failed. Check storage and connection, then retry.|Preuzimanje nije uspelo. Proveri prostor i vezu pa pokušaj ponovo.
+Storage unavailable.|Skladište nije dostupno.
+Offline storage requires HTTPS or localhost.|Čuvanje van mreže zahteva HTTPS ili localhost.
 Serbia Civ home|Serbia Civ, početna strana
 National indicators|Pokazatelji za Srbiju
 Search places and industry|Pretraži mesta i industriju

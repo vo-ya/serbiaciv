@@ -1,3 +1,4 @@
+import {offlineControls} from './offline.js';
 import {municipalLenses} from './municipal-lenses.js?v=3f6f2e278e';
 import {drawProvinces} from './provinces.js?v=17b0d4f604';
 
@@ -21,7 +22,8 @@ export function palette(){
 export function displayPanel(openModal,refresh){
   openModal('<h2>Map display</h2><div class="map-options">'+Object.entries(labels).map(([id,label])=>
     '<label><input type="checkbox" data-option="'+id+'" '+(display[id]?'checked':'')+'>'+label+'</label>').join('')+
-    '</div><p>Zoom in to see minor routes and trees. The high contrast scale runs from light to dark. Grey means no data.</p><button class="hud-button" id="clean">Hide controls</button>');
+    '</div><p>Zoom in to see minor routes and trees. The high contrast scale runs from light to dark. Grey means no data.</p><button class="hud-button" id="clean">Hide controls</button><section id="offline"></section>');
+  offlineControls(document.querySelector('#offline'));
   document.querySelector('.map-options').onchange=e=>{
     display[e.target.dataset.option]=e.target.checked;
     try{localStorage.setItem(storage,JSON.stringify(display));}catch{}

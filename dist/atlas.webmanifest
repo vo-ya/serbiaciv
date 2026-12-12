@@ -1,0 +1,9 @@
+{
+  "name": "Serbia Civ",
+  "short_name": "Serbia Civ",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#172330",
+  "background_color": "#172330",
+  "icons": [{"src":"crest.svg","type":"image/svg+xml","sizes":"any"}]
+}
