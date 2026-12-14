@@ -1,6 +1,40 @@
 // One English message and its Serbian Latin translation per line. Cyrillic
 // uses the same wording. Keep dataset identifiers and brand names intact.
 export const messages = `
+Housing and infrastructure|Stanovanje i infrastruktura
+Dwellings|Stanovi
+Occupied|Nastanjeni
+Temporarily vacant|Privremeno nenastanjeni
+Abandoned|Napušteni
+Occasional use|Povremeno korišćeni
+Vacant homes|Prazni stanovi
+Temporarily unoccupied dwellings as a share of all dwellings.|Udeo privremeno nenastanjenih stanova u svim stanovima.
+Abandoned homes|Napušteni stanovi
+Abandoned dwellings as a share of all dwellings.|Udeo napuštenih stanova u svim stanovima.
+Occasional homes|Povremeno korišćeni stanovi
+Dwellings used for holidays, recreation or seasonal work.|Stanovi koji se koriste za odmor, rekreaciju ili sezonski rad.
+Living space|Stambena površina
+Total occupied dwelling floor area per census resident, including residents outside conventional dwellings.|Ukupna površina nastanjenih stanova po stanovniku, uključujući stanovnike van stanova.
+Occupied floor area|Površina nastanjenih stanova
+Census residents|Popisani stanovnici
+Built by 1945|Izgrađeno do 1945
+Residential buildings built through 1945 as a share of all buildings for housing. The census groups 1919–1945 together.|Udeo stambenih zgrada izgrađenih zaključno sa 1945. Popis objedinjuje period 1919–1945.
+Residential buildings|Stambene zgrade
+Public sewerage|Javna kanalizacija
+Occupied dwellings connected to public sewers. Septic tanks are excluded.|Nastanjeni stanovi povezani na javnu kanalizaciju. Septičke jame nisu uključene.
+Connected|Priključeni
+Regional internet access|Internet po regionima
+Households with internet access. Each area shows its region’s survey result.|Domaćinstva sa internetom. Svako područje prikazuje rezultat ankete za svoj region.
+Wood|Drvo
+Gas|Gas
+Fuel oil|Mazut
+Other fuels|Ostali energenti
+Electricity|Električna energija
+Leading heating fuel|Glavni energent
+fuel|energent
+Occupied homes outside district heating could report several fuels. Two areas lack complete census coverage.|Nastanjeni stanovi bez daljinskog grejanja mogli su da navedu više energenata. Za dve opštine popis nije potpun.
+Wood heating|Grejanje na drva
+Homes outside district heating|Stanovi bez daljinskog grejanja
 Lens topic|Tema slojeva
 All topics|Sve teme
 Demographics and ageing|Stanovništvo i starenje

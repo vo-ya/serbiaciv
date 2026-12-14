@@ -28,7 +28,7 @@ export const measures = {
   employmentGrowth:['Employment growth · 2022–2025', p=>growth(p.annual?.employed[0],p.annual?.employed[3]),percent],
   commuters:['Commuting workers · 2022', p=>p.commuting?.workers[0]],
   tourism:['Tourist nights · 2025', nights],
-  ...Object.fromEntries(Object.entries(indicators).map(([id,m])=>[id,[m.label+' · '+m.year,p=>p.metrics[id],m.format]]))
+  ...Object.fromEntries(Object.entries(indicators).filter(([,m])=>!m.categorical&&!m.regional).map(([id,m])=>[id,[m.label+' · '+m.year,p=>p.metrics[id],m.format]]))
 };
 
 export function ranking(places,key) {

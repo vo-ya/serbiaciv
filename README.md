@@ -41,6 +41,10 @@ Choose a topic in **Lenses**. Click a municipality for its inputs and sources. O
 
 **Village decline** counts the share of non-urban settlements with residents in 2002 that lost more than half their population by 2022. Sremski Karlovci has no eligible village.
 
+### Housing and infrastructure
+
+Separate [abandoned homes](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=abandoned) from temporarily vacant and occasional-use dwellings. Compare occupied floor area per resident, residential buildings built through 1945 and public sewer connections. The 2022 census combines 1919–1945, so a strict pre-1945 cutoff is unavailable. Heating shows the leading reported fuel and wood use outside district heating in 2011. Internet access is the 2025 survey figure for each of four regions.
+
 ## Compare maps through time
 
 Open **Lenses → Through time** and choose a metric. Drag the slider, select a year or press **Play**. Each lens keeps the same colour breaks between years. In the key of a municipal statistics lens, select **Compare on the right** and drag the divider. Both sides pan and zoom together. Choose **Single map** to finish.

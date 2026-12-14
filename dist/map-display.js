@@ -37,6 +37,7 @@ export function displayPanel(openModal,refresh){
   };
 }
 export function rankSuffix(rows,id,p){
+  if(municipalLenses[id]?.categorical || municipalLenses[id]?.regional)return '';
   const v=p.metrics[id];
   if(!Number.isFinite(v))return '';
   const valid=rows.filter(r=>Number.isFinite(r.metrics[id]));

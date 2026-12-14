@@ -31,11 +31,13 @@ def ratio(value, total, scale=100):
 def build():
     history = read('population-history')
     population = extract('demography')
+    housing = extract('housing')
     areas = {}
     index = history['migrationYears'].index(2025)
     for code, h in history['areas'].items():
         name = h['name'].removeprefix('Grad ')
         r = population.pop(name)
+        r.update(housing.pop(name))
         areas[code] = r
         assert r['old'] + r['adult'] + r['young'] == r['pop']
         assert 0 <= r['halved'] <= r['villages']
@@ -47,9 +49,24 @@ def build():
                  children=ratio(r['young'], r['pop']), workingAge=ratio(r['adult'], r['pop']),
                  seniors=ratio(r['old'], r['pop']), ageing=ratio(r['old'], r['young']),
                  villageLoss=ratio(r['halved'], r['villages']))
-    assert len(areas) == 145 and not population
+        r.update(censusPop=h['census'][2], vacancy=ratio(r['empty'], r['homes']),
+                 abandoned=ratio(r['abandonedCount'], r['homes']),
+                 seasonalHomes=ratio(r['seasonalCount'], r['homes']),
+                 sewerage=ratio(r['sewer'], r['occupied']),
+                 floorSpace=ratio(r['floor'], h['census'][2], 1),
+                 historicHousing=ratio(r['historic'], r['buildings']),
+                 woodHeat=ratio(r['wood'], r['heated']))
+        fuels = [r[k] for k in ['coal', 'wood', 'oil', 'gas', 'electric', 'otherFuel']]
+        if r['heated']:
+            assert fuels.count(max(fuels)) == 1 and max(fuels) <= r['heated']
+            r['heatingFuel'] = fuels.index(max(fuels))
+        else:
+            r['heatingFuel'] = None
+    assert len(areas) == 145 and not population and not housing
     for field, total in dict(pop=6549901, young=945512, adult=4105034, old=1499355,
-                             births=59483, deaths=95247, moves=0, villages=4535).items():
+                             births=59483, deaths=95247, moves=0, villages=4535,
+                             homes=3613352, empty=510258, abandonedCount=123584,
+                             floor=205904580, buildings=2261051, sewer=1660175).items():
         assert sum(row[field] for row in areas.values()) == total, field
     return areas
 
