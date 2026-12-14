@@ -70,6 +70,34 @@ Object.assign(indicators.heatingFuel,{categorical:true,bins:Object.values(fuels)
   format:n=>Object.values(fuels)[n]??'—'});
 homes('woodHeat','Wood heating',2011,'%',[40,60,75,90],heatNote,heatSource,{wood:'Wood',heated:'Homes outside district heating'});
 
+const earnings=['RZS · Pay','https://data.stat.gov.rs/Home/Result/2403040403?languageCode=en-US'];
+const localJobs=['RZS · 2022',rzs+'G2023/HtmlE/G20231025.html'];
+const yearbook=page=>['RZS · 2023',rzs+'G2024/PdfE/G202413051.pdf#page='+page];
+const economy=group('Work and living standards','g-prosperity');
+economy('realPay','Real pay growth','2022–2025','%',[18,20,22,24],
+  'Growth in monthly net pay by residence after national consumer price inflation. Local price levels can differ.',
+  [earnings,['Eurostat · HICP','https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_ainr/default/table?lang=en']],
+  {pay22:'Net pay · RSD · 2022',pay25:'Net pay · RSD · 2025',inflation:'Cumulative inflation · %'});
+economy('payGap','Pay convergence','2022–2025','pp',[-1,0,1,2],
+  'Change in local pay as a percentage of Serbia’s average net pay, in percentage points.',[earnings],
+  {relative22:'Share of national pay · % · 2022',relative25:'Share of national pay · % · 2025'},2,diverging);
+economy('affordability','Buying 50 m²',2024,'months',[60,80,100,120],
+  'Price of 50 m² at first-half urban new-build prices in months of local annual-average net pay. Only matched areas with at least three sales.',
+  [earnings,['RZS · 2024',rzs+'G2024/HtmlE/G20241256.html']],{price:'RSD/m²',pay24:'Net pay · RSD · 2024'});
+economy('firms','Business density','2026','per 1,000',[4,7,10,15],
+  'Active APR entities by registered seat in September 2026 per 1,000 residents in 2025. Excludes sole traders.',
+  [['APR · GENGE','https://genge.rs/privredna-mapa-srbije'],population],{businesses:'Active entities',pop:'Residents · 2025'});
+economy('budget','Budget revenue',2023,'RSD',[45000,55000,65000,80000],
+  'Annual local government receipts and revenue per resident.',[yearbook(171)],{},0);
+const mix={topJobs:'Top three industries',classified:'Classified jobs'};
+economy('diversity','Industry diversity',2022,'sectors',[4,6,8,10],
+  'Equivalent number of equally sized industries, calculated as one divided by the sum of squared job shares across 19 industries.',[localJobs],mix,2);
+economy('topThree','Top three industries',2022,'%',[45,50,55,65],
+  'Share of classified local jobs in the three largest sectors.',[localJobs],mix);
+economy('commuterShare','Commuter share',2022,'%',[30,40,50,60],
+  'Share of working residents regularly travelling to another settlement for work, including within their municipality.',
+  [census,['RZS · 2022','https://www.stat.gov.rs/en-US/vesti/20240719-dnevne-migracije']],{commuters22:'Commuting workers',workers22:'Working residents'});
+
 export async function loadIndicators(atlas) {
   try {
     const response=await fetch('data/indicators.json');

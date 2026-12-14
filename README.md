@@ -45,6 +45,10 @@ Choose a topic in **Lenses**. Click a municipality for its inputs and sources. O
 
 Separate [abandoned homes](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=abandoned) from temporarily vacant and occasional-use dwellings. Compare occupied floor area per resident, residential buildings built through 1945 and public sewer connections. The 2022 census combines 1919–1945, so a strict pre-1945 cutoff is unavailable. Heating shows the leading reported fuel and wood use outside district heating in 2011. Internet access is the 2025 survey figure for each of four regions.
 
+### Work and living standards
+
+[Real pay growth](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=realPay) removes national inflation from the change in net salaries. Nova Varoš gained 21.5% in real terms from 2022 to 2025. Pay convergence tracks the change in local pay relative to Serbia. **Buying 50 m²** covers 49 matching areas with published urban new-build prices. Other maps show local budget receipts, active businesses, industry diversity, the top three industries’ job share and the share of residents commuting to another settlement for work.
+
 ## Compare maps through time
 
 Open **Lenses → Through time** and choose a metric. Drag the slider, select a year or press **Play**. Each lens keeps the same colour breaks between years. In the key of a municipal statistics lens, select **Compare on the right** and drag the divider. Both sides pan and zoom together. Choose **Single map** to finish.

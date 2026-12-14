@@ -32,6 +32,15 @@ def build():
     history = read('population-history')
     population = extract('demography')
     housing = extract('housing')
+    economy = extract('economy')
+    pay = read('municipal-economy')
+    salaries = {p['id']: p['net'] for p in pay['areas']}
+    national = pay['national']['net']
+    workplaces = {p['id']: p for p in read('municipalities')}
+    employed = read('occupations')['areas']
+    commuting = read('commuting')['areas']
+    rates = read('economy-indicators')['series']['inflation']['records']
+    inflation = math.prod(1 + obs['value']/100 for obs in rates if 2022 < obs['year'] <= 2025)
     areas = {}
     index = history['migrationYears'].index(2025)
     for code, h in history['areas'].items():
@@ -62,6 +71,23 @@ def build():
             r['heatingFuel'] = fuels.index(max(fuels))
         else:
             r['heatingFuel'] = None
+        r.update(economy.pop(name))
+        wages = salaries[code]
+        jobs = workplaces[code]
+        counts = sorted([n for n in jobs['sectors'].values() if n is not None], reverse=True)
+        # Use the sum of sector counts for HHI. Published totals have rounding differences.
+        concentration = sum((n/sum(counts))**2 for n in counts)
+        r.update(pay22=wages[0], pay24=wages[2], pay25=wages[3],
+                 inflation=(inflation-1)*100, realPay=(wages[3]/wages[0]/inflation-1)*100,
+                 relative22=ratio(wages[0], national[0]), relative25=ratio(wages[3], national[3]),
+                 affordability=ratio(r['price'], wages[2], 50),
+                 firms=ratio(r['businesses'], r['pop'], 1000),
+                 commuters22=commuting[code]['workers'][0], workers22=employed[code]['total'],
+                 diversity=1/concentration, topJobs=sum(counts[:3]), classified=jobs['sectorEmployment'])
+        r.update(payGap=r['relative25']-r['relative22'],
+                 commuterShare=ratio(r['commuters22'], r['workers22']),
+                 topThree=ratio(r['topJobs'], r['classified']))
+    assert not economy and len(wages) == 4 and pay['years'] == [2022, 2023, 2024, 2025]
     assert len(areas) == 145 and not population and not housing
     for field, total in dict(pop=6549901, young=945512, adult=4105034, old=1499355,
                              births=59483, deaths=95247, moves=0, villages=4535,

@@ -1,6 +1,30 @@
 // One English message and its Serbian Latin translation per line. Cyrillic
 // uses the same wording. Keep dataset identifiers and brand names intact.
 export const messages = `
+Work and living standards|Rad i životni standard
+Real pay growth|Realni rast zarada
+Growth in monthly net pay by residence after national consumer price inflation. Local price levels can differ.|Rast mesečne neto zarade po prebivalištu nakon usklađivanja sa republičkom inflacijom. Lokalne cene se mogu razlikovati.
+Cumulative inflation|Ukupna inflacija
+Pay convergence|Promena relativne zarade
+Change in local pay as a percentage of Serbia’s average net pay, in percentage points.|Promena odnosa lokalne i prosečne neto zarade u Srbiji u procentnim poenima.
+Share of national pay|Udeo u republičkom proseku
+Buying 50 m²|Kupovina 50 m²
+months|meseci
+Price of 50 m² at first-half urban new-build prices in months of local annual-average net pay. Only matched areas with at least three sales.|Cena 50 m² u gradskoj novogradnji u prvom polugodištu izražena u prosečnim mesečnim neto zaradama te godine. Samo uporediva područja sa bar tri prodaje.
+Business density|Gustina privrednih subjekata
+Active APR entities by registered seat in September 2026 per 1,000 residents in 2025. Excludes sole traders.|Aktivni subjekti APR po sedištu u septembru 2026. na 1.000 stanovnika iz 2025. Preduzetnici nisu uključeni.
+Active entities|Aktivni subjekti
+Budget revenue|Prihodi budžeta
+Annual local government receipts and revenue per resident.|Godišnji primici i prihodi lokalne samouprave po stanovniku.
+Top three industries|Tri najveće delatnosti
+Classified jobs|Razvrstana radna mesta
+Industry diversity|Raznovrsnost privrede
+sectors|delatnosti
+Equivalent number of equally sized industries, calculated as one divided by the sum of squared job shares across 19 industries.|Ekvivalentan broj jednako velikih delatnosti. Računa se kao recipročna vrednost zbira kvadrata udela radnih mesta u 19 delatnosti.
+Share of classified local jobs in the three largest sectors.|Udeo razvrstanih radnih mesta u tri najveće delatnosti.
+Commuter share|Udeo dnevnih migranata
+Share of working residents regularly travelling to another settlement for work, including within their municipality.|Udeo zaposlenih koji redovno putuju na posao u drugo naselje, uključujući putovanja unutar opštine.
+Working residents|Zaposleni stanovnici
 Housing and infrastructure|Stanovanje i infrastruktura
 Dwellings|Stanovi
 Occupied|Nastanjeni

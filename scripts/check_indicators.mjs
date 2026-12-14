@@ -20,6 +20,12 @@ assert.equal(get('Tutin').fertility,2.2);
 assert.equal(get('Sremski Karlovci').villageLoss,null);
 assert.equal(provinces.filter(p=>p.metrics.populationBalance>0).length,5);
 assert.equal(provinces.filter(p=>p.metrics.ageing<100).length,5);
+assert.equal(get('Belgrade').budget,96820);
+assert.equal(get('Belgrade').price,307297);
+assert.equal(ranking(provinces,'affordability').length,49);
+assert.equal(provinces.filter(p=>p.metrics.commuterShare>50).length,34);
+assert.equal(get('Nova Varoš').realPay.toFixed(1),'21.5');
+assert.equal(get('Doljevac').topThree.toFixed(1),'84.0');
 assert.deepEqual(indicatorGroups.flatMap(g=>g[2].map(a=>a[0])),Object.keys(indicators));
 for(const [id,m] of Object.entries(indicators)){
   const valid=provinces.filter(p=>Number.isFinite(p.metrics[id]));
