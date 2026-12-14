@@ -98,6 +98,30 @@ economy('commuterShare','Commuter share',2022,'%',[30,40,50,60],
   'Share of working residents regularly travelling to another settlement for work, including within their municipality.',
   [census,['RZS · 2022','https://www.stat.gov.rs/en-US/vesti/20240719-dnevne-migracije']],{commuters22:'Commuting workers',workers22:'Working residents'});
 
+const society=group('Education and society','i-professional');
+society('graduates','University graduates',2022,'%',[5,8,12,18],
+  'Residents aged 15+ with higher education. The separate short-cycle category is excluded.',[census],{degree:'Higher education',over15:'Aged 15+'});
+society('literacy','Computer literacy',2022,'%',[25,35,45,55],
+  'Computer-literate residents aged 15+ as a share of that age group. Partial skills are excluded.',[census],{digital:'Computer literate',over15:'Aged 15+'});
+society('homeSize','Household size',2022,'people',[2.2,2.5,2.8,3.1],
+  'Average number of people per household.',[census],{households:'Households'},2);
+society('olderAlone','Older people living alone',2022,'%',[8,12,16,20],
+  'Share of all households consisting of one person aged 65 or older.',[census],{alone:'One resident aged 65+',households:'Households'});
+const events={married:'Marriages',divorced:'Divorces',pop23:'Residents · 2023'};
+society('marriages','Marriages',2023,'per 1,000',[3,4,5,6],'Marriages registered during the year per 1,000 residents.',[yearbook(116)],events);
+society('divorces','Divorces',2023,'per 1,000',[0.5,1,1.5,2],'Divorces during the year per 1,000 residents.',[yearbook(116)],events);
+society('schoolChange','School-age change','2022–2023','%',[-5,-2,0,2],
+  'Change in estimated residents aged 7–14, regardless of enrolment.',
+  [['RZS · 2022',rzs+'G2023/PdfE/G202313050.pdf#page=132'],yearbook(132)],{pupils22:'Aged 7–14 · 2022',pupils23:'Aged 7–14 · 2023'},1,diverging);
+society('physicians','Doctors',2023,'per 10,000',[10,15,25,40],
+  'Doctors in the public health network per 10,000 residents. Published municipal counts in South Bačka fall short of the district total.',
+  [yearbook(311)],{doctors:'Doctors',pop23:'Residents · 2023'});
+const beds={'Beogradski region':63.385,'Region Vojvodine':64.463,'Region Šumadije i Zapadne Srbije':51.734,'Region Južne i Istočne Srbije':63.966};
+society('hospitalBeds','Regional hospital beds',2024,'per 10,000',[52,58,63,64],
+  'Available hospital beds per 10,000 regional residents. Eurostat flags a different definition for Serbia.',
+  [['Eurostat','https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_bdsrg2/default/table?lang=en']],{},2);
+indicators.hospitalBeds.regional=true;
+
 export async function loadIndicators(atlas) {
   try {
     const response=await fetch('data/indicators.json');
@@ -107,6 +131,7 @@ export async function loadIndicators(atlas) {
     for(const p of atlas.provinces){
       p.indicators=data[p.id];
       p.indicators.internet=internet[regionOf[p.id]];
+      p.indicators.hospitalBeds=beds[regionOf[p.id]];
       for(const id of Object.keys(indicators))p.metrics[id]=p.indicators[id]??null;
     }
   } catch(error) {

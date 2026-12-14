@@ -49,6 +49,10 @@ Separate [abandoned homes](https://serbia-civ-atlas.resplendentcoin8.chatgpt.sit
 
 [Real pay growth](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=realPay) removes national inflation from the change in net salaries. Nova Varoš gained 21.5% in real terms from 2022 to 2025. Pay convergence tracks the change in local pay relative to Serbia. **Buying 50 m²** covers 49 matching areas with published urban new-build prices. Other maps show local budget receipts, active businesses, industry diversity, the top three industries’ job share and the share of residents commuting to another settlement for work.
 
+### Education and society
+
+Compare university education and computer literacy among residents aged 15+, household size and the share of households with one older person living alone. [School-age change](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=schoolChange) covers residents aged 7–14 in 2022 and 2023. Marriage, divorce and public network physician rates use 2023 population. Hospital beds use 2024 regional rates. The South Bačka municipal doctor counts sum to 338 fewer than the published district total.
+
 ## Compare maps through time
 
 Open **Lenses → Through time** and choose a metric. Drag the slider, select a year or press **Play**. Each lens keeps the same colour breaks between years. In the key of a municipal statistics lens, select **Compare on the right** and drag the divider. Both sides pan and zoom together. Choose **Single map** to finish.

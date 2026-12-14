@@ -1,6 +1,32 @@
 // One English message and its Serbian Latin translation per line. Cyrillic
 // uses the same wording. Keep dataset identifiers and brand names intact.
 export const messages = `
+Education and society|Obrazovanje i društvo
+University graduates|Visokoobrazovani
+Residents aged 15+ with higher education. The separate short-cycle category is excluded.|Udeo stanovnika sa visokim obrazovanjem među starima 15 i više godina. Više obrazovanje nije uključeno.
+Higher education|Visoko obrazovanje
+Aged 15+|Uzrast 15+
+Computer literacy|Kompjuterska pismenost
+Computer-literate residents aged 15+ as a share of that age group. Partial skills are excluded.|Udeo kompjuterski pismenih među starima 15 i više godina. Delimično poznavanje rada na računaru nije uključeno.
+Computer literate|Kompjuterski pismeni
+Household size|Veličina domaćinstva
+Average number of people per household.|Prosečan broj članova po domaćinstvu.
+Households|Domaćinstva
+Older people living alone|Stariji koji žive sami
+Share of all households consisting of one person aged 65 or older.|Udeo domaćinstava koja čini jedna osoba od 65 i više godina u svim domaćinstvima.
+One resident aged 65+|Jedan stanovnik od 65 i više godina
+Marriages|Zaključeni brakovi
+Divorces|Razvedeni brakovi
+Marriages registered during the year per 1,000 residents.|Broj zaključenih brakova tokom godine na 1.000 stanovnika.
+Divorces during the year per 1,000 residents.|Broj razvoda tokom godine na 1.000 stanovnika.
+School-age change|Promena broja dece školskog uzrasta
+Change in estimated residents aged 7–14, regardless of enrolment.|Promena procenjenog broja stanovnika od 7 do 14 godina bez obzira na upis u školu.
+Aged 7–14|Uzrast 7–14
+Doctors|Lekari
+per 10,000|na 10.000
+Doctors in the public health network per 10,000 residents. Published municipal counts in South Bačka fall short of the district total.|Lekari u javnoj zdravstvenoj mreži na 10.000 stanovnika. Zbir opštinskih podataka za Južnobačku oblast manji je od objavljenog ukupnog broja za oblast.
+Regional hospital beds|Bolničke postelje po regionima
+Available hospital beds per 10,000 regional residents. Eurostat flags a different definition for Serbia.|Raspoložive bolničke postelje na 10.000 stanovnika regiona. Eurostat beleži razliku u definiciji za Srbiju.
 Work and living standards|Rad i životni standard
 Real pay growth|Realni rast zarada
 Growth in monthly net pay by residence after national consumer price inflation. Local price levels can differ.|Rast mesečne neto zarade po prebivalištu nakon usklađivanja sa republičkom inflacijom. Lokalne cene se mogu razlikovati.

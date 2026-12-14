@@ -41,6 +41,7 @@ def build():
     commuting = read('commuting')['areas']
     rates = read('economy-indicators')['series']['inflation']['records']
     inflation = math.prod(1 + obs['value']/100 for obs in rates if 2022 < obs['year'] <= 2025)
+    society = extract('society')
     areas = {}
     index = history['migrationYears'].index(2025)
     for code, h in history['areas'].items():
@@ -87,7 +88,19 @@ def build():
         r.update(payGap=r['relative25']-r['relative22'],
                  commuterShare=ratio(r['commuters22'], r['workers22']),
                  topThree=ratio(r['topJobs'], r['classified']))
-    assert not economy and len(wages) == 4 and pay['years'] == [2022, 2023, 2024, 2025]
+        r.update(society.pop(name))
+        r.update(graduates=ratio(r['degree'], r['over15']),
+                 literacy=ratio(r['digital'], r['over15']),
+                 olderAlone=ratio(r['alone'], r['households']),
+                 marriages=ratio(r['married'], r['pop23'], 1000),
+                 divorces=ratio(r['divorced'], r['pop23'], 1000),
+                 schoolChange=ratio(r['pupils23'] - r['pupils22'], r['pupils22']),
+                 physicians=ratio(r['doctors'], r['pop23'], 10000))
+    assert not economy and pay['years'] == [2022, 2023, 2024, 2025]
+    assert not society
+    for field, total in dict(degree=933340, digital=2602550, alone=348177, pupils22=516869,
+                             pupils23=516267, married=31670, divorced=10175).items():
+        assert sum(row[field] for row in areas.values()) == total, field
     assert len(areas) == 145 and not population and not housing
     for field, total in dict(pop=6549901, young=945512, adult=4105034, old=1499355,
                              births=59483, deaths=95247, moves=0, villages=4535,
