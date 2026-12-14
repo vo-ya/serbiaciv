@@ -1,6 +1,48 @@
 // One English message and its Serbian Latin translation per line. Cyrillic
 // uses the same wording. Keep dataset identifiers and brand names intact.
 export const messages = `
+Coal|Ugalj
+RSD/m²|RSD/m²
+City indicators|Pokazatelji grada
+National ranks start with the highest value. Select a card to open its map.|Rangiranje počinje od najveće vrednosti. Izaberite karticu da otvorite kartu.
+Travel and access|Turizam i povezanost
+Grain production|Proizvodnja žita
+Wheat and maize harvest per census resident. Two incomplete 2011 census areas are excluded.|Rod pšenice i kukuruza po popisanom stanovniku. Izuzete su dve opštine sa nepotpunim popisom 2011.
+Wheat|Pšenica
+Maize|Kukuruz
+Industrial employment|Zaposlenost u industriji
+Manufacturing and mining as a share of local jobs classified by industry.|Udeo prerađivačke industrije i rudarstva u lokalnim radnim mestima razvrstanim po delatnosti.
+Mining and manufacturing|Rudarstvo i prerađivačka industrija
+Knowledge|Znanje
+Equal-weight average of the graduate share among people aged 15+ and the professional share among working residents. Atlas measure on a 0–100 scale.|Prosek udela visokoobrazovanih među stanovnicima od 15 i više godina i udela stručnjaka među zaposlenim stanovnicima. Pokazatelj atlasa na skali od 0 do 100.
+points|bodova
+Protected sites|Zaštićena dobra
+Register|Registar
+sites|dobara
+Distinct listed register numbers for monuments, archaeological sites, landmarks and historic areas of exceptional importance. Zero means no match in this list.|Broj različitih registarskih oznaka za spomenike, arheološka nalazišta, znamenita mesta i prostorne celine od izuzetnog značaja. Nula znači da na ovom spisku nema odgovarajućeg zapisa.
+Tourism intensity|Intenzitet turizma
+Annual registered guest nights per resident. Only places reporting all twelve months are compared.|Godišnji broj evidentiranih noćenja po stanovniku. Porede se samo mesta sa podacima za svih dvanaest meseci.
+Connectivity|Povezanost
+Mean straight-line distance from the seat to a motorway, rail line and major city. Lower means closer. Distances do not measure journey times.|Prosečna vazdušna udaljenost od sedišta do auto-puta, pruge i velikog grada. Manja vrednost znači veću blizinu. Udaljenosti ne mere vreme putovanja.
+Motorway|Auto-put
+Railway|Železnica
+Major city|Veliki grad
+Peak overnight guests|Najviše gostiju na noćenju
+per 100|na 100
+Highest monthly average number of registered guests per night per 100 residents. Requires all twelve months.|Najveći mesečni prosek prijavljenih gostiju po noći na 100 stanovnika. Potrebni su podaci za svih dvanaest meseci.
+Peak month|Najprometniji mesec
+Tourism seasonality|Sezonski turizam
+Share of yearly guest nights in the three busiest months, which may be nonconsecutive. Requires all twelve months.|Udeo tri najprometnija meseca u godišnjem broju noćenja. Meseci ne moraju biti uzastopni. Potrebni su podaci za svih dvanaest meseci.
+Straight-line distance from the seat to the nearest mapped motorway. Access ramps are excluded.|Vazdušna udaljenost od sedišta do najbližeg auto-puta na karti. Prilazne rampe su izuzete.
+Straight-line distance from the seat to a mapped rail line. Passenger service is not implied.|Vazdušna udaljenost od sedišta do pruge na karti. Pruga može biti i bez putničkog saobraćaja.
+Distance to the nearest seat of an administrative area with at least 100,000 residents in 2022.|Udaljenost do najbližeg sedišta grada ili opštine sa najmanje 100.000 stanovnika 2022.
+Food|Hrana
+Grain per resident|Žito po stanovniku
+Education and skills|Obrazovanje i veštine
+Culture|Kultura
+Nights per resident|Noćenja po stanovniku
+Mean distance|Prosečna udaljenost
+pp|p. p.
 Resources and environment|Resursi i životna sredina
 Share of classified municipal land and water with tree cover on the WorldCover overview grid, including trees outside forests.|Udeo površine opštine pod drvećem na preglednoj karti WorldCover. Uključeno je i drveće izvan šuma.
 Farmland per person|Zemljište po stanovniku

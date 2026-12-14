@@ -115,3 +115,12 @@
 .indicator-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:9px 0;font:inherit;color:inherit;cursor:pointer}
 .indicator-link b{text-align:right;font-variant-numeric:tabular-nums}
 .indicator-link:hover,.indicator-link:focus-visible{text-decoration:underline}
+.pr-indicators .pr-stat { gap: 3px; overflow-wrap: anywhere; }
+.pr-indicators .pr-emblem { display: flex; align-items: center; gap: 6px; color: var(--gold-bright); font-size: 13px; }
+.pr-indicators .pr-stat strong { font-size: 18px; }
+.pr-indicators [data-map=grain] svg { color: #b7d68a; }
+.pr-indicators [data-map=industrialShare] svg { color: #efa87d; }
+.pr-indicators [data-map=knowledge] svg { color: #87cce5; }
+.pr-indicators [data-map=monuments] svg { color: #d1aff6; }
+.pr-indicators [data-map=intensity] svg { color: #92d7c1; }
+#detail .indicator-rank { display: flex; margin-block: 6px; white-space: normal; }

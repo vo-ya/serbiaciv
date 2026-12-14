@@ -1,6 +1,6 @@
 {
-  "version": "25bbe4011027ab56",
-  "bytes": 14036626,
+  "version": "cf3f951ebaeae6df",
+  "bytes": 14460875,
   "files": [
     "app.js",
     "atlas-menu.css",
@@ -123,6 +123,7 @@
     "provinces.js",
     "readme.html",
     "screenshots/arilje-raspberries.jpg",
+    "screenshots/city-indicators.jpg",
     "screenshots/city-view.jpg",
     "screenshots/economy.jpg",
     "screenshots/growth-explorer.jpg",

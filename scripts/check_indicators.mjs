@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {indicators,indicatorGroups,loadIndicators,indicatorDetails,indicatorSummary} from '../dist/indicators.js';
+import {hasIcon} from '../dist/usaciv/icons.js';
+import {cityBadges,indicators,indicatorGroups,loadIndicators,indicatorDetails,indicatorSummary} from '../dist/indicators.js';
 import {metricLabel,metricColor} from '../dist/municipal-lenses.js';
 import {ranking} from '../dist/profile-data.js';
 
@@ -35,10 +36,24 @@ assert.equal(ranking(provinces,'generation').length,6);
 assert.equal(ranking(provinces,'renewables').length,28);
 assert.equal(ranking(provinces,'particles').length,145);
 assert(get('Sjenica').meanElevation>900);
+assert.equal(get('Bujanovac').grain,null);
+assert.equal(get('Belgrade').monuments,18);
+assert.equal(get('Čajetina').peakGuests.toFixed(2),'37.85');
+assert.equal(get('Bela Crkva').seasonality.toFixed(1),'80.0');
+assert.equal(ranking(provinces,'intensity').length,131);
+assert.equal(get('Novi Sad').hub,0);
+assert.equal(get('Prijepolje').access.toFixed(1),'45.2');
+assert.equal(get('Belgrade').motorway,11.078);
+assert.equal(provinces.filter(p=>p.metrics.hub===0).length,13);
+assert.equal(provinces.reduce((n,p)=>n+p.metrics.monuments,0),158);
+assert.equal(cityBadges.length,6);
+for(const [id,icon] of cityBadges)assert(indicators[id] && hasIcon(icon),id);
+const coverage={villageLoss:144,heatingFuel:143,woodHeat:143,affordability:49,physicians:144,
+  renewables:28,generation:6,grain:143,intensity:131,peakGuests:131,seasonality:131};
 assert.deepEqual(indicatorGroups.flatMap(g=>g[2].map(a=>a[0])),Object.keys(indicators));
 for(const [id,m] of Object.entries(indicators)){
   const valid=provinces.filter(p=>Number.isFinite(p.metrics[id]));
-  assert(valid.length>0 && valid.length<=145,id);
+  assert.equal(valid.length,coverage[id]??145,id);
   if(!m.categorical&&!m.regional)assert.equal(ranking(provinces,id).length,valid.length);
   assert(m.sources.length && m.note && m.unit && m.year,id);
   assert.equal(m.colors.length,m.thresholds.length+1,id);

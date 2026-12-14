@@ -1,6 +1,6 @@
 import {esc} from './usaciv/format.js';
 
-const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const labels = {total: 'All guests', domestic: 'Domestic guests', foreign: 'Foreign guests'};
 const number = value => Number.isFinite(value) ? value.toLocaleString('en-GB') : 'No data';
 

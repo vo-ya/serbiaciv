@@ -37,7 +37,7 @@ export function downloadView(map,title,source,model,metrics,{centre,split}={}){
       m.colors.forEach((color,j)=>{
         const dx=x+15+j*(step-30)/m.colors.length;
         ctx.fillStyle=color;ctx.fillRect(dx,162,(step-30)/m.colors.length,12);
-        ctx.fillStyle='#fff';ctx.fillText(m.bins[j],dx,201,(step-40)/m.colors.length);
+        ctx.fillStyle='#fff';ctx.fillText(translate(m.bins[j]),dx,201,(step-40)/m.colors.length);
       });
     }
   }

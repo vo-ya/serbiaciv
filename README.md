@@ -8,7 +8,7 @@ Explore Serbia through the terrain renderer and City View from Andrej Karpathy�
 
 ## Start exploring
 
-The atlas has themed lenses and 145 mapped administrative areas. The language menu beside the crest switches between English, Serbian Latin and Serbian Cyrillic. The browser remembers your choice. Some source descriptions retain their original wording.
+The atlas has 83 map lenses and 145 mapped administrative areas. The language menu beside the crest switches between English, Serbian Latin and Serbian Cyrillic. The browser remembers your choice. Some source descriptions retain their original wording.
 
 - **Find a place.** Press `/` and type `Niš`, `Nis` or `Ниш`. Enter opens the first match. The arrow keys move through grouped results. Try `Beograd` or `Београд` for Belgrade.
 - **Take a tour.** Open **Advisors → Discover Serbia**. Follow the Danube from Petrovaradin to Lepenski Vir, compare three places by occupation or industry, visit a random town or play the five-question geography quiz. The introductory tour can be skipped and replayed.
@@ -33,7 +33,7 @@ Open **Lenses** in the lower-right dock, or press **L**. The picker groups lense
 
 ## Municipal indicators
 
-Choose a topic in **Lenses**. Click a municipality for its inputs and sources. Open City View → Overview and expand a topic to jump from a value to its map. Use **Advisors → National rankings** or **Compare** to see how places differ. Ranks cover reporting areas only. Rebuild the [pinned municipal extracts](data/indicators/README.md) offline with `python3 scripts/build_indicators.py`.
+Find 58 indicators by topic in **Lenses**. Click a municipality for its inputs and sources. Open City View → Overview and expand a topic to jump from a value to its map. Use **Advisors → National rankings** or **Compare** to see how places differ. Ranks cover reporting areas only. Rebuild the [pinned municipal extracts](data/indicators/README.md) offline with `python3 scripts/build_indicators.py`.
 
 ### Demographics and ageing
 
@@ -56,6 +56,14 @@ Compare university education and computer literacy among residents aged 15+, hou
 ### Resources and environment
 
 Compare tree cover, farmland per resident, mean elevation and ruggedness with sunshine, rain, snow and fine particles. Climate and PM2.5 reflect model grid cells at municipal seats in 2025. [Renewable capacity](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=renewables) sums known ratings in 28 areas. The 2017 electricity map uses estimated generation at ten large stations in six areas. Missing plants and missing ratings stay outside the ranking.
+
+### City indicators and travel
+
+In **City View → Overview**, six illustrated cards show Food, Industry, Knowledge, Culture, Tourism and Connectivity. Select one to open the map, inspect its inputs and jump to **National rankings**. Rank 1 is the largest value. For [Connectivity](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=access), that means the greatest average distance to a motorway, railway and major city. The three individual maps use straight-line distances from the municipal seat.
+
+Food uses the 2011 wheat and maize harvest per resident. Industry measures the local job share in manufacturing and mining. Knowledge averages the shares of university graduates and working professionals. Culture counts listed heritage sites of exceptional importance. Tourism shows 2025 guest nights per resident. Across the 131 areas reporting all twelve months, compare the busiest month’s average nightly guests per 100 residents with the [share of nights in the three busiest months](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=seasonality).
+
+![Six illustrated indicators with national ranks for Prijepolje in City View](dist/screenshots/city-indicators.jpg)
 
 ## Compare maps through time
 

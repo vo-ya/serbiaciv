@@ -1,3 +1,4 @@
+import {months} from './tourism.js';
 import {regionOf} from './profile-regions.js';
 import {esc} from './usaciv/format.js';
 
@@ -151,6 +152,51 @@ environment('rain','Rainfall',2025,'mm',[500,575,650,725],
 environment('snow','Snowfall',2025,'cm',[3,5,10,25],
   'Annual sum of fresh snowfall modelled at the municipal seat by ERA5. Snow depth varies.',weather);
 
+const cityTopic='City indicators';
+const civ=group(cityTopic,'g-knowledge');
+const grainSource=['RZS · 2011',rzs+'G2012/pdfE/G20122008.pdf#page=172'];
+const protectedSites=['Cultural heritage','https://en.wikipedia.org/w/index.php?title=Immovable_Cultural_Heritage_of_Exceptional_Importance_(Serbia)&oldid=1388865428'];
+const tourismSource=[['RZS · 2025','https://data.stat.gov.rs/Home/Result/220205?languageCode=en-US'],['ePreduzetnik','https://epreduzetnik.rs/statistika-turizam/'],population];
+const transportSource=[['© OpenStreetMap contributors · ODbL','https://www.openstreetmap.org/copyright'],['Geofabrik','https://download.geofabrik.de/europe/serbia.html'],['Serbia Civ','data/municipal-seats.json']];
+const accessFields={motorway:'Motorway · km',railway:'Railway · km',hub:'Major city · km'};
+const nights={nights:'Tourist nights',pop:'Residents · 2025'};
+civ('grain','Grain production',2011,'kg',[100,500,1000,3000],
+  'Wheat and maize harvest per census resident. Two incomplete 2011 census areas are excluded.',
+  [grainSource,census],{wheatTonnes:'Wheat · t',maizeTonnes:'Maize · t',cropBase:'Census residents · 2011'},0);
+civ('industrialShare','Industrial employment',2022,'%',[15,25,35,45],
+  'Manufacturing and mining as a share of local jobs classified by industry.',
+  [localJobs],{industryJobs:'Mining and manufacturing',classified:'Classified jobs'});
+civ('knowledge','Knowledge',2022,'points',[6,9,12,16],
+  'Equal-weight average of the graduate share among people aged 15+ and the professional share among working residents. Atlas measure on a 0–100 scale.',
+  [census,['RZS census occupations','https://data.stat.gov.rs/Home/Result/3104020803?languageCode=en-US']],{graduates:'University graduates · %',professionalsShare:'Professionals · %'});
+civ('monuments','Protected sites','Register','sites',[1,2,4,8],
+  'Distinct listed register numbers for monuments, archaeological sites, landmarks and historic areas of exceptional importance. Zero means no match in this list.',[protectedSites],{},0);
+civ('intensity','Tourism intensity',2025,'nights',[0.25,0.5,1,5],
+  'Annual registered guest nights per resident. Only places reporting all twelve months are compared.',tourismSource,nights,2);
+civ('access','Connectivity',2026,'km',[5,10,20,30],
+  'Mean straight-line distance from the seat to a motorway, rail line and major city. Lower means closer. Distances do not measure journey times.',transportSource,accessFields);
+const travel=group('Travel and access','l-commute');
+travel('peakGuests','Peak overnight guests',2025,'per 100',[0.1,0.3,1,5],
+  'Highest monthly average number of registered guests per night per 100 residents. Requires all twelve months.',
+  tourismSource,{peakMonth:'Peak month',...nights},2);
+travel('seasonality','Tourism seasonality',2025,'%',[33,38,45,55],
+  'Share of yearly guest nights in the three busiest months, which may be nonconsecutive. Requires all twelve months.',tourismSource,nights);
+travel('motorway','Motorway',2026,'km',[1,5,15,30],
+  'Straight-line distance from the seat to the nearest mapped motorway. Access ramps are excluded.',transportSource,accessFields);
+travel('railway','Railway',2026,'km',[0.5,1,5,15],
+  'Straight-line distance from the seat to a mapped rail line. Passenger service is not implied.',transportSource,accessFields);
+travel('hub','Major city',2022,'km',[10,25,50,75],
+  'Distance to the nearest seat of an administrative area with at least 100,000 residents in 2022.',
+  [['RZS · 2022',rzs+'G2023/HtmlE/G20231179.html']],accessFields);
+export const cityBadges=[
+  ['grain','y-food','Food','Grain per resident'],
+  ['industrialShare','y-production','Industry','Share of jobs'],
+  ['knowledge','y-science','Knowledge','Education and skills'],
+  ['monuments','y-culture','Culture','Protected sites'],
+  ['intensity','i-accommodation','Tourism','Nights per resident'],
+  ['access','l-commute','Connectivity','Mean distance']
+];
+
 export async function loadIndicators(atlas) {
   try {
     const response=await fetch('data/indicators.json');
@@ -174,14 +220,14 @@ export function indicatorDetails(id,p) {
   if(!m)return '';
   const r=p.indicators||{};
   const rows=Object.entries(m.fields).map(([key,label])=>
-    '<tr><th scope="row">'+esc(label)+'</th><td>'+number(r[key],2)+'</td></tr>').join('');
+    '<tr><th scope="row">'+esc(label)+'</th><td>'+(key==='peakMonth' ? months[r[key]-1]??'—' : number(r[key],2))+'</td></tr>').join('');
   const links=m.sources.map(([title,url])=>'<a target="_blank" rel="noreferrer" href="'+esc(url)+'">'+esc(title)+'</a>').join(' · ');
   return (m.regional?'<b>'+esc(regionOf[p.id])+'</b>':'')+'<p>'+esc(m.note)+'</p>'+(rows?'<table class="growth-numbers"><tbody>'+rows+'</tbody></table>':'')+
     '<p class="source-links">'+links+'</p>';
 }
 
 export function indicatorSummary(p) {
-  return indicatorGroups.map(([title,,entries])=>'<details class="pr-notes"><summary>'+esc(title)+'</summary>'+
+  return indicatorGroups.filter(([title])=>title!==cityTopic).map(([title,,entries])=>'<details class="pr-notes"><summary>'+esc(title)+'</summary>'+
     entries.map(([id])=>{
       const m=indicators[id],value=p.metrics[id];
       return '<button class="indicator-link" data-map="'+id+'"><span>'+esc(m.label)+' · '+m.year+

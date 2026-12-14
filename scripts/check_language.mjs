@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {indicators,indicatorGroups,cityBadges} from '../dist/indicators.js';
 import {messages} from '../dist/serbian.js';
 import {hints} from '../dist/lens-preview.js';
 import {timelineLenses} from '../dist/timeline.js';
@@ -29,7 +30,10 @@ assert.equal(cy.translate('Explore 16 census settlements'),'Истражи по�
 assert.equal(cy.translate('WorldCover 2021'),'WorldCover 2021');
 cy.registerPlaces([{name:'Prijepolje'}]);
 assert.equal(cy.translate('Municipality · Prijepolje'),'Општина · Пријепоље');
-for(const source of [...Object.values(hints),...Object.values(timelineLenses).flatMap(m=>[m.label,m.note])]){
+assert.equal(cy.translate('−4.5 per 1,000 ↗'),'−4.5 на 1.000 ↗');
+assert.equal(la.translate('2.12 births per woman'),'2.12 rođenja po ženi');
+for(const source of [...indicatorGroups.map(([name])=>name),...cityBadges.flatMap(b=>b.slice(2)),
+  ...Object.values(indicators).flatMap(m=>[m.label,m.note]),...Object.values(hints),...Object.values(timelineLenses).flatMap(m=>[m.label,m.note])]){
   assert.equal(en.translate(source),source);
   assert.notEqual(cy.translate(source),source,source);
   assert.notEqual(la.translate(source),source,source);

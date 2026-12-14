@@ -23,7 +23,7 @@ import {naturalWonders,parkDetails} from './natural-wonders.js';
 
 import {mountGrowthExplorer} from './growth-explorer.js?v=abd6ff8cdf';
 import {growthKeys,setGrowthPeriod,loadEconomicGeography,growthDetail,workplaceDetails} from './economic-geography.js?v=baa9c5d8c3';
-let tourism;
+import * as tourism from './tourism.js';
 import {openEconomy} from './economy.js?v=d42f04976a';
 import {kosovoCities} from './kosovo-cities.js';
 import {loadLandCover} from './land-cover.js?v=acb2fc090c';
@@ -38,7 +38,7 @@ import {cityView,cityModel,citizenRow} from './city-view.js?v=cacb8f0253';
 let selectedLocation=null, overview;
 let growthExplorer=null,highlightedIds=null,highlightedId=null;
 let farmCategory='all',tourMonth=1,tourGroup='total',tourPending=null,tourError=false;
-const months=Array.from({length:12},(_,i)=>new Intl.DateTimeFormat('en-GB',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2025,i,1))));
+const {months}=tourism;
 let landCover, coverFocus=null, artWorld, cityFocus=null, atlasCamera=null, selectedRegion=null;
 import {loadLayers, provinceForName} from './provinces.js?v=17b0d4f604';
 import {makeGrid} from './vendor/hex.js';
@@ -58,7 +58,19 @@ let data,grid,W,H,dpr,cam={x:0,y:0,s:1},lens='terrain',selected=-1,markers=[],di
 const project=(lon,lat)=>[(lon-18)*79.9,(46.5-lat)*111.2];
 const screen=(x,y)=>[x*cam.s+cam.x,y*cam.s+cam.y];
 const relief=e=>e<200?'Lowland':e<650?'Hills':e<1200?'Highlands':'Mountains';
-function resize(){W=canvas.clientWidth;H=canvas.clientHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;if(lens==='city-detail' && cityDetail)frameLocal(selectedLocation);else if(cityFocus)frameCity(selected);else if(coverFocus)focusCover(coverFocus);else reset();}
+function resize(){
+  W=canvas.clientWidth;H=canvas.clientHeight;dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=W*dpr;canvas.height=H*dpr;
+  if(lens==='city-detail' && cityDetail)frameLocal(selectedLocation);
+  else if(cityFocus){
+    // Refit the atlas behind City View as well, so a card opens a map in the new viewport.
+    reset();
+    atlasCamera={...cam};
+    atlasMenu.makeRoomForDetail();
+    frameCity(selected);
+  }else if(coverFocus)focusCover(coverFocus);
+  else reset();
+}
 function reset(){
   if(!artWorld)return;
   const mobile=W<=600,b=artWorld.borders.bounds;
@@ -376,6 +388,13 @@ function showRegion(p){
     '<div class="metric-name">'+esc(metric.label)+'</div><strong class="municipal-value">'+esc(metricLabel(lens,p))+'</strong>'+
     ((lens==='tourism'?'<div id="tour-card-controls"></div><div id="tour-card-data">'+extra+'</div>':extra)||'<p>'+esc(metricDetail(lens,p))+'</p>'+sourceLink)+(city?'<button class="city-link">Open City View</button>':'')+municipalDetails(p));
   selectedRegion=p;
+  if(indicators[lens] && !metric.regional && !metric.categorical && Number.isFinite(p.metrics[lens])){
+    const button=document.createElement('button');
+    button.className='hud-button indicator-rank';
+    button.textContent='National rankings'+rankSuffix(data.provinces,lens,p);
+    button.onclick=()=>openRankings(data,{selectPlace,openModal},lens,p);
+    $('.municipal-value').after(button);
+  }
   if(other){
     const side=document.createElement('p');
     side.textContent=municipalLenses[other].label+' · '+lensPeriod(other)+' · '+metricLabel(other,p);
@@ -597,10 +616,7 @@ function closeGrowthExplorer(){
 
 function ensureTourism(){
   if(data.tourism || tourPending || tourError)return tourPending;
-  tourPending=import('./tourism.js?v=6072f66295').then(module=>{
-    tourism=module;
-    return tourism.loadTourism(data);
-  }).then(dataset=>{
+  tourPending=tourism.loadTourism(data).then(dataset=>{
     data.tourism=dataset;tourism.applyTourism(data,dataset,tourMonth,tourGroup);
     if(lens==='tourism'){setLens(lens);if(selectedRegion)showRegion(selectedRegion);}
     else if(other==='tourism'){updateComparison();if(selectedRegion)showRegion(selectedRegion);requestDraw();}
@@ -852,8 +868,11 @@ function shareView(){
   const model=cityFocus?.model;
   $('#download-card').hidden=!model;
   const metrics=[lens,other].filter(id=>municipalLenses[id]);
-  const title=metrics.length?metrics.map(id=>municipalLenses[id].label+' · '+lensPeriod(id)).join('  /  '):$('#legend-title').textContent;
-  $('#download-map').onclick=()=>downloadView(canvas,title,'Serbia Civ · RZS · Natural Earth · ESA WorldCover 2021 · Mapzen · See Almanac for layer credits',null,metrics.map(id=>municipalLenses[id]),{split});
+  const title=metrics.length?metrics.map(id=>[municipalLenses[id].label,indicators[id]?.unit,lensPeriod(id)].filter(Boolean).join(' · ')).join('  /  '):$('#legend-title').textContent;
+  const sources=metrics.flatMap(id=>indicators[id]?.sources.map(([name])=>name)??[]);
+  const credits=sources.length ? 'Serbia Civ · '+[...new Set(sources)].join(' · ')+' · See Almanac for layer credits'
+    : 'Serbia Civ · RZS · Natural Earth · ESA WorldCover 2021 · Mapzen · See Almanac for layer credits';
+  $('#download-map').onclick=()=>downloadView(canvas,title,credits,null,metrics.map(id=>municipalLenses[id]),{split});
   $('#download-card').onclick=()=>downloadView(canvas,model.place.name+' · '+model.region.name,'RZS · Administrative area · 2022 and 2025   |   ESA WorldCover 2021 · Natural Earth · Mapzen',model,[],{centre:screen(grid.cx(selected),grid.cy(selected))});
   return location.href.split('#')[0]+'#'+viewState();
 }

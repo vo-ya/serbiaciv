@@ -1,4 +1,6 @@
-import {indicatorSummary} from './indicators.js';
+import {loadTourism} from './tourism.js';
+import {svgIcon} from './usaciv/icons.js';
+import {cityBadges,indicators,indicatorSummary} from './indicators.js';
 import {toBelgrade,routeSource} from './commuter-routes.js';
 export {drawCommuters} from './commuter-routes.js';
 import {esc} from './usaciv/format.js';
@@ -23,6 +25,21 @@ function pulse(region,places,key,label) {
   return `<button class="pr-stat" data-ranking="${key}">
     <span>${label}</span><strong>${row.label}</strong>
     <small>#${row.rank} / ${rows.length} ↗</small></button>`;
+}
+
+function cityIndicators(region,places) {
+  const cards=cityBadges.map(([id,icon,title,subtitle])=>{
+    const metric=indicators[id],rows=ranking(places,id);
+    const row=rows.find(r=>r.place.id===region.id);
+    return `<button class="pr-stat" data-map="${id}" title="${esc(metric.note)}">
+      <span class="pr-emblem">${svgIcon(icon,{size:23})}<b>${title}</b></span>
+      <span>${subtitle}</span>
+      <strong>${row?.label??'—'}</strong>
+      <small>${metric.year} · ${row?'#'+row.rank+' / '+rows.length:'No data'} ↗</small>
+    </button>`;
+  });
+  return `<h3>City indicators</h3><small>National ranks start with the highest value. Select a card to open its map.</small>
+    <div class="pr-stats pr-indicators">${cards.join('')}</div>`;
 }
 
 function indicateSection(root) {
@@ -108,6 +125,7 @@ export function bindProfile(model,data,actions) {
     <div class="pr-actions"><button class="hud-button" id="profile-compare">Compare</button>
       <button class="hud-button" data-ranking="net">Rankings</button></div>
     ${observations(model,data.provinces)}
+    ${cityIndicators(p,data.provinces)}
     ${indicatorSummary(p)}
     <h3>Regional trend</h3>
     <div class="pr-actions"><button class="hud-button" data-trend="net">Net pay</button>
@@ -148,7 +166,6 @@ async function withTourism(data,container,draw) {
   status.textContent='Loading tourism records…';
   container.replaceChildren(status);
   try {
-    const {loadTourism}=await import('./tourism.js?v=6072f66295');
     await loadTourism(data);
   } catch {
     if(status.isConnected){

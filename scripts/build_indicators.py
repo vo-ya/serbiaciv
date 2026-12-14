@@ -43,6 +43,8 @@ def build():
     inflation = math.prod(1 + obs['value']/100 for obs in rates if 2022 < obs['year'] <= 2025)
     society = extract('society')
     environment = extract('environment')
+    places = extract('places')
+    tourism = read('tourism')['areas']
     areas = {}
     index = history['migrationYears'].index(2025)
     for code, h in history['areas'].items():
@@ -101,6 +103,27 @@ def build():
         r.update(farmland=ratio(r['farmHa'], r['pop23'], 1),
                  generation=ratio(r['outputGwh'], r['residents17'], 1000))
         assert 0 <= r['treeCover'] <= 100 and 0 <= r['rated'] <= r['plants']
+        r.update(places.pop(name))
+        r['cropBase'] = None if code in history['incomplete2011'] else h['census'][1]
+        r['grain'] = ratio(r['wheatTonnes'] + r['maizeTonnes'], r['cropBase'], 1000)
+        r['industryJobs'] = sum(jobs['sectors'][s] or 0 for s in ('B', 'C'))
+        r['industrialShare'] = ratio(r['industryJobs'], r['classified'])
+        r['professionalsShare'] = ratio(employed[code]['counts']['professionals'], r['workers22'])
+        r['knowledge'] = (r['graduates'] + r['professionalsShare']) / 2
+        r['access'] = (r['motorway'] + r['railway'] + r['hub']) / 3
+        nights = tourism.get(code, {}).get('total', [])
+        if len(nights) == 12 and None not in nights and sum(nights) > 0:
+            days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+            daily = [value / length for value, length in zip(nights, days)]
+            r.update(nights=sum(nights), peakMonth=daily.index(max(daily))+1,
+                     peakGuests=ratio(max(daily), r['pop']),
+                     seasonality=ratio(sum(sorted(nights)[-3:]), sum(nights)),
+                     intensity=ratio(sum(nights), r['pop'], 1))
+        else:
+            r.update(nights=None, peakMonth=None, peakGuests=None, seasonality=None, intensity=None)
+    assert not places
+    assert sum(r['wheatTonnes'] for r in areas.values()) == 2076237
+    assert sum(r['maizeTonnes'] for r in areas.values()) == 6479564
     assert not environment
     assert not economy and pay['years'] == [2022, 2023, 2024, 2025]
     assert not society
