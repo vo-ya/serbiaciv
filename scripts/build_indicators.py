@@ -42,6 +42,7 @@ def build():
     rates = read('economy-indicators')['series']['inflation']['records']
     inflation = math.prod(1 + obs['value']/100 for obs in rates if 2022 < obs['year'] <= 2025)
     society = extract('society')
+    environment = extract('environment')
     areas = {}
     index = history['migrationYears'].index(2025)
     for code, h in history['areas'].items():
@@ -96,6 +97,11 @@ def build():
                  divorces=ratio(r['divorced'], r['pop23'], 1000),
                  schoolChange=ratio(r['pupils23'] - r['pupils22'], r['pupils22']),
                  physicians=ratio(r['doctors'], r['pop23'], 10000))
+        r.update(environment.pop(name))
+        r.update(farmland=ratio(r['farmHa'], r['pop23'], 1),
+                 generation=ratio(r['outputGwh'], r['residents17'], 1000))
+        assert 0 <= r['treeCover'] <= 100 and 0 <= r['rated'] <= r['plants']
+    assert not environment
     assert not economy and pay['years'] == [2022, 2023, 2024, 2025]
     assert not society
     for field, total in dict(degree=933340, digital=2602550, alone=348177, pupils22=516869,

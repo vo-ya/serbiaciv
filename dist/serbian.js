@@ -1,6 +1,31 @@
 // One English message and its Serbian Latin translation per line. Cyrillic
 // uses the same wording. Keep dataset identifiers and brand names intact.
 export const messages = `
+Resources and environment|Resursi i životna sredina
+Share of classified municipal land and water with tree cover on the WorldCover overview grid, including trees outside forests.|Udeo površine opštine pod drvećem na preglednoj karti WorldCover. Uključeno je i drveće izvan šuma.
+Farmland per person|Zemljište po stanovniku
+Utilised agricultural land per resident.|Korišćeno poljoprivredno zemljište po stanovniku.
+Agricultural land|Poljoprivredno zemljište
+Renewable capacity|Obnovljivi izvori
+Known nameplate capacity of mapped hydro, solar and wind plants. Includes pumped storage. Coverage and operating status vary.|Poznata instalisana snaga hidroelektrana, solarnih elektrana i vetroelektrana na karti. Uključene su reverzibilne elektrane. Obuhvat i status rada variraju.
+Plants with capacity|Elektrane sa podatkom o snazi
+Mapped renewable plants|Prikazane elektrane na obnovljive izvore
+Electricity per person|Struja po stanovniku
+Estimated annual generation at ten listed power stations per local resident. Only six areas have records. Other areas remain unranked.|Procenjena godišnja proizvodnja deset evidentiranih elektrana po stanovniku. Samo šest područja ima podatke. Ostala nisu rangirana.
+Estimated output|Procenjena proizvodnja
+Mean elevation|Prosečna visina
+Area-weighted mean elevation over the mapped municipality using Terrarium zoom 9.|Prosečna nadmorska visina ponderisana površinom na osnovu podataka Terrarium na nivou 9.
+Terrain ruggedness|Razgibanost terena
+Mean absolute height difference between each elevation sample and its eight neighbours at about 220 m spacing.|Prosečna apsolutna razlika visine svake tačke i osam susednih tačaka u mreži razmaka oko 220 m.
+Fine particles|Sitne čestice
+Annual mean PM2.5 modelled at the municipal seat from hourly CAMS Europe data.|Godišnji prosek čestica PM2.5 prema satnim podacima modela CAMS za sedište opštine.
+Sunshine|Osunčanost
+hours|sati
+Annual sunshine duration modelled at the municipal seat by ERA5.|Godišnje trajanje sunčevog sjaja prema modelu ERA5 za sedište opštine.
+Rainfall|Kiša
+Annual rain modelled at the municipal seat by ERA5. Snow is separate.|Godišnja količina kiše prema modelu ERA5 za sedište opštine. Sneg je prikazan posebno.
+Snowfall|Sneg
+Annual sum of fresh snowfall modelled at the municipal seat by ERA5. Snow depth varies.|Ukupna godišnja količina novog snega prema modelu ERA5 za sedište opštine. Dubina snega varira.
 Education and society|Obrazovanje i društvo
 University graduates|Visokoobrazovani
 Residents aged 15+ with higher education. The separate short-cycle category is excluded.|Udeo stanovnika sa visokim obrazovanjem među starima 15 i više godina. Više obrazovanje nije uključeno.

@@ -122,6 +122,35 @@ society('hospitalBeds','Regional hospital beds',2024,'per 10,000',[52,58,63,64],
   [['Eurostat','https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_bdsrg2/default/table?lang=en']],{},2);
 indicators.hospitalBeds.regional=true;
 
+const environment=group('Resources and environment','l-forest');
+environment('treeCover','Tree cover',2021,'%',[10,30,50,75],
+  'Share of classified municipal land and water with tree cover on the WorldCover overview grid, including trees outside forests.',
+  [['ESA WorldCover','https://esa-worldcover.org/en/data-access']]);
+environment('farmland','Farmland per person',2023,'ha',[0.2,0.5,1,1.5],
+  'Utilised agricultural land per resident.',[yearbook(218)],{farmHa:'Agricultural land · ha',pop23:'Residents · 2023'},2);
+environment('renewables','Renewable capacity',2026,'MW',[1,10,50,100],
+  'Known nameplate capacity of mapped hydro, solar and wind plants. Includes pumped storage. Coverage and operating status vary.',
+  [['Serbia Civ · OSM','data/industry.json'],['EPS','https://www.eps.rs/eng/Poslovanje-EE/Pages/Hidroelektrane.aspx']],
+  {rated:'Plants with capacity',plants:'Mapped renewable plants'},2);
+environment('generation','Electricity per person',2017,'MWh',[10,30,60,100],
+  'Estimated annual generation at ten listed power stations per local resident. Only six areas have records. Other areas remain unranked.',
+  [['WRI','https://www.wri.org/research/global-database-power-plants'],yearbook(128)],{outputGwh:'Estimated output · GWh',residents17:'Residents · 2017'},2);
+const relief=[['Mapzen','https://registry.opendata.aws/terrain-tiles/']];
+environment('meanElevation','Mean elevation','Mapzen','m',[100,250,500,800],
+  'Area-weighted mean elevation over the mapped municipality using Terrarium zoom 9.',relief,{},0);
+environment('ruggedness','Terrain ruggedness','Mapzen','m',[1,10,20,30],
+  'Mean absolute height difference between each elevation sample and its eight neighbours at about 220 m spacing.',relief);
+environment('particles','Fine particles',2025,'µg/m³',[10,12,14,16],
+  'Annual mean PM2.5 modelled at the municipal seat from hourly CAMS Europe data.',
+  [['CAMS · Open-Meteo','https://open-meteo.com/en/docs/air-quality-api']],{},2);
+const weather=[['ERA5 · Open-Meteo','https://open-meteo.com/en/docs/historical-weather-api']];
+environment('sun','Sunshine',2025,'hours',[3340,3370,3400,3440],
+  'Annual sunshine duration modelled at the municipal seat by ERA5.',weather,{},0);
+environment('rain','Rainfall',2025,'mm',[500,575,650,725],
+  'Annual rain modelled at the municipal seat by ERA5. Snow is separate.',weather);
+environment('snow','Snowfall',2025,'cm',[3,5,10,25],
+  'Annual sum of fresh snowfall modelled at the municipal seat by ERA5. Snow depth varies.',weather);
+
 export async function loadIndicators(atlas) {
   try {
     const response=await fetch('data/indicators.json');

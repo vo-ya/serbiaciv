@@ -53,6 +53,10 @@ Separate [abandoned homes](https://serbia-civ-atlas.resplendentcoin8.chatgpt.sit
 
 Compare university education and computer literacy among residents aged 15+, household size and the share of households with one older person living alone. [School-age change](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=schoolChange) covers residents aged 7–14 in 2022 and 2023. Marriage, divorce and public network physician rates use 2023 population. Hospital beds use 2024 regional rates. The South Bačka municipal doctor counts sum to 338 fewer than the published district total.
 
+### Resources and environment
+
+Compare tree cover, farmland per resident, mean elevation and ruggedness with sunshine, rain, snow and fine particles. Climate and PM2.5 reflect model grid cells at municipal seats in 2025. [Renewable capacity](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=renewables) sums known ratings in 28 areas. The 2017 electricity map uses estimated generation at ten large stations in six areas. Missing plants and missing ratings stay outside the ranking.
+
 ## Compare maps through time
 
 Open **Lenses → Through time** and choose a metric. Drag the slider, select a year or press **Play**. Each lens keeps the same colour breaks between years. In the key of a municipal statistics lens, select **Compare on the right** and drag the divider. Both sides pan and zoom together. Choose **Single map** to finish.

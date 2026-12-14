@@ -30,6 +30,11 @@ assert.equal(get('Tutin').hospitalBeds,51.734);
 assert.equal(get('Sremski Karlovci').physicians,null);
 assert.equal(get('Belgrade').degree,391745);
 assert.equal(get('Užice').alone,4143);
+assert.equal(get('Kladovo').outputGwh,4737.75);
+assert.equal(ranking(provinces,'generation').length,6);
+assert.equal(ranking(provinces,'renewables').length,28);
+assert.equal(ranking(provinces,'particles').length,145);
+assert(get('Sjenica').meanElevation>900);
 assert.deepEqual(indicatorGroups.flatMap(g=>g[2].map(a=>a[0])),Object.keys(indicators));
 for(const [id,m] of Object.entries(indicators)){
   const valid=provinces.filter(p=>Number.isFinite(p.metrics[id]));
