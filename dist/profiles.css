@@ -112,3 +112,6 @@
   #detail .cv-tabs button { font-size: 11px; padding-inline: 2px; }
 }
 .pr-reported:first-child { border: 0; margin: 0; }
+.indicator-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:9px 0;font:inherit;color:inherit;cursor:pointer}
+.indicator-link b{text-align:right;font-variant-numeric:tabular-nums}
+.indicator-link:hover,.indicator-link:focus-visible{text-decoration:underline}

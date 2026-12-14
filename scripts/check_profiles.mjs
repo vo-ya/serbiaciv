@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {loadIndicators,indicators} from '../dist/indicators.js';
 import {ranking,measures,related,trends,growth} from '../dist/profile-data.js';
 import {regionOf,regions,neighbours} from '../dist/profile-regions.js';
 import {loadLayers} from '../dist/provinces.js';
@@ -12,6 +13,7 @@ const atlas=await (await fetch('data/atlas.json')).json();
 await loadLayers(atlas,(x,y)=>[x,y]);
 await loadEconomicGeography(atlas);
 await loadTourism(atlas);
+await loadIndicators(atlas);
 const areas=atlas.provinces;
 const census=await (await fetch('data/population-history.json')).json();
 assert.equal(areas.length,145);
@@ -33,7 +35,7 @@ assert.equal(growth(0,1),null);
 assert.equal(growth(1,null),null);
 for(const key of Object.keys(measures)){
   const rows=ranking(areas,key);
-  assert.ok(rows.length>100,key);
+  assert.ok(rows.length>(indicators[key]?0:100),key);
   assert.ok(rows.every((r,i)=>r.rank===1+rows.filter(q=>q.value>r.value).length && (!i||rows[i-1].value>=r.value)));
 }
 assert.equal(ranking(areas,'censusChange').length,145);

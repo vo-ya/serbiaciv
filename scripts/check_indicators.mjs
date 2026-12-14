@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {indicators,indicatorGroups,loadIndicators,indicatorDetails,indicatorSummary} from '../dist/indicators.js';
+import {metricLabel,metricColor} from '../dist/municipal-lenses.js';
+import {ranking} from '../dist/profile-data.js';
+
+const read=async path=>JSON.parse(await readFile(new URL('../dist/'+path,import.meta.url)));
+globalThis.fetch=async url=>Response.json(await read(url));
+const history=await read('data/population-history.json');
+const provinces=Object.entries(history.areas).map(([id,h])=>({id,name:h.name,metrics:{}}));
+await loadIndicators({provinces});
+assert.equal(provinces.length,145);
+const get=name=>provinces.find(p=>p.name.replace(/^Grad /,'')===name).indicators;
+assert.equal(get('Čajetina').balance,341);
+assert.equal(get('Tutin').moves,-475);
+assert.equal(get('Tutin').fertility,2.2);
+assert.equal(get('Sremski Karlovci').villageLoss,null);
+assert.equal(provinces.filter(p=>p.metrics.populationBalance>0).length,5);
+assert.equal(provinces.filter(p=>p.metrics.ageing<100).length,5);
+assert.deepEqual(indicatorGroups.flatMap(g=>g[2].map(a=>a[0])),Object.keys(indicators));
+for(const [id,m] of Object.entries(indicators)){
+  const ranked=ranking(provinces,id);
+  assert(ranked.length>0 && ranked.length<=145,id);
+  assert(m.sources.length && m.note && m.unit && m.year,id);
+  assert.equal(m.colors.length,m.thresholds.length+1,id);
+  assert(m.thresholds.every((v,i,a)=>!i||a[i-1]<v),id);
+  for(const p of provinces){
+    const v=p.metrics[id];
+    assert(v===null||Number.isFinite(v),id);
+    assert(metricColor(id,v));
+    assert.doesNotMatch(metricLabel(id,p)+indicatorDetails(id,p),/undefined|NaN|Infinity/);
+    for(const field of Object.keys(m.fields))assert(Object.hasOwn(p.indicators,field),field);
+  }
+}
+assert.match(indicatorSummary(provinces[0]),/data-map="ageing"/);
+console.log('Verified '+Object.keys(indicators).length+' municipal indicators.');

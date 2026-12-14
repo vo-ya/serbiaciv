@@ -1,3 +1,4 @@
+import {indicatorSummary} from './indicators.js';
 import {toBelgrade,routeSource} from './commuter-routes.js';
 export {drawCommuters} from './commuter-routes.js';
 import {esc} from './usaciv/format.js';
@@ -107,6 +108,7 @@ export function bindProfile(model,data,actions) {
     <div class="pr-actions"><button class="hud-button" id="profile-compare">Compare</button>
       <button class="hud-button" data-ranking="net">Rankings</button></div>
     ${observations(model,data.provinces)}
+    ${indicatorSummary(p)}
     <h3>Regional trend</h3>
     <div class="pr-actions"><button class="hud-button" data-trend="net">Net pay</button>
       <button class="hud-button" data-trend="employed">Employed residents</button></div>
@@ -128,6 +130,7 @@ export function bindProfile(model,data,actions) {
   root.onclick=event=>{
     const b=event.target.closest('button');
     if(!b)return;
+    if(b.dataset.map)actions.switchLens(b.dataset.map);
     if(b.dataset.trend)setTrend(b.dataset.trend);
     if(b.dataset.ranking)openRankings(data,actions,b.dataset.ranking,p);
     if(b.id==='profile-compare')comparePlaces(data,actions,p,similar[0]);

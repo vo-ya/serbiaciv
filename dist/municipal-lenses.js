@@ -1,3 +1,4 @@
+import {indicators} from './indicators.js';
 import {cityModel} from './city-view.js';
 
 const format = (n, digits=0) => n.toLocaleString('en-GB', {maximumFractionDigits: digits});
@@ -5,6 +6,7 @@ const noData = '#b9bdb5';
 const fraction = (count, total) => Number.isFinite(count) && total > 0 ? 100*count/total : null;
 
 export const municipalLenses = {
+  ...indicators,
   'salary-growth':{label:'Net salary growth',unit:'%',thresholds:[0,20,35,50],
     colors:['#f3ead1','#d6dfa9','#a8c49b','#729f83','#386b59'],bins:['Below 0%','0–<20%','20–<35%','35–<50%','50%+'],
     note:'Change in average net monthly pay by residence, in current dinars. Colour bands divide municipalities into approximately equal groups for the selected period.'},
@@ -76,6 +78,7 @@ export function metricColor(lens,value) {
 export function metricLabel(lens,p) {
   const n = p.metrics?.[lens];
   if (!Number.isFinite(n)) return 'Data unavailable';
+  if (indicators[lens])return indicators[lens].format(n);
   if (lens==='specialization') return n ? p.metrics.district.plaque+' · '+format(n,2)+'×' : 'Diversified economy';
   const unit=municipalLenses[lens].unit;
   if(lens.endsWith('-growth'))return (n>0?'+':'')+format(n,1)+'%';

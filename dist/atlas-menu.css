@@ -206,3 +206,7 @@ main:has(#detail:not([hidden])) .map-label{display:none}
 .local-map #detail .citizen-panel li b{margin-left:auto}
 .local-map #detail .local-actions{line-height:1.9}
 #detail .local-link{display:block;margin-top:5px}
+#lens-topic{margin:4px 11px;max-width:calc(100% - 22px);background:#182735;color:var(--hud-ink);border:1px solid #796d50;border-radius:4px;padding:6px;font:14px system-ui}
+#lens-groups section[hidden]{display:none}
+#lens-groups.filtered section:not([hidden]){grid-column:1/-1}
+.lens-tile span{overflow-wrap:anywhere;min-width:0}

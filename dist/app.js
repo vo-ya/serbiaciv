@@ -3,6 +3,7 @@ import {optionalLayer} from './loading.js';
 import {initLanguage,registerPlaces} from './language.js';
 import {discover} from './discover.js';
 import {setupTimeline,timelineState,timelineControls,timelineLenses,timelinePeriod,timelineDetails} from './timeline.js';
+import {indicatorDetails,indicators,loadIndicators} from './indicators.js';
 import {bindProfile,bindFlows,openRankings} from './profiles.js';
 import {navigate,startHistory,restoreCamera,saveCamera} from './navigation.js';
 import {downloadView} from './export.js';
@@ -323,7 +324,7 @@ if(p.kind==='city'||p.kind==='town'||p.kind==='settlement'){
     const layout=districtHexes(grid,data.cells,selected,model.districts,artWorld.cityByCell);
     showDetail(cityView(model));
     cityFocus={model,layout,activeDistrict:null};
-    bindProfile(model,data,{selectPlace,openModal});
+    bindProfile(model,data,{selectPlace,openModal,switchLens});
     cityFocus.resize=bindSheet($('#detail'),()=>frameCity(selected));
     frameCity(selected);
     $('.cover-link').onclick=()=>focusCover(p);
@@ -369,7 +370,7 @@ function showRegion(p){
     : lens==='density'?['RZS population estimate',p.populationSourceUrl]:['RZS registered employment',p.sourceUrl];
   const sourceLink=source[1] ? '<a class="source-link" target="_blank" rel="noreferrer" href="'+esc(source[1])+'">'+source[0]+'</a>' : '';
   const period=lensPeriod();
-  const extra=timelineDetails(lens,p)|| (growthKeys.includes(lens)?growthDetail(data,p):lens==='workplace'?workplaceDetails(data,p):
+  const extra=indicatorDetails(lens,p)||timelineDetails(lens,p)|| (growthKeys.includes(lens)?growthDetail(data,p):lens==='workplace'?workplaceDetails(data,p):
     lens==='tourism'?(data.tourism?tourism.tourismDetails(p,data.tourism,tourMonth,tourGroup):tourError?'<p>Tourism records could not be loaded.</p>':'<p>Loading tourism records…</p>'):'');
   showDetail('<div class="tag">Municipality · '+esc(period)+'</div><h2>'+esc(p.name)+'</h2>'+
     '<div class="metric-name">'+esc(metric.label)+'</div><strong class="municipal-value">'+esc(metricLabel(lens,p))+'</strong>'+
@@ -525,6 +526,7 @@ const mapNotes = {
   heritage:'UNESCO sites and selected cultural landmarks.', population:'Circle area represents the 2022 population of each city or municipality.'
 };
 function lensPeriod(metric=lens){
+  if(indicators[metric])return String(indicators[metric].year);
   if(timelinePeriod(metric))return timelinePeriod(metric);
   if(growthKeys.includes(metric))return data.growthPeriod.join('–');
   if(metric==='tourism')return [months[tourMonth-1],data.tourism?.year].filter(Boolean).join(' ');
@@ -920,7 +922,7 @@ $('#loading').classList.add('loading-progress');
 $('#loading').textContent='Matching statistics to places…';
 await loadEconomicGeography(data);
 await Promise.all([
-  setupTimeline(data,municipalLenses),
+  setupTimeline(data,municipalLenses),loadIndicators(data),
   initial.get('lens')==='farms'||initial.get('kind')==='farm'?ensureFarms():null,
   initial.get('lens')==='city-detail'||['local-unit','census-settlement'].includes(initial.get('kind'))?ensureLocal():null
 ]);

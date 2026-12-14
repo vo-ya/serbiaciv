@@ -1,6 +1,45 @@
 // One English message and its Serbian Latin translation per line. Cyrillic
 // uses the same wording. Keep dataset identifiers and brand names intact.
 export const messages = `
+Lens topic|Tema slojeva
+All topics|Sve teme
+Demographics and ageing|Stanovništvo i starenje
+Population balance|Promena broja stanovnika
+per 1,000|na 1.000
+Births minus deaths plus net internal migration per 1,000 residents. International moves are excluded.|Prirodni priraštaj i saldo unutrašnjih migracija na 1.000 stanovnika. Međunarodne migracije nisu uključene.
+Vital events|Vitalni događaji
+Live births|Živorođeni
+Deaths|Umrli
+Natural change|Prirodni priraštaj
+Net internal migration|Saldo unutrašnjih migracija
+Balance|Saldo
+Migration rate|Stopa migracija
+Net moves within Serbia per 1,000 residents.|Saldo unutrašnjih migracija na 1.000 stanovnika.
+Children|Deca
+Residents under 15 as a share of the population.|Udeo mlađih od 15 godina u stanovništvu.
+Working age|Radno sposobni uzrast
+Residents aged 15–64 as a share of the population.|Udeo stanovnika od 15 do 64 godine.
+Older residents|Starije stanovništvo
+Residents aged 65 and over as a share of the population.|Udeo stanovnika od 65 i više godina.
+Ageing|Starenje
+per 100 children|na 100 dece
+Residents aged 65 and over per 100 children under 15.|Broj stanovnika od 65 i više godina na 100 dece mlađe od 15 godina.
+Average age|Prosečna starost
+years|godina
+Mean age of the resident population.|Prosečna starost stanovništva.
+Total fertility|Ukupni fertilitet
+births per woman|rođenja po ženi
+Expected births per woman at current age-specific fertility rates.|Očekivani broj rođenja po ženi prema sadašnjim stopama fertiliteta po uzrastu.
+Life expectancy|Očekivano trajanje života
+Life expectancy at birth for boys.|Očekivano trajanje života dečaka pri rođenju.
+Life expectancy at birth for girls.|Očekivano trajanje života devojčica pri rođenju.
+Village decline|Opadanje broja stanovnika sela
+Share of non-urban settlements populated in 2002 that lost more than half their residents by 2022.|Udeo negradskih naselja sa stanovnicima 2002. koja su do 2022. izgubila više od polovine stanovništva.
+Eligible villages|Obuhvaćena sela
+Lost over half|Izgubila više od polovine
+Aged 0–14|Uzrast 0–14
+Aged 15–64|Uzrast 15–64
+Aged 65+|Uzrast 65+
 Serbia|Srbija
 Neighbouring cities and routes|Susedni gradovi i saobraćajnice
 Regional connections|Regionalne veze

@@ -1,6 +1,6 @@
 {
-  "version": "30023cbe1c775c53",
-  "bytes": 13713618,
+  "version": "06d87a0afb916367",
+  "bytes": 13786163,
   "files": [
     "app.js",
     "atlas-menu.css",
@@ -20,6 +20,7 @@
     "data/economy-indicators.json",
     "data/farm-resources.json",
     "data/heritage.json",
+    "data/indicators.json",
     "data/industry.json",
     "data/landcover-overview.png",
     "data/landcover-tiles/0-0.png",
@@ -94,6 +95,7 @@
     "farm-resources.js",
     "growth-explorer.js",
     "index.html",
+    "indicators.js",
     "kosovo-cities.js",
     "land-cover.js",
     "landmarks.js",

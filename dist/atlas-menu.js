@@ -1,3 +1,4 @@
+import {indicators,indicatorGroups} from './indicators.js';
 import {hints} from './lens-preview.js';
 import {svgIcon} from './usaciv/icons.js';
 import {municipalLenses} from './municipal-lenses.js?v=3f6f2e278e';
@@ -35,7 +36,8 @@ const groups=[
     ['heritage','Heritage','w-landmark',['#dec999','#b99458','#8f705c']],
     ['parks','Natural wonders','w-park',['#d7cf95','#7a9a68','#49695c']],
     ['tourism','Seasonal tourism','i-accommodation']
-  ]]
+  ]],
+  ...indicatorGroups
 ];
 const items=new Map(groups.flatMap(([, ,entries])=>entries.map(([id,name,icon,ramp])=>[id,{id,name,icon,ramp}])));
 const quickNames={density:'Density',farms:'Farms','salary-growth':'Net pay','employment-growth':'Employment',workplace:'Workplaces',tourism:'Tourism'};
@@ -53,6 +55,14 @@ export function createAtlasMenu({shareView,preview,chooseLens,showEconomy,showEx
   const catalogue=q('#lens-catalogue'),key=q('#map-key'),advisors=q('#advisors-panel'),share=q('#share-panel');
   const panels=new Map([[catalogue,q('#lenses-button')],[key,q('#key-button')],[advisors,q('#advisors-button')],[share,q('#share-button')]]);
   const quick=q('#quick-lenses'),tiles=q('#lens-groups');
+  const topic=q('#lens-topic');
+  for(const [name] of groups)topic.add(new Option(name,name));
+  function filterTopics(){
+    tiles.classList.toggle('filtered',Boolean(topic.value));
+    Array.from(tiles.children).forEach((section,i)=>section.hidden=!!topic.value && groups[i][0]!==topic.value);
+    tiles.scrollTop=0;
+  }
+  topic.onchange=filterTopics;
   let active='terrain',recent=recentLenses(),keyWanted=false,manualKey=false,ready=false;
   const iconHosts=document.querySelectorAll('[data-icon]');
   for(const host of iconHosts)host.innerHTML=icon(host.dataset.icon);
@@ -76,7 +86,7 @@ export function createAtlasMenu({shareView,preview,chooseLens,showEconomy,showEx
     q('#results').hidden=true;
     if(panel===key){keyWanted=true;manualKey=true;return;}
     if(panel===catalogue&&ready)preview(tiles);
-    if(panel===catalogue)(tiles.querySelector('[aria-pressed=true]')||tiles.querySelector('button'))?.focus({preventScroll:true});
+    if(panel===catalogue)(tiles.querySelector('section:not([hidden]) [aria-pressed=true]')||tiles.querySelector('section:not([hidden]) button'))?.focus({preventScroll:true});
     if(panel===advisors)q('#header-economy').focus({preventScroll:true});
     if(panel===share){
       q('#share-status').textContent='';q('#share-link').value=ready?shareView():location.href;
@@ -100,8 +110,9 @@ export function createAtlasMenu({shareView,preview,chooseLens,showEconomy,showEx
     tiles.onscroll=()=>catalogue.classList.toggle("at-end",tiles.scrollTop+tiles.clientHeight>=tiles.scrollHeight-1);
     tiles.innerHTML=groups.map(([title,glyph,rows])=>'<section><h3>'+icon(glyph,15)+title+'</h3><div class="lens-tiles">'+rows.map(([id])=>{
       const l=items.get(id),colors=l.ramp||municipalLenses[id].colors;
-      return '<button data-lens="'+id+'" class="lens-tile" aria-pressed="'+(active===id)+'" style="--ramp:linear-gradient(90deg,'+colors.join(',')+')"><canvas aria-hidden="true" width="76" height="98"></canvas><span>'+l.name+'<small>'+hints[id]+'</small></span></button>';
+      return '<button data-lens="'+id+'" class="lens-tile" aria-pressed="'+(active===id)+'" style="--ramp:linear-gradient(90deg,'+colors.join(',')+')"><canvas aria-hidden="true" width="76" height="98"></canvas><span>'+l.name+'<small>'+(hints[id]??(indicators[id].year+' · '+indicators[id].unit))+'</small></span></button>';
     }).join('')+'</div></section>').join('');
+    filterTopics();
   }
   function pick(event){
     const button=event.target.closest('button[data-lens]');
@@ -128,7 +139,7 @@ export function createAtlasMenu({shareView,preview,chooseLens,showEconomy,showEx
     const b=e.target.closest('[data-lens]');
     if(!b || !['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','Home','End'].includes(e.key))return;
     e.preventDefault();
-    const buttons=[...tiles.querySelectorAll('[data-lens]')],i=buttons.indexOf(b);
+    const buttons=[...tiles.querySelectorAll('section:not([hidden]) [data-lens]')],i=buttons.indexOf(b);
     const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(['ArrowUp','ArrowLeft'].includes(e.key)?-1:1)+buttons.length)%buttons.length;
     buttons[next].focus();
   };

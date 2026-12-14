@@ -1,3 +1,4 @@
+import {indicators} from './indicators.js';
 import {regions, regionOf, neighbours} from './profile-regions.js';
 
 export const areaName = p => p.name.replace(/^Grad /,'');
@@ -26,7 +27,8 @@ export const measures = {
   salaryGrowth:['Net pay growth · 2022–2025', p=>growth(p.annual?.net[0],p.annual?.net[3]),percent],
   employmentGrowth:['Employment growth · 2022–2025', p=>growth(p.annual?.employed[0],p.annual?.employed[3]),percent],
   commuters:['Commuting workers · 2022', p=>p.commuting?.workers[0]],
-  tourism:['Tourist nights · 2025', nights]
+  tourism:['Tourist nights · 2025', nights],
+  ...Object.fromEntries(Object.entries(indicators).map(([id,m])=>[id,[m.label+' · '+m.year,p=>p.metrics[id],m.format]]))
 };
 
 export function ranking(places,key) {

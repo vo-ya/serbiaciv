@@ -8,7 +8,7 @@ Explore Serbia through the terrain renderer and City View from Andrej Karpathy�
 
 ## Start exploring
 
-The atlas has 25 lenses and 145 mapped administrative areas. The language menu beside the crest switches between English, Serbian Latin and Serbian Cyrillic. The browser remembers your choice. Some source descriptions retain their original wording.
+The atlas has themed lenses and 145 mapped administrative areas. The language menu beside the crest switches between English, Serbian Latin and Serbian Cyrillic. The browser remembers your choice. Some source descriptions retain their original wording.
 
 - **Find a place.** Press `/` and type `Niš`, `Nis` or `Ниш`. Enter opens the first match. The arrow keys move through grouped results. Try `Beograd` or `Београд` for Belgrade.
 - **Take a tour.** Open **Advisors → Discover Serbia**. Follow the Danube from Petrovaradin to Lepenski Vir, compare three places by occupation or industry, visit a random town or play the five-question geography quiz. The introductory tour can be skipped and replayed.
@@ -27,9 +27,19 @@ Drag the map with one finger to pan. Spread two fingers to zoom in around the po
 
 ## Find a map lens
 
-Open **Lenses** in the lower-right dock, or press **L**. The picker groups all 25 lenses by subject. Each tile has a miniature map and a short description. Desktop keeps Terrain and the three most recent lenses in the dock. Phones show the active lens. **Key** shows the active legend and its controls. Search in the top bar, or open **Advisors** for Economy, Explorer and the place directory. Click the overview map to recenter. [Open the lens picker](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#menu=lenses)
+Open **Lenses** in the lower-right dock, or press **L**. The picker groups lenses by subject. Choose a topic to narrow the list. Each tile has a miniature map and a short description. Desktop keeps Terrain and the three most recent lenses in the dock. Phones show the active lens. **Key** shows the active legend and its controls. Search in the top bar, or open **Advisors** for Economy, Explorer and the place directory. Click the overview map to recenter. [Open the lens picker](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#menu=lenses)
 
 ![Serbia Civ’s grouped lens picker with terrain, people, economy, workforce, resources, and culture and travel](dist/screenshots/lens-picker.jpg)
+
+## Municipal indicators
+
+Choose a topic in **Lenses**. Click a municipality for its inputs and sources. Open City View → Overview and expand a topic to jump from a value to its map. Use **Advisors → National rankings** or **Compare** to see how places differ. Ranks cover reporting areas only. Rebuild the [pinned municipal extracts](data/indicators/README.md) offline with `python3 scripts/build_indicators.py`.
+
+### Demographics and ageing
+
+[Population balance](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=populationBalance) combines births, deaths and internal moves per 1,000 residents. In 2025 Čajetina had 154 births, 198 deaths and a net gain of 385 people moving within Serbia, a balance of +341. International migration is excluded. Compare the migration rate, three age shares, average age, residents aged 65+ per 100 children under 15, fertility and life expectancy by sex. [RZS 2025](https://publikacije.stat.gov.rs/G2026/HtmlE/G20261178.html)
+
+**Village decline** counts the share of non-urban settlements with residents in 2002 that lost more than half their population by 2022. Sremski Karlovci has no eligible village.
 
 ## Compare maps through time
 
@@ -124,7 +134,7 @@ Districts use a second measure, **registered jobs by workplace**. A sector quali
 
 ## Compare municipalities
 
-The atlas has 25 lenses for terrain, settlements, population, the economy, agricultural resources, tourism and heritage. Choose **Population density** and select a municipality to see its population, area and residents per km². The calculation uses RZS’s 2022 annual-average population and the area of the simplified 2017 municipal polygon. Densities are approximate. [Open the density map](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=density)
+The atlas has lenses for terrain, settlements, population, the economy, agricultural resources, tourism and heritage. Choose **Population density** and select a municipality to see its population, area and residents per km². The calculation uses RZS’s 2022 annual-average population and the area of the simplified 2017 municipal polygon. Densities are approximate. [Open the density map](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=density)
 
 ![Serbian municipalities coloured by residents per square kilometre, with the five density bands and no-data key](dist/screenshots/population-density.jpg)
 
