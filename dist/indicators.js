@@ -8,6 +8,7 @@ export const indicators = {};
 export const indicatorGroups = [];
 const sequential = ['#f4ecd1','#cddbb2','#8bbda5','#468c87','#21506a'];
 const diverging = ['#984c39','#cc8965','#f0d7b3','#91bec3','#256583'];
+const singular={sites:'site',nights:'night',points:'point'};
 const number = (v,digits=1) => Number.isFinite(v)
   ? v.toLocaleString('en-GB',{maximumFractionDigits:digits}) : '—';
 
@@ -16,7 +17,12 @@ function group(title,icon) {
   indicatorGroups.push([title,icon,entries]);
   return (id,label,year,unit,thresholds,note,sources,fields=[],digits=1,colors=sequential)=>{
     const bins=['<'+thresholds[0],...thresholds.slice(1).map((v,i)=>thresholds[i]+'–<'+v),thresholds.at(-1)+'+'];
-    const format=v=>Number.isFinite(v)?number(v,digits)+(unit==='%'?'%':' '+unit):'—';
+    const format=v=>{
+      if(!Number.isFinite(v))return '—';
+      const value=number(v,digits);
+      if(unit==='%')return value+'%';
+      return value+' '+(value==='1' ? singular[unit]??unit : unit);
+    };
     indicators[id]={label,year,unit,thresholds,note,sources,fields,format,colors,bins};
     entries.push([id,label,icon]);
   };
@@ -42,7 +48,7 @@ demo('age','Average age',2025,'years',[40,43,45,48],'Mean age of the resident po
 demo('fertility','Total fertility',2025,'births per woman',[1.2,1.5,1.8,2.1],'Expected births per woman at current age-specific fertility rates.',[vital],{births:'Live births'},2);
 const life={lifeM:'Men',lifeF:'Women'};
 demo('lifeM','Life expectancy · men',2025,'years',[71,73,75,77],'Life expectancy at birth for boys.',[population],life);
-demo('lifeF','Life expectancy · women',2025,'years',[76,78,80,82],'Life expectancy at birth for girls.',[population],life);
+demo('lifeF','Life expectancy · women',2025,'years',[76,77,78,80],'Life expectancy at birth for girls.',[population],life);
 demo('villageLoss','Village decline','2002–2022','%',[5,15,30,50],
   'Share of non-urban settlements populated in 2002 that lost more than half their residents by 2022.',
   [census],{halved:'Lost over half',villages:'Eligible villages'});
@@ -111,7 +117,7 @@ society('olderAlone','Older people living alone',2022,'%',[8,12,16,20],
 const events={married:'Marriages',divorced:'Divorces',pop23:'Residents · 2023'};
 society('marriages','Marriages',2023,'per 1,000',[3,4,5,6],'Marriages registered during the year per 1,000 residents.',[yearbook(116)],events);
 society('divorces','Divorces',2023,'per 1,000',[0.5,1,1.5,2],'Divorces during the year per 1,000 residents.',[yearbook(116)],events);
-society('schoolChange','School-age change','2022–2023','%',[-5,-2,0,2],
+society('schoolChange','School-age change','2022–2023','%',[-2,-1,0,1],
   'Change in estimated residents aged 7–14, regardless of enrolment.',
   [['RZS · 2022',rzs+'G2023/PdfE/G202313050.pdf#page=132'],yearbook(132)],{pupils22:'Aged 7–14 · 2022',pupils23:'Aged 7–14 · 2023'},1,diverging);
 society('physicians','Doctors',2023,'per 10,000',[10,15,25,40],
@@ -133,7 +139,7 @@ environment('renewables','Renewable capacity',2026,'MW',[1,10,50,100],
   'Known nameplate capacity of mapped hydro, solar and wind plants. Includes pumped storage. Coverage and operating status vary.',
   [['Serbia Civ · OSM','data/industry.json'],['EPS','https://www.eps.rs/eng/Poslovanje-EE/Pages/Hidroelektrane.aspx']],
   {rated:'Plants with capacity',plants:'Mapped renewable plants'},2);
-environment('generation','Electricity per person',2017,'MWh',[10,30,60,100],
+environment('generation','Electricity per person',2017,'MWh',[20,35,60,100],
   'Estimated annual generation at ten listed power stations per local resident. Only six areas have records. Other areas remain unranked.',
   [['WRI','https://www.wri.org/research/global-database-power-plants'],yearbook(128)],{outputGwh:'Estimated output · GWh',residents17:'Residents · 2017'},2);
 const relief=[['Mapzen','https://registry.opendata.aws/terrain-tiles/']];

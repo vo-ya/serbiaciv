@@ -1,6 +1,9 @@
 // One English message and its Serbian Latin translation per line. Cyrillic
 // uses the same wording. Keep dataset identifiers and brand names intact.
 export const messages = `
+site|dobro
+night|noćenje
+point|bod
 Coal|Ugalj
 RSD/m²|RSD/m²
 City indicators|Pokazatelji grada

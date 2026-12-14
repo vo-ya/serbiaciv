@@ -29,7 +29,7 @@ Drag the map with one finger to pan. Spread two fingers to zoom in around the po
 
 Open **Lenses** in the lower-right dock, or press **L**. The picker groups lenses by subject. Choose a topic to narrow the list. Each tile has a miniature map and a short description. Desktop keeps Terrain and the three most recent lenses in the dock. Phones show the active lens. **Key** shows the active legend and its controls. Search in the top bar, or open **Advisors** for Economy, Explorer and the place directory. Click the overview map to recenter. [Open the lens picker](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#menu=lenses)
 
-![Serbia Civ’s grouped lens picker with terrain, people, economy, workforce, resources, and culture and travel](dist/screenshots/lens-picker.jpg)
+![Demographics and ageing selected in the lens picker beside the population balance map](dist/screenshots/lens-picker.jpg)
 
 ## Municipal indicators
 
@@ -232,11 +232,13 @@ The baseline before this review is `3c90992`. Use `git log --reverse --oneline 3
 | #39–41 | Navigation, shared views and exports | `9912516`, `bbea38e`, `f2d1313` |
 | #42–46 | Loading, modular rendering, tests and offline use | `f5357c9`, `06abdf5`, `e7bc2da`, `f2d1313` |
 | Guide | Screenshots and instructions | `5660df1` |
+| Municipal statistics | Demographics, housing, living standards, education, resources and city indicators | `8136f2a`, `462c8d9`, `24e1bbb`, `ca8865a`, `009d1c2`, `008e12b` |
 
 Inspect a change with `git show --stat <commit>`. To undo a self-contained change while preserving history, use `git revert <commit>` on a clean branch. Some groups share integration commits. Review those diffs before reverting, work from newest to oldest and keep imported modules with their callers. After a change, regenerate the offline inventory and run both test suites.
 
 ## Data and credits
 
+- The [indicator source notes](data/indicators/README.md) document the input tables, calculations, reference periods and coverage. Run `python3 scripts/build_indicators.py` to rebuild the municipal snapshot from the bundled files, then `npm run offline` to refresh the offline inventory.
 - The municipal Economy comparison rebuilds offline from the pinned RZS releases with `python3 scripts/import_municipal_employment.py` and `python3 scripts/build_municipal_economy.py`. Employment includes people with unallocated residence in the national total. [Annual salary extracts](data/rzs-municipal-salaries.json) · [Employment extracts](data/rzs-municipal-employment-extract.csv)
 - The original RZS occupation workbook is pinned in [data](data/rzs-occupations-2022.xlsx). The [occupation importer](scripts/build_occupations.py) checks its SHA-256 digest, reads the Serbian worksheet and checks the non-overlapping local totals against every national category. The workplace series covers 19 industries and keeps the source’s missing-value flags.
 - To rebuild the terrain and statistical layers, run `npm run data` with Python 3, Pillow, curl and network access. Geographic downloads are cached under `.cache/`. Gazetteer, industrial and UNESCO records are distributed as prepared snapshots in [dist/data](dist/data/). The Eurostat importer reads pinned JSON-stat responses and preserves their observation flags.

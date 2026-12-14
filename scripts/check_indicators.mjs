@@ -42,6 +42,8 @@ assert.equal(get('Čajetina').peakGuests.toFixed(2),'37.85');
 assert.equal(get('Bela Crkva').seasonality.toFixed(1),'80.0');
 assert.equal(ranking(provinces,'intensity').length,131);
 assert.equal(get('Novi Sad').hub,0);
+assert.equal(indicators.monuments.format(1),'1 site');
+assert.equal(indicators.intensity.format(null),'—');
 assert.equal(get('Prijepolje').access.toFixed(1),'45.2');
 assert.equal(get('Belgrade').motorway,11.078);
 assert.equal(provinces.filter(p=>p.metrics.hub===0).length,13);
@@ -57,6 +59,10 @@ for(const [id,m] of Object.entries(indicators)){
   if(!m.categorical&&!m.regional)assert.equal(ranking(provinces,id).length,valid.length);
   assert(m.sources.length && m.note && m.unit && m.year,id);
   assert.equal(m.colors.length,m.thresholds.length+1,id);
+  if(!m.regional&&!m.categorical){
+    const used=new Set(valid.map(p=>metricColor(id,p.metrics[id])));
+    assert.equal(used.size,m.colors.length,id+' has an unused colour band');
+  }
   assert(m.thresholds.every((v,i,a)=>!i||a[i-1]<v),id);
   for(const p of provinces){
     const v=p.metrics[id];

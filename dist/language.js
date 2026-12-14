@@ -58,6 +58,7 @@ export function registerPlaces(places) {
 // These messages contain runtime values. Keep them separate from static labels
 // so a year, a town name or a measured value never needs a dictionary entry.
 const forms=[
+  [/^1 (site|night|point)$/, unit=>'1 '+part(unit)],
   [/^([+−-]?[\d.,]+) (per 1,000|per 10,000|per 100 children|per 100|years|births per woman|pp|months|sectors|hours|points|sites)$/, (n,unit)=>n+' '+part(unit)],
   [/^Correct! (.+)$/,name=>'Tačno! '+part(name)],
   [/^Manufacturing accounts for ([\d.]+)% of classified jobs here\. Rank (\d+) of (\d+) in 2022\.$/,(pct,rank,total)=>'Prerađivačka industrija čini '+pct+'% razvrstanih radnih mesta. Rang za 2022. je '+rank+'. od '+total+'.'],

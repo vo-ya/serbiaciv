@@ -66,7 +66,10 @@ body>main{height:calc(100dvh - var(--hud-height));min-height:0}
 #lens-area{position:absolute;z-index:7;right:10px;bottom:10px;max-width:calc(100% - 20px);display:flex;flex-direction:column;align-items:flex-end;gap:7px;pointer-events:none}
 #lens-area>*{pointer-events:auto}
 #lens-dock{display:flex;align-items:center;gap:4px;padding:5px;max-width:100%}
-#quick-lenses{display:flex;gap:3px;border-left:1px solid var(--hud-rule);padding-left:5px}
+#quick-lenses{display:flex;min-width:0;gap:3px;border-left:1px solid var(--hud-rule);padding-left:5px}
+#quick-lenses .quick-lens{min-width:0}
+#quick-lenses .quick-lens span{overflow:hidden;text-overflow:ellipsis}
+#quick-lenses .quick-lens svg{flex:none}
 #quick-lenses .hud-button{border-color:#8b7a503e;background:linear-gradient(#233140,#15212e);font:500 13px/1.3 system-ui,sans-serif}
 #quick-lenses .hud-button[aria-pressed=true]{border-color:#d1b575;background:linear-gradient(#584a2b,#392e1b);color:#f9e7b5}
 #quick-lenses .hud-button:hover{border-color:#d7b879}

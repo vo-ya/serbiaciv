@@ -86,7 +86,11 @@ export function createAtlasMenu({shareView,preview,chooseLens,showEconomy,showEx
     q('#results').hidden=true;
     if(panel===key){keyWanted=true;manualKey=true;return;}
     if(panel===catalogue&&ready)preview(tiles);
-    if(panel===catalogue)(tiles.querySelector('section:not([hidden]) [aria-pressed=true]')||tiles.querySelector('section:not([hidden]) button'))?.focus({preventScroll:true});
+    if(panel===catalogue){
+      const current=tiles.querySelector('section:not([hidden]) [aria-pressed=true]')||tiles.querySelector('section:not([hidden]) button');
+      current?.focus({preventScroll:true});
+      current?.scrollIntoView({block:'nearest'});
+    }
     if(panel===advisors)q('#header-economy').focus({preventScroll:true});
     if(panel===share){
       q('#share-status').textContent='';q('#share-link').value=ready?shareView():location.href;

@@ -52,6 +52,9 @@ body.clean>main{height:100dvh}
 #national-totals small{display:block;color:var(--hud-dim);font:10px system-ui}
 #national-totals button{text-align:left}
 #lens-catalogue{width:min(780px,calc(100vw - 20px))}
+@media(min-width:701px){
+  #lens-catalogue:has(.filtered){width:500px}
+}
 .lens-tile{min-height:70px;line-height:1.25}
 .lens-tile small{display:block;font-size:11px;color:var(--hud-dim);margin-top:3px}
 .lens-tile canvas{width:39px;flex:none}
