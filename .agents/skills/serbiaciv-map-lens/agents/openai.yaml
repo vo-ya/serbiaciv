@@ -1,0 +1,4 @@
+interface:
+  display_name: "Serbia Civ Map Lens"
+  short_description: "Wire up map views, controls and shared links"
+  default_prompt: "Use $serbiaciv-map-lens to implement the requested Serbia Civ map view and verify navigation on desktop and mobile."
