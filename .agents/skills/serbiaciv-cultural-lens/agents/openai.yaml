@@ -1,0 +1,4 @@
+interface:
+  display_name: "Serbia Civ Cultural Lens"
+  short_description: "Curate illustrated atlas collections and site records"
+  default_prompt: "Use $serbiaciv-cultural-lens to expand the specified collection with sourced, bilingual records and locally credited previews."
