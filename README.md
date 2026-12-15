@@ -1,6 +1,6 @@
 # Serbia Civ
 
-Explore Serbia through the terrain renderer and City View from Andrej Karpathy’s USA Civ. The atlas places 28 administrative cities and 117 municipal seats on an 8 km hex grid. Click a city or town to see what its residents do for work and which industries concentrate there.
+Serbia Civ is an interactive atlas of Serbia with 86 map lenses. Compare population, jobs and living standards across 145 cities and municipalities, or explore museum collections, Brutalist architecture and memorial parks.
 
 [Open the atlas](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/) · [Culture collections](#explore-art-architecture-and-memorials) · [Phone controls](#try-city-view-on-your-phone) · [Illustrated guide](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/readme.html) · [Run locally](#run-locally) · [Original USA Civ](https://karpathy.ai/usaciv/)
 
@@ -8,7 +8,9 @@ Explore Serbia through the terrain renderer and City View from Andrej Karpathy�
 
 ## Start exploring
 
-The atlas has 86 map lenses and 145 mapped administrative areas. The language menu beside the crest switches between English, Serbian Latin and Serbian Cyrillic. The browser remembers your choice. Some source descriptions retain their original wording.
+The atlas uses the terrain renderer and City View from Andrej Karpathy’s USA Civ to place 28 administrative cities and 117 municipal seats on an 8 km hex grid. Click a city or town to see what its residents do for work and which industries concentrate there.
+
+The language menu beside the crest switches between English, Serbian Latin and Serbian Cyrillic. The browser remembers your choice. Some source descriptions retain their original wording.
 
 - **Find a place.** Press `/` and type `Niš`, `Nis` or `Ниш`. Enter opens the first match. The arrow keys move through grouped results. Try `Beograd` or `Београд` for Belgrade.
 - **Take a tour.** Open **Advisors → Discover Serbia**. Follow the Danube from Petrovaradin to Lepenski Vir, compare three places by occupation or industry, visit a random town or play the five-question geography quiz. The introductory tour can be skipped and replayed.
