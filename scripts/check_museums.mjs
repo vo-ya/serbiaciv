@@ -59,7 +59,7 @@ for(const lens of ['brutalism','memorials']){
   const catalogue=collection(records,seats,lens);
   assert.equal(catalogue.index.size,records.length);
   assert.equal(catalogue.groups(catalogue.works,false).length,records.length);
-  assert(records.length>=(lens==='memorials'?38:16));
+  assert(records.length>=(lens==='memorials'?38:43));
   for(const w of records){
     assert(w.sr&&w.title&&w.note&&w.noteSr&&w.credit&&w.type&&w.city);
     assert.match(w.license,/^(Public domain|CC0|CC BY(-SA)? [234]\.0( rs)?)$/);
@@ -80,7 +80,11 @@ for(const lens of ['brutalism','memorials']){
     assert.deepEqual(catalogue.select({artist:'Jovan Soldatović'}).map(w=>w.city).sort(),['Novi Sad','Šid','Žabalj']);
     assert.equal(catalogue.groups(catalogue.works,true).length,29);
   }
-  else assert.equal(catalogue.select({style:'Brutalism'}).length,13);
+  else {
+    assert.equal(catalogue.select({style:'Brutalism'}).length,27);
+    assert.equal(catalogue.select({style:'Related modernism'}).length,16);
+    assert.equal(catalogue.groups(catalogue.works,true).length,12);
+  }
   console.log('Checked '+records.length+' '+lens+' locations, references, metadata and local images.');
 }
 assert.equal(photos.size,0);

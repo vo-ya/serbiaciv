@@ -223,6 +223,7 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens,locate}){
 
   function viewSite(w,pos){
     const note=named({title:w.note,sr:w.noteSr});
+    const approximate=w.locationSource==='seat';
     const mapUrl='https://www.openstreetmap.org/?mlat='+w.lat+'&mlon='+w.lon+'#map=17/'+w.lat+'/'+w.lon;
     const nav=rows.length>1?`<div class="art-pager">
       <button data-action="prev" aria-label="Previous place">←</button>${pos+1} / ${rows.length}
@@ -236,7 +237,8 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens,locate}){
         <div class="art-holder">
         ${w.artist?`<small><span>${architecture?'Architecture':'Design'}</span> · ${literal(w.artist)}</small>`:''}
         <p>${literal(note)}</p>
-        <div class="art-links">${link(w.url,architecture?'Building reference':'Memorial history')}${link(mapUrl,'OpenStreetMap')}</div></div>
+        <div class="art-links">${link(w.url,architecture?'Building reference':'Memorial history')}${approximate?'':link(mapUrl,'OpenStreetMap')}</div>
+        ${approximate?'<p>Approximate location at the town centre.</p>':''}</div>
         <div class="art-actions"><button data-action="save" aria-pressed="${saved.has(w.id)}">${saveLabel()}</button>
         ${model.authors(w).map(name=>`<button data-action="artist" data-author="${esc(name)}"><span>Map this designer</span>${name===w.artist?'':' · '+literal(name)}</button>`).join('')}
         <button class="art-primary" data-action="locate">Locate on map</button></div>
