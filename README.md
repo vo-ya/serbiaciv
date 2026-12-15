@@ -2,7 +2,7 @@
 
 Serbia Civ is an interactive atlas of Serbia with 86 map lenses. Compare population, jobs and living standards across 145 cities and municipalities, or explore museum collections, Brutalist architecture and memorial parks.
 
-[Open the atlas](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/) · [Culture collections](#explore-art-architecture-and-memorials) · [Phone controls](#try-city-view-on-your-phone) · [Illustrated guide](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/readme.html) · [Run locally](#run-locally) · [Original USA Civ](https://karpathy.ai/usaciv/)
+[Open the atlas](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/) · [Culture collections](#explore-art-architecture-and-memorials) · [Phone controls](#try-city-view-on-your-phone) · [Illustrated guide](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/readme.html) · [Run locally](#run-locally) · [Codex skills](#codex-skills) · [Original USA Civ](https://karpathy.ai/usaciv/)
 
 ![Terrain map of Serbia with city banners, rivers and the lens selector](dist/screenshots/terrain.jpg)
 
@@ -268,6 +268,40 @@ The baseline before this review is `3c90992`. Use `git log --reverse --oneline 3
 | Municipal statistics | Demographics, housing, living standards, education, resources and city indicators | `8136f2a`, `462c8d9`, `24e1bbb`, `ca8865a`, `009d1c2`, `008e12b` |
 
 Inspect a change with `git show --stat <commit>`. To undo a self-contained change while preserving history, use `git revert <commit>` on a clean branch. Some groups share integration commits. Review those diffs before reverting, work from newest to oldest and keep imported modules with their callers. After a change, regenerate the offline inventory and run both test suites.
+
+## Codex skills
+
+Open this repository in Codex and use one of the prompts below. Each skill links to its workflow in [`.agents/skills/`](.agents/skills/). [AGENTS.md](AGENTS.md) covers shared conventions, tests and release checks.
+
+| Skill | Example prompt |
+| --- | --- |
+| [Cultural lens](.agents/skills/serbiaciv-cultural-lens/SKILL.md) | Use `$serbiaciv-cultural-lens` to expand the Negotin collection with verified artworks, bilingual labels and credited photographs. |
+| [Statistical lens](.agents/skills/serbiaciv-statistical-lens/SKILL.md) | Use `$serbiaciv-statistical-lens` to map the number of residents aged 65+ per 100 working-age residents using the existing age groups. |
+| [Map lens](.agents/skills/serbiaciv-map-lens/SKILL.md) | Use `$serbiaciv-map-lens` to add a filter to the memorial map and preserve it in shared links. |
+| [Data audit](.agents/skills/serbiaciv-data-audit/SKILL.md) | Use `$serbiaciv-data-audit` to identify gaps in museum coverage in southern Serbia and flag possible duplicates for review. |
+| [Release](.agents/skills/serbiaciv-release/SKILL.md) | Use `$serbiaciv-release` to check the guides, browser flows and offline download before publication. |
+
+For a new illustrated map, combine the cultural lens skill for research and records with the map lens skill for markers and controls. When requesting a release, specify whether to push to GitHub, republish the atlas on Sites, or both.
+
+### Run the skill scripts
+
+These examples run from the repository root with Node.js 20 or later and leave the checkout unchanged.
+
+```sh
+# List museum coverage gaps and possible duplicate records
+node .agents/skills/serbiaciv-data-audit/scripts/coverage.mjs museums
+
+# Check missing observations and zeroes for the village decline indicator
+node .agents/skills/serbiaciv-data-audit/scripts/coverage.mjs villageLoss
+
+# Check gallery links and screenshots in both guides
+node .agents/skills/serbiaciv-release/scripts/check-guide.mjs
+
+# Preview which museum images need conversion
+node .agents/skills/serbiaciv-cultural-lens/scripts/prepare-previews.mjs museums /path/to/thumbnails
+```
+
+For image conversion, replace `/path/to/thumbnails` with a folder of reviewed JPEG or PNG files named by Wikimedia Commons file page ID. Add the catalogue records and credits first. After checking the plan, append `--write` to create the missing WebP previews with `cwebp`. Existing previews are skipped.
 
 ## Data and credits
 
