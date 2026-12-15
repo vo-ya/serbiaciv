@@ -1,0 +1,4 @@
+interface:
+  display_name: "Serbia Civ Statistical Lens"
+  short_description: "Build sourced indicators and municipal comparisons"
+  default_prompt: "Use $serbiaciv-statistical-lens to add the requested indicator to Serbia Civ and check its geography, units, dates and coverage."
