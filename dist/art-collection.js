@@ -1,7 +1,7 @@
 import {regionOf} from './profile-regions.js';
 
 export const types={P:'Painting',S:'Sculpture and relief',I:'Icon',T:'Textiles',J:'Decorative arts',
-  D:'Drawings and prints',C:'Ceramics',F:'Fresco',M:'Mosaic',A:'Photograph'};
+  D:'Drawings and prints',C:'Ceramics',F:'Fresco',M:'Mosaic',A:'Photograph',B:'Architecture and models'};
 export const periods={early:'Prehistory',ancient:'Antiquity',medieval:'Middle Ages',modern:'1500–1799',
   nineteenth:'1800–1899',recent:'1900 onwards',unknown:'Undated'};
 const centuries='I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI'.split(' ');
@@ -32,7 +32,8 @@ export function collection(source,seats,lens='museums'){
   const records=sites?source:source.works;
   const locations=sites?source:source.venues;
   const venues=new Map(locations.map(v=>{
-    const region=regionOf[seats.find(p=>p.name===(v.city==='Sopot'?'Belgrade':v.city))?.region?.id];
+    const area=v.area||(v.city==='Sopot'?'Belgrade':v.city);
+    const region=regionOf[seats.find(p=>p.name===area)?.region?.id];
     return [v.id,{...v,order:0,lens,kind:sites?lens:'museum',name:v.name||v.title,region}];
   }));
   const index=new Map();

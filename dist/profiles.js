@@ -149,8 +149,8 @@ export function bindProfile(model,data,actions) {
   root.onclick=event=>{
     const b=event.target.closest('button');
     if(!b)return;
-    const gallery=b.closest('[data-collection]')?.dataset.collection;
-    if(gallery){data.galleries[gallery].fromCity(model.place.name,b.dataset.art);return;}
+    const gallery=b.closest('[data-collection]')?.dataset;
+    if(gallery){data.galleries[gallery.collection].fromCity(gallery.town,b.dataset.art);return;}
     if(b.dataset.map)actions.switchLens(b.dataset.map);
     if(b.dataset.trend)setTrend(b.dataset.trend);
     if(b.dataset.ranking)openRankings(data,actions,b.dataset.ranking,p);

@@ -1,6 +1,10 @@
 // One English message and its Serbian Latin translation per line. Cyrillic
 // uses the same wording. Keep dataset identifiers and brand names intact.
 export const messages = `
+Architecture and models|Arhitektura i makete
+The museum places copies of monumental sculptures where they were found. Original finds are also held in Belgrade.|Muzej izlaže kopije monumentalnih skulptura na mestima gde su pronađene. Originalni nalazi čuvaju se i u Beogradu.
+Photographed on site. Displays may include reproductions or reconstructions.|Fotografisano na lokalitetu. Postavke mogu sadržati kopije ili rekonstrukcije.
+Venue on Wikipedia|O ustanovi na Vikipediji
 Brutalist Architecture|Brutalistička arhitektura
 Memorial Parks|Spomen-parkovi
 Concrete buildings|Betonska zdanja

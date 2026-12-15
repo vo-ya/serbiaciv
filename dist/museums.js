@@ -28,8 +28,12 @@ function figure(w,quiz=false){
     <figcaption>${w.credit?literal(w.credit)+' · ':''}${link(commons(w.id),'Wikimedia Commons')} ·
       ${link(licenseUrl(w.license),w.license)} · <span>WebP conversion</span></figcaption></figure>`;
 }
+const displays={
+  lepenski:'The museum places copies of monumental sculptures where they were found. Original finds are also held in Belgrade.',
+  site:'Photographed on site. Displays may include reproductions or reconstructions.'
+};
 function venueLinks(v){
-  return `<div class="art-links">${link(v.url,'Museum website')}
+  return `<div class="art-links">${link(v.url,v.url.includes('wikipedia.org/')?'Venue on Wikipedia':'Museum website')}
     ${v.tour?link(v.tour,'Virtual tour'):''}</div>`;
 }
 function card(w,mini=false){
@@ -96,10 +100,14 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens,locate}){
     const detail=options.scale>=3;
     drawGalleryMap(ctx,detail||lens==='memorials'?museums:cities,{...options,image,detail,label:named});
   }
-  function preview(city){
+  function preview(area){
+    const towns=new Set(listings.filter(v=>v.city===area||v.area===area).map(v=>v.city));
+    return [...towns].map(city=>previewTown(city,area)).join('');
+  }
+  function previewTown(city,area){
     const local=works.filter(w=>w.city===city);
     if(!local.length)return '';
-    return `<section class="art-preview" data-collection="${lens}"><h3>${galleryTitles[lens]}</h3>
+    return `<section class="art-preview" data-collection="${lens}" data-town="${esc(city)}"><h3>${galleryTitles[lens]}${city===area?'':' · '+placeName(city)}</h3>
       <div>${local.slice(0,3).map(w=>card(w,true)).join('')}</div>
       <button class="pr-link" data-gallery="${esc(city)}"><span>Browse collection</span> (${local.length}) ↗</button></section>`;
   }
@@ -121,7 +129,7 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens,locate}){
   }
   function counts(){
     if(sites)return `<span class="art-stats">${rows.length} <span>${architecture?'buildings':'memorial sites'}</span> · ${cities.length} <span>cities and towns</span></span>`;
-    return `<span class="art-stats">${rows.length} <span>artworks</span> · ${museums.length} <span>museums</span> · ${cities.length} <span>cities</span></span>`;
+    return `<span class="art-stats">${rows.length} <span>artworks</span> · ${museums.length} <span>museums</span> · ${cities.length} <span>locations</span></span>`;
   }
   function heading(){
     return [filters.museum&&named(venues.get(filters.museum)),filters.city&&placeName(filters.city),
@@ -168,7 +176,7 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens,locate}){
       <button data-action="saved" aria-pressed="${!!filters.saved}"><span>${savedLabel}</span> · ${saved.size}</button>
       <button data-action="map" class="art-primary" ${rows.length?'':'disabled'}>Show on map</button></div></div>
       <div class="art-filters ${lens}">${Object.keys(fields).map(selector).join('')}</div>
-      <div class="art-bar"><span>${caption}</span>
+      <div class="art-bar"><span>${displays[venue?.display]||caption}</span>
       ${heading().length?'<button data-action="reset">Clear filters</button>':''}${pager}</div>
       ${rows.length?`<div class="art-grid">${rows.slice(page*pageSize,(page+1)*pageSize).map(w=>card(w)).join('')}</div>`:
         `<p class="art-empty">${sites?'No places match these filters.':filters.saved&&!saved.size?'Save a work from its detail page to see it here.':'No works match these filters.'}</p>`}
@@ -202,10 +210,11 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens,locate}){
         ${w.medium?`<p><span>Medium</span> · <span>${esc(w.medium)}</span></p>`:''}
         <div class="art-holder"><div class="eyebrow">${placeName(v.city)} · <span>${areaLabels[v.region]}</span></div>
         <h3>${literal(named(v))}</h3>${venueLinks(v)}
-        <p>${w.permanent?'Documented permanent exhibition. Confirm availability before visiting.':'In the collection. Current display is unconfirmed.'}</p>
+        <p>${displays[v.display]||(w.permanent?'Documented permanent exhibition. Confirm availability before visiting.':'In the collection. Current display is unconfirmed.')}</p>
         ${v.locationSource==='seat'?'<p>Approximate location at the town centre.</p>':''}</div>
         ${w.artist?`<small><span>Works by this artist</span> · ${literal(places.map(placeName).join(', '))}</small>`:''}
         <div class="art-actions"><button data-action="save" aria-pressed="${saved.has(w.id)}">${saveLabel()}</button>
+        ${w.related?`<button data-action="related"><span>Compare with</span> · ${placeName(index.get(w.related).city)}</button>`:''}
         ${w.artist?'<button data-action="artist">Map this artist</button>':''}
         <button class="art-primary" data-action="venue">Explore museum</button></div>
         <small class="art-storage" ${persistent?'hidden':''}>Saved for this session only.</small>
@@ -288,6 +297,10 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens,locate}){
         map({});locate(place);break;
       }
       case 'artist':map({artist:b.dataset.author||current.artist});break;
+      case 'related':{
+        const other=index.get(current.related);
+        filter({museum:other.museum});view(other);break;
+      }
       case 'venue':filter({museum:current.museum});browse();break;
       case 'reset':if(mode){filter({});browse();}else map({});break;
       case 'saved':filter(filters.saved?{}:{saved:true});browse();break;
