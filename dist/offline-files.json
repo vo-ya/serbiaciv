@@ -1,6 +1,6 @@
 {
-  "version": "c2b49d26ef0ffd88",
-  "bytes": 32042494,
+  "version": "d07b597b1418c690",
+  "bytes": 32703747,
   "files": [
     "app.js",
     "art-collection.js",
@@ -523,6 +523,7 @@
     "provinces.js",
     "readme.html",
     "screenshots/arilje-raspberries.jpg",
+    "screenshots/brutalist-architecture.jpg",
     "screenshots/city-indicators.jpg",
     "screenshots/city-view.jpg",
     "screenshots/economy.jpg",
@@ -530,7 +531,9 @@
     "screenshots/kosovo-cities.jpg",
     "screenshots/land-cover.jpg",
     "screenshots/lens-picker.jpg",
+    "screenshots/memorial-kosmaj.jpg",
     "screenshots/municipal-economy.jpg",
+    "screenshots/museum-collection.jpg",
     "screenshots/nis-municipalities.jpg",
     "screenshots/novi-sad-population-grid.jpg",
     "screenshots/population-density.jpg",

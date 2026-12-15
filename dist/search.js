@@ -61,7 +61,10 @@ export function bindSearch(field,out,places,select){
   };
   field.onkeydown=e=>{
     if(out.hidden)return;
-    if(e.key==='Enter')out.querySelector('button')?.click();
+    if(e.key==='Enter'){
+      // A selected result can focus a dialog's close button during this keydown.
+      e.preventDefault();out.querySelector('button')?.click();
+    }
     if(e.key==='ArrowDown'){e.preventDefault();out.querySelector('button')?.focus();}
   };
   out.onkeydown=e=>{

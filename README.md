@@ -2,13 +2,13 @@
 
 Explore Serbia through the terrain renderer and City View from Andrej Karpathy’s USA Civ. The atlas places 28 administrative cities and 117 municipal seats on an 8 km hex grid. Click a city or town to see what its residents do for work and which industries concentrate there.
 
-[Open the atlas](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/) · [Phone controls](#try-city-view-on-your-phone) · [Illustrated guide](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/readme.html) · [Run locally](#run-locally) · [Original USA Civ](https://karpathy.ai/usaciv/)
+[Open the atlas](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/) · [Culture collections](#explore-art-architecture-and-memorials) · [Phone controls](#try-city-view-on-your-phone) · [Illustrated guide](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/readme.html) · [Run locally](#run-locally) · [Original USA Civ](https://karpathy.ai/usaciv/)
 
 ![Terrain map of Serbia with city banners, rivers and the lens selector](dist/screenshots/terrain.jpg)
 
 ## Start exploring
 
-The atlas has 83 map lenses and 145 mapped administrative areas. The language menu beside the crest switches between English, Serbian Latin and Serbian Cyrillic. The browser remembers your choice. Some source descriptions retain their original wording.
+The atlas has 86 map lenses and 145 mapped administrative areas. The language menu beside the crest switches between English, Serbian Latin and Serbian Cyrillic. The browser remembers your choice. Some source descriptions retain their original wording.
 
 - **Find a place.** Press `/` and type `Niš`, `Nis` or `Ниш`. Enter opens the first match. The arrow keys move through grouped results. Try `Beograd` or `Београд` for Belgrade.
 - **Take a tour.** Open **Advisors → Discover Serbia**. Follow the Danube from Petrovaradin to Lepenski Vir, compare three places by occupation or industry, visit a random town or play the five-question geography quiz. The introductory tour can be skipped and replayed.
@@ -30,6 +30,34 @@ Drag the map with one finger to pan. Spread two fingers to zoom in around the po
 Open **Lenses** in the lower-right dock, or press **L**. The picker groups lenses by subject. Choose a topic to narrow the list. Each tile has a miniature map and a short description. Desktop keeps Terrain and the three most recent lenses in the dock. Phones show the active lens. **Key** shows the active legend and its controls. Search in the top bar, or open **Advisors** for Economy, Explorer and the place directory. Click the overview map to recenter. [Open the lens picker](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#menu=lenses)
 
 ![Demographics and ageing selected in the lens picker beside the population balance map](dist/screenshots/lens-picker.jpg)
+
+## Explore art, architecture and memorials
+
+Open **Lenses → Culture & travel**. Click a frame on the map or choose **Browse collection** to filter the photographs by region, city and period. **Show on map** keeps your selection. You can also search for a title, artist, building or memorial in either Serbian script. In City View, look for the illustrated collections under **Overview**.
+
+### Museums & Art
+
+[Explore the museum map](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=museums) or [browse 361 works from 35 museums in 29 cities and towns](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=museums&gallery=1). Zoom in to separate museums in the same city. Open a work to find its museum, Wikimedia Commons record, image credits and, where available, the artist’s biography and virtual tour.
+
+Try [Sava Šumanović’s eight works](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=museums&art-artist=Sava+%C5%A0umanovi%C4%87&gallery=1). **Map this artist** shows the four institutions in Novi Sad, Belgrade and Šid. Open [Luxembourg Park](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=museums&art=151772581) for the Šid gallery’s virtual tour. The **Art quiz** asks you to identify a painter.
+
+The catalogue shows selected holdings. Check with the museum before travelling, since display can change. [Collection sources and image terms](data/museums.md)
+
+![The collection browser with artwork, artist, date and city filters](dist/screenshots/museum-collection.jpg)
+
+### Brutalist Architecture
+
+[Browse 16 buildings in nine cities and towns](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=brutalism&gallery=1). Compare [Hotel Zlatibor in Užice](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=brutalism&site=27548961) with [Genex Tower in Belgrade](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=brutalism&site=52168631). Filter by architect, use or decade. The style filter separates 13 Brutalist examples from three related modernist buildings. Missing dates appear as *Undated*.
+
+![Buildings in Belgrade, Užice, Novi Pazar, Novi Sad, Kragujevac and Aranđelovac](dist/screenshots/brutalist-architecture.jpg)
+
+### Memorial Parks
+
+[Open the memorial map](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=memorials) to explore 16 Second World War memorial parks, cemeteries and complexes. Each entry links to a historical account. A date can refer to the featured monument within an older park. At [Kosmaj](https://serbia-civ-atlas.resplendentcoin8.chatgpt.site/#lens=memorials&site=165452295), select a designer to find other sites they worked on. **Locate on map** centres the actual site, including parks outside town.
+
+![The Kosmaj memorial with a historical note, designers and links to sources](dist/screenshots/memorial-kosmaj.jpg)
+
+Use **Save work** or **Save place** to build a list in this browser. Each lens keeps its own list. To share an individual record, copy the address while it is open. The atlas download includes all three collections and their preview images. External websites and tours need an internet connection. [Building and memorial sources and image terms](data/cultural-sites.md)
 
 ## Municipal indicators
 
@@ -231,6 +259,7 @@ The baseline before this review is `3c90992`. Use `git log --reverse --oneline 3
 | #01 | Serbian localization | `48e3aac`, `de5d857`, `86c629b` |
 | #39–41 | Navigation, shared views and exports | `9912516`, `bbea38e`, `f2d1313` |
 | #42–46 | Loading, modular rendering, tests and offline use | `f5357c9`, `06abdf5`, `e7bc2da`, `f2d1313` |
+| Cultural collections | Museums, art, architecture and memorials | `ec78ac7`, `8436133`, `85f297d` |
 | Guide | Screenshots and instructions | `5660df1` |
 | Municipal statistics | Demographics, housing, living standards, education, resources and city indicators | `8136f2a`, `462c8d9`, `24e1bbb`, `ca8865a`, `009d1c2`, `008e12b` |
 
@@ -238,6 +267,7 @@ Inspect a change with `git show --stat <commit>`. To undo a self-contained chang
 
 ## Data and credits
 
+- [Museum records](data/museums.md) and [architecture and memorial records](data/cultural-sites.md) include source links and image credits. Artwork and photographs retain their individual licences. The repository code licence excludes these images.
 - The [indicator source notes](data/indicators/README.md) document the input tables, calculations, reference periods and coverage. Run `python3 scripts/build_indicators.py` to rebuild the municipal snapshot from the bundled files, then `npm run offline` to refresh the offline inventory.
 - The municipal Economy comparison rebuilds offline from the pinned RZS releases with `python3 scripts/import_municipal_employment.py` and `python3 scripts/build_municipal_economy.py`. Employment includes people with unallocated residence in the national total. [Annual salary extracts](data/rzs-municipal-salaries.json) · [Employment extracts](data/rzs-municipal-employment-extract.csv)
 - The original RZS occupation workbook is pinned in [data](data/rzs-occupations-2022.xlsx). The [occupation importer](scripts/build_occupations.py) checks its SHA-256 digest, reads the Serbian worksheet and checks the non-overlapping local totals against every national category. The workplace series covers 19 industries and keeps the source’s missing-value flags.
