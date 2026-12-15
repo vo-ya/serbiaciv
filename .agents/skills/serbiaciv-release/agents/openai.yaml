@@ -1,0 +1,4 @@
+interface:
+  display_name: "Serbia Civ Release"
+  short_description: "Prepare and verify an atlas release"
+  default_prompt: "Use $serbiaciv-release to check Serbia Civ for release readiness and report any gaps before publishing."
