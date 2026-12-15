@@ -12,9 +12,9 @@ The [building catalogue](../dist/data/brutalism.json) includes 13 examples of Br
 
 ## Memorial Parks
 
-The [memorial catalogue](../dist/data/memorials.json) covers 16 Second World War memorial parks, cemeteries and landscaped complexes. Each entry links to a historical account. The sources are the individual [Spomenik Database](https://www.spomenikdatabase.org/) profiles and [Srpski spomenici’s Adaševci record](https://srpskispomenici.rs/lat/spomenik/sremski-front/).
+The [memorial catalogue](../dist/data/memorials.json) covers 38 memorial parks, cemeteries and public monuments linked to the Second World War. Some commemorate additional conflicts or postwar events connected to remembrance. Each entry links to a historical account. Sources include [Žabalj’s account of Crna Ćuprija](https://visitzabalj.org/spomenici/), [the Zrenjanin heritage institute’s Bagljaš history](https://www.zrenjaninheritage.com/archives/19101), [Knjaževac’s visitor guide](https://toknjazevac.org.rs/wp-content/uploads/2023/10/TOOK%20Brosura%202023%20final.pdf#page=15), the individual [Spomenik Database](https://www.spomenikdatabase.org/) profiles and [Srpski spomenici’s Adaševci record](https://srpskispomenici.rs/lat/spomenik/sremski-front/).
 
-A year can refer to a specific monument or an expansion within a larger complex. At Šumarice it belongs to *Interrupted Flight*, at Čačalica to *The Star*, and at Kadinjača to the expanded complex. Artist and architect credits follow the featured element. The theme filters are a way to explore overlapping histories. Each site appears under one theme.
+A year can refer to a specific monument or an expansion within a larger complex. At Šumarice it belongs to *Interrupted Flight*, at Čačalica to *The Star*, and at Kadinjača to the expanded complex. Artist and architect credits follow the featured element. Dates and designers are omitted where the references did not establish them. The theme filters are a way to explore overlapping histories. Each site appears under one theme.
 
 ## Photography, location and maintenance
 
