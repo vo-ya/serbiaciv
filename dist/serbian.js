@@ -1,6 +1,55 @@
 // One English message and its Serbian Latin translation per line. Cyrillic
 // uses the same wording. Keep dataset identifiers and brand names intact.
 export const messages = `
+Brutalist Architecture|Brutalistička arhitektura
+Memorial Parks|Spomen-parkovi
+Concrete buildings|Betonska zdanja
+Places of remembrance|Mesta sećanja
+Select a city to see its buildings. Zoom in for individual locations.|Izaberite grad za pregled zgrada. Uvećajte kartu za pojedinačne lokacije.
+Select a photograph to explore a memorial and its history.|Izaberite fotografiju za prikaz spomenika i njegove istorije.
+Numbers show buildings in each city.|Brojevi označavaju broj zgrada u gradu.
+Second World War memorials|Spomenici Drugog svetskog rata
+Collection unavailable|Zbirka nije dostupna
+All architects|Sve arhitekte
+All designers|Svi autori
+All decades|Sve decenije
+All uses|Sve namene
+All themes|Sve teme
+All styles|Svi stilovi
+Save place|Sačuvaj mesto
+Includes related modernist buildings. Filter by style to narrow the selection.|Uključene su i srodne modernističke zgrade. Sužite izbor prema stilu.
+Dates and designer credits refer to the featured monument or complex.|Godine i imena autora odnose se na prikazani spomenik ili kompleks.
+buildings|zgrade
+memorial sites|spomen-mesta
+Places|Mesta
+Open a record for image credits and licensing.|Otvorite zapis za podatke o autoru fotografije i licenci.
+No places match these filters.|Nema mesta za izabrane filtere.
+Previous place|Prethodno mesto
+Next place|Sledeće mesto
+Architecture|Arhitektura
+Design|Autori
+Building reference|O zgradi
+Memorial history|Istorija spomenika
+Map this designer|Autor na karti
+Locate on map|Pronađi na karti
+Mixed use|Više namena
+Hotel|Hotel
+Housing|Stanovanje
+Offices|Poslovni prostor
+Public services|Javne službe
+Sport|Sport
+Brutalism|Brutalizam
+Related modernism|Srodni modernizam
+Battle|Bitka
+Resistance|Otpor
+Remembrance|Sećanje
+Civilian victims|Civilne žrtve
+Memorial cemetery|Spomen-groblje
+1960s|Šezdesete
+1970s|Sedamdesete
+1980s|Osamdesete
+1990s|Devedesete
+2010s|Od 2010. do 2019.
 Museums & Art|Muzeji i umetnost
 Museum collections|Muzejske zbirke
 artworks|umetnička dela
@@ -26,7 +75,6 @@ Collection records|Podaci o zbirkama
 Check with the museum before visiting.|Proverite u muzeju pre posete.
 Save a work from its detail page to see it here.|Sačuvajte delo na stranici sa detaljima da biste ga ovde videli.
 No works match these filters.|Nema dela za izabrane filtere.
-Open a work for image credits and licensing.|Otvorite delo za podatke o autoru fotografije i licenci.
 Previous page|Prethodna stranica
 Next page|Sledeća stranica
 Previous work|Prethodno delo

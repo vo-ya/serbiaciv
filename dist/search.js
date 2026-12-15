@@ -7,7 +7,7 @@ export function normalize(name){
 }
 const labels={city:'Cities',town:'Towns',municipality:'Municipalities','local-unit':'City municipalities',
   'census-settlement':'Census settlements',settlement:'Settlements',farm:'Farm resources',
-  museum:'Museums & Art',artwork:'Artworks',wonder:'Heritage',park:'Natural wonders',mine:'Mines',plant:'Power stations'};
+  brutalism:'Brutalist Architecture',memorials:'Memorial Parks',museum:'Museums & Art',artwork:'Artworks',wonder:'Heritage',park:'Natural wonders',mine:'Mines',plant:'Power stations'};
 const aliases={nis:['nish'],novisad:['neusatz','ujvidek'],pristina:['prishtina'],subotica:['szabadka']};
 export function resultsFor(places,input){
   const query=normalize(input);

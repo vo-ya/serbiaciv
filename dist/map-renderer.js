@@ -27,7 +27,7 @@ export function renderMap({ctx,canvas,dpr,W,H,cam,project,screen,grid,data,artWo
    ctx.save();ctx.translate(cam.x,cam.y);ctx.scale(cam.s,cam.s);
    const r=grid.R, detail=mapDetail(r*cam.s);
    const view={left:-cam.x/cam.s,top:-cam.y/cam.s,right:(W-cam.x)/cam.s,bottom:(H-cam.y)/cam.s,scale:cam.s};
-   const mappedCover=['terrain','cities','city-detail','landcover','heritage','industry','farms','parks','museums'].includes(lens);
+   const mappedCover=['terrain','cities','city-detail','landcover','heritage','industry','farms','parks','museums','brutalism','memorials'].includes(lens);
    if(mappedCover && lens!=='landcover')landCover.paintContext(ctx);
    if(data.adriatic){pathGeo(data.adriatic);ctx.fillStyle='#afccd0';ctx.fill();}
    if(mappedCover)landCover.paint(ctx,view,lens!=='landcover',drawMappedTree,display.decoration);
@@ -246,7 +246,7 @@ export function renderMap({ctx,canvas,dpr,W,H,cam,project,screen,grid,data,artWo
     else places=cam.s>=6?[...naturalWonders,...data.farms]:naturalWonders;
     drawDiscoveryPlaces(ctx,places,{screenPoint:p=>screen(...project(p.lon,p.lat)),width:W,height:H,scale:cam.s,focused:places.includes(selectedLocation)?selectedLocation:null,occupied,markers,dedicated:lens!=='terrain'});
   }
-  if(lens==='museums')data.art?.draw(ctx,{point:p=>screen(...project(p.lon,p.lat)),width:W,height:H,scale:cam.s,markers,occupied});
+  data.galleries?.[lens]?.draw(ctx,{point:p=>screen(...project(p.lon,p.lat)),width:W,height:H,scale:cam.s,markers,occupied});
   if(lens==='city-detail' && !displayedGrid())drawLocalPlaces(ctx,cityDetail.groups.get(localCity).places,selectedLocation,p=>screen(...project(p.lon,p.lat)),W,H,markers);
   if(lens==='workplace'&&!other)drawCommuters(ctx,data,screen,project,markers,selectedRegion);
   const routeKey=$('#route-key');

@@ -1,4 +1,5 @@
-import {loadMuseums} from './museums.js';
+import {loadGalleries} from './museums.js';
+import {galleryTitles} from './art-collection.js';
 import {renderMap} from './map-renderer.js';
 import {optionalLayer} from './loading.js';
 import {initLanguage,registerPlaces} from './language.js';
@@ -261,8 +262,8 @@ function selectPlace(p,fly=true){
    if(p.kind==='municipality'){growthExplorer.pick(p.id);return;}
    closeGrowthExplorer();
  }
- if(['museum','art-city','artwork'].includes(p.kind)){
-   data.art.open(p,!fly);return;
+ if(p.lens&&data.galleries?.[p.lens]){
+   data.galleries[p.lens].open(p,!fly);return;
  }
  if(p.kind==='local-unit'&&!p.localPath&&!cityDetail.groups.size&&fly){
    const intent=++localIntent;
@@ -540,6 +541,8 @@ bindMapPointers(canvas,{
 });
 $('#zoom-in').onclick=()=>zoom(1.3);$('#zoom-out').onclick=()=>zoom(1/1.3);$('#reset').onclick=()=>{if(lens==='city-detail'){openLocalCity(localCity);return;}if(growthExplorer){reset();return;}selectedLocation=null;coverFocus=null;selectedRegion=null;cityFocus=null;$('#detail').hidden=true;selected=-1;navigate('#'+mapState({},true));reset();};
 const mapNotes = {
+  brutalism:'Select a city to see its buildings. Zoom in for individual locations.',
+  memorials:'Select a photograph to explore a memorial and its history.',
   museums:'Select a frame to browse a city. Zoom in for individual museums.',
   'city-detail':'Select a municipality or census settlement.',
   farms:'Select an emblem to see the 2023 agricultural census figures for its municipality.',
@@ -560,8 +563,8 @@ function lensPeriod(metric=lens){
 function mapState(overrides={},clean=false){
   const state=new URLSearchParams(clean?'':location.hash.slice(1));
   state.set('lens',lens);
-  for(const key of [...state.keys()])if(key==='art'||key==='gallery'||key.startsWith('art-'))state.delete(key);
-  if(lens==='museums')data.art?.write(state);
+  for(const key of [...state.keys()])if(key==='art'||key==='site'||key==='gallery'||key.startsWith('art-'))state.delete(key);
+  data?.galleries?.[lens]?.write(state);
   for(const key of ['camera','compare','split','tab','trend','id','district'])state.delete(key);
   state.delete('year');
   state.delete('base');state.delete('otherYear');
@@ -637,10 +640,11 @@ function renderLensControls(){
   const controls=$('#lens-controls');
   controls.replaceChildren();
   controls.hidden=false;
-  $('#gallery-button').hidden=lens!=='museums'||!data.art;
-  $('#gallery-button').onclick=()=>data.art?.browse();
-  if(lens==='museums'){
-    if(data.art)data.art.mount(controls);else controls.textContent='Museum catalogue unavailable';
+  const gallery=data.galleries?.[lens];
+  $('#gallery-button').hidden=!gallery;
+  $('#gallery-button').onclick=()=>gallery?.browse();
+  if(galleryTitles[lens]){
+    if(gallery)gallery.mount(controls);else controls.textContent='Collection unavailable';
     return;
   }
   if(timelineControls(lens,controls,()=>{
@@ -761,9 +765,11 @@ function setLens(l){
     $('#legend-title').textContent=(metric.label+' · '+metric.unit+' · '+lensPeriod()).toUpperCase();
     legend.innerHTML=legendItems(l);
   }else{
-    const title={museums:'Museums & Art','city-detail':localCity+' · '+(localCity==='Novi Sad'?'census settlements':'city municipalities'),farms:'Farm resources · RZS 2023',parks:'Natural wonders · National parks',terrain:'Terrain · WorldCover 2021',landcover:'Land cover · WorldCover 2021',cities:'Cities and towns',industry:'Industry',elevation:'Elevation · metres',heritage:'Cultural heritage',population:'Population · RZS 2022 estimate'};
+    const title={...galleryTitles,'city-detail':localCity+' · '+(localCity==='Novi Sad'?'census settlements':'city municipalities'),farms:'Farm resources · RZS 2023',parks:'Natural wonders · National parks',terrain:'Terrain · WorldCover 2021',landcover:'Land cover · WorldCover 2021',cities:'Cities and towns',industry:'Industry',elevation:'Elevation · metres',heritage:'Cultural heritage',population:'Population · RZS 2022 estimate'};
     $('#legend-title').textContent=(title[l]||'Terrain').toUpperCase();
     const items={
+      brutalism:'<span>Numbers show buildings in each city.</span>',
+      memorials:'<span>Second World War memorials</span>',
       museums:'<span>Numbers show museums in each city.</span>',
       'city-detail':cityDetailLegend(localCity,data.municipalEconomy.years.at(-1)),
       farms:'<span>Municipal agricultural specialities</span>',parks:'<span>Five designated national parks</span>',terrain:coverLegend(),landcover:coverLegend(),cities:coverLegend(),
@@ -837,7 +843,7 @@ $('#search').addEventListener('focus',()=>{if(artWorld){ensureFarms();ensureLoca
 function searchablePlaces(){
   return artWorld?[...data.centres,...kosovoCities,...data.farms,...naturalWonders,...data.wonders,
     ...cityDetail.settlements,...data.otherSettlements,...data.industry,...data.profiles,
-    ...data.art?.venues||[],...data.art?.works||[]]:[];
+    ...data.galleries?.museums?.venues||[],...Object.values(data.galleries||{}).flatMap(g=>g.works)]:[];
 }
 bindSearch($('#search'),$('#results'),searchablePlaces,selectPlace);
 const modal=$('#modal');$('#modal>.close').onclick=()=>modal.close();modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
@@ -957,8 +963,12 @@ $('#loading').textContent='Matching statistics to places…';
 await loadEconomicGeography(data);
 await Promise.all([
   setupTimeline(data,municipalLenses),loadIndicators(data),
-  loadMuseums(data,{openModal,requestDraw,reset,switchLens,update(){
-    if(lens==='museums'){navigate('#'+mapState());requestDraw();}
+  loadGalleries(data,{openModal,requestDraw,reset,switchLens,update(id){
+    if(lens===id){renderLensControls();navigate('#'+mapState());requestDraw();}
+  },locate(place){
+    const [x,y]=project(place.lon,place.lat);
+    cam.s=10;cam.x=W/2-x*cam.s;cam.y=H/2-y*cam.s;
+    requestDraw();
   }}),
   initial.get('lens')==='farms'||initial.get('kind')==='farm'?ensureFarms():null,
   initial.get('lens')==='city-detail'||['local-unit','census-settlement'].includes(initial.get('kind'))?ensureLocal():null
@@ -975,7 +985,7 @@ data.previewCities=cityAreas;
 registerPlaces([...data.centres,...data.profiles,...data.settlements,...cityDetail.settlements,...kosovoCities]);
 atlasMenu.enable(data);
 initLanguage(()=>{
-  if(lens==='museums')renderLensControls();
+  if(galleryTitles[lens])renderLensControls();
   requestDraw();
 });
 if(data.missing?.length){
@@ -990,7 +1000,7 @@ const openLensMenu=params.get('menu')==='lenses';
 if(params.has('menu')){params.delete('menu');navigate('#'+params);}
 const requested=params.get('lens');
 setLens(Object.hasOwn(mapNotes,requested)||Object.hasOwn(municipalLenses,requested)?requested:'terrain');
-if(lens==='museums')data.art?.restore(params);
+data.galleries[lens]?.restore(params);
 if(lens==='city-detail'){
   frameLocal();
   if(localCity==='Novi Sad' && !params.has('place')){

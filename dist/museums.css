@@ -63,6 +63,9 @@
 #modal .art-holder h3 { font:22px/1.2 var(--serif); color:var(--ink); margin:6px 0; letter-spacing:0; text-transform:none; }
 #modal .art-feature p { line-height:1.55; margin:8px 0; }
 .art-feature .art-actions,.art-choices { margin-top:16px; }
+@media (min-width:901px) {
+  .art-filters.memorials { grid-template-columns:1fr 1fr 1.45fr 1fr 1.2fr; }
+}
 @media (max-width:900px) {
   .art-filters,.art-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .art-feature { grid-template-columns:1fr 1fr; gap:18px; }

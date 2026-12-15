@@ -1,3 +1,4 @@
+import {galleryTitles} from './art-collection.js';
 import {indicators,indicatorGroups} from './indicators.js';
 import {hints} from './lens-preview.js';
 import {svgIcon} from './usaciv/icons.js';
@@ -34,6 +35,8 @@ const groups=[
   ]],
   ['Culture & travel','y-culture',[
     ['museums','Museums & Art','y-culture',['#b88f53','#92503e','#58747d']],
+    ['brutalism','Brutalist Architecture','w-landmark',['#bbb9ae','#858880','#545f62']],
+    ['memorials','Memorial Parks','w-park',['#bbc0ae','#8c965a','#73513a']],
     ['heritage','Heritage','w-landmark',['#dec999','#b99458','#8f705c']],
     ['parks','Natural wonders','w-park',['#d7cf95','#7a9a68','#49695c']],
     ['tourism','Seasonal tourism','i-accommodation']
@@ -130,7 +133,7 @@ export function createAtlasMenu({shareView,preview,chooseLens,showEconomy,showEx
     else quick.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
   }
   quick.onclick=tiles.onclick=pick;
-  function defaultKey(id){return id!=='terrain'&&!(id==='museums'&&media.matches);}
+  function defaultKey(id){return id!=='terrain'&&!(galleryTitles[id]&&media.matches);}
   function setLens(id){
     if(!items.has(id)||active===id)return;
     keyWanted=defaultKey(id);manualKey=false;
@@ -186,7 +189,7 @@ export function createAtlasMenu({shareView,preview,chooseLens,showEconomy,showEx
     q('#overview-toggle').setAttribute('aria-expanded',String(overviewVisible));
   }
   q('#overview-toggle').onclick=()=>{overviewVisible=!overviewVisible;overviewVisibility();};
-  media.addEventListener('change',()=>{overviewVisible=!media.matches;overviewVisibility();if(active==='museums'&&!manualKey){keyWanted=defaultKey(active);showPanel(key,keyWanted);}});
+  media.addEventListener('change',()=>{overviewVisible=!media.matches;overviewVisibility();if(galleryTitles[active]&&!manualKey){keyWanted=defaultKey(active);showPanel(key,keyWanted);}});
   overviewVisibility();drawQuick();drawCatalogue();
   function enable(data){
     ready=true;

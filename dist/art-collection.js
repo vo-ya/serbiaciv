@@ -25,31 +25,41 @@ export function licenseUrl(license){
   return base+'licenses/'+license.slice(3).toLowerCase().replaceAll(' ','/')+'/';
 }
 
-export function collection(source,seats){
-  const venues=new Map(source.venues.map(v=>{
-    const region=regionOf[seats.find(p=>p.name===v.city)?.region?.id];
-    return [v.id,{...v,kind:'museum',region}];
+export const galleryTitles={museums:'Museums & Art',brutalism:'Brutalist Architecture',memorials:'Memorial Parks'};
+
+export function collection(source,seats,lens='museums'){
+  const sites=lens!=='museums';
+  const records=sites?source:source.works;
+  const locations=sites?source:source.venues;
+  const venues=new Map(locations.map(v=>{
+    const region=regionOf[seats.find(p=>p.name===(v.city==='Sopot'?'Belgrade':v.city))?.region?.id];
+    return [v.id,{...v,order:0,lens,kind:sites?lens:'museum',name:v.name||v.title,region}];
   }));
   const index=new Map();
   // Interleave institutions, preserving the curated order within each one.
   const positions=new Map();
-  const works=source.works.map(w=>{
-    const venue=venues.get(w.museum);
+  const works=records.map(w=>{
+    const venue=venues.get(sites?w.id:w.museum);
     const order=positions.get(venue)||0;
     positions.set(venue,order+1);
-    const record={...w,order,kind:'artwork',name:w.title+' · '+(w.artist||venue.city),
+    const record=sites?{...venue,era:w.date?w.date.replace('~','').slice(0,3)+'0s':'Undated'}:
+      {...w,order,lens,kind:'artwork',name:w.title+' · '+(w.artist||venue.city),
       city:venue.city,region:venue.region,era:periodOf(w.date)};
     index.set(w.id,record);
     return record;
   }).sort((a,b)=>a.order-b.order);
+  function authors(w){
+    if(!w.artist)return [];
+    return sites?w.artist.split(', '):[w.artist];
+  }
   function select(filters,saved){
     return works.filter(w=>Object.entries(filters).every(([key,value])=>
-      !value||(key==='saved'?saved.has(w.id):w[key]===value)));
+      !value||(key==='saved'?saved.has(w.id):key==='artist'?authors(w).includes(value):w[key]===value)));
   }
   function groups(rows,byCity){
     const result=new Map();
     for(const work of rows){
-      const venue=venues.get(work.museum);
+      const venue=sites?work:venues.get(work.museum);
       const key=byCity?venue.city:venue.id;
       if(!result.has(key))result.set(key,{
         place:byCity?{...venue,name:venue.city,kind:'art-city'}:venue,
@@ -59,5 +69,5 @@ export function collection(source,seats){
     }
     return [...result.values()];
   }
-  return {venues,works,index,select,groups,artists:source.artists,birthplaces:source.birthplaces};
+  return {lens,sites,venues,works,index,authors,select,groups,artists:source.artists,birthplaces:source.birthplaces};
 }

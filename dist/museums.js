@@ -1,16 +1,15 @@
-import {collection,licenseUrl,periods,types} from './art-collection.js';
+import {collection,galleryTitles,licenseUrl,periods,types} from './art-collection.js';
 import {drawGalleryMap} from './gallery-map.js';
 import {esc} from './usaciv/format.js';
 import {cyrillic,placeName,translate} from './language.js';
 
-const storageKey='serbia-civ.art.v1';
-const fields={region:'All regions',city:'All cities',museum:'All museums',artist:'All artists',era:'All periods',type:'All categories'};
+const artFields={region:'All regions',city:'All cities',museum:'All museums',artist:'All artists',era:'All periods',type:'All categories'};
 const areaLabels={'Beogradski region':'Belgrade region','Region Vojvodine':'Vojvodina',
   'Region Južne i Istočne Srbije':'Southern and Eastern Serbia','Region Šumadije i Zapadne Srbije':'Šumadija and Western Serbia'};
 const pageSize=24;
 const sort=(a,b)=>a.localeCompare(b,'sr-Latn');
 const unique=list=>[...new Set(list.filter(Boolean))].sort(sort);
-const imgUrl=id=>'art/'+id+'.webp';
+const imgUrl=w=>(w.kind==='artwork'?'art/':'places/')+w.id+'.webp';
 const commons=id=>'https://commons.wikimedia.org/?curid='+id;
 const link=(url,name)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} <span aria-hidden="true">↗</span></a>`;
 const literal=text=>`<span translate="no">${esc(text)}</span>`;
@@ -25,7 +24,7 @@ function year(date){
   return translate(labels[date]||date);
 }
 function figure(w,quiz=false){
-  return `<figure><img src="${imgUrl(w.id)}" alt="${quiz?translate('Quiz artwork'):esc(named(w))}">
+  return `<figure><img src="${imgUrl(w)}" alt="${quiz?translate('Quiz artwork'):esc(named(w))}">
     <figcaption>${w.credit?literal(w.credit)+' · ':''}${link(commons(w.id),'Wikimedia Commons')} ·
       ${link(licenseUrl(w.license),w.license)} · <span>WebP conversion</span></figcaption></figure>`;
 }
@@ -35,9 +34,9 @@ function venueLinks(v){
 }
 function card(w,mini=false){
   return `<button class="art-card" data-art="${w.id}" title="${esc(named(w))}">
-    <span class="art-frame"><img loading="lazy" src="${imgUrl(w.id)}" alt="${mini?esc(named(w)):''}"></span>
+    <span class="art-frame"><img loading="lazy" src="${imgUrl(w)}" alt="${mini?esc(named(w)):''}"></span>
     ${mini?'':`<span class="art-title">${literal(named(w))}</span>
-    <span class="art-line">${w.artist?literal(w.artist):translate(types[w.type])} · ${literal(year(w.date))}</span>
+    <span class="art-line">${w.artist?literal(w.artist):translate(types[w.type]||w.type)} · ${literal(year(w.date))}</span>
     <span class="art-city">${placeName(w.city)}</span>`}
     ${w.credit?`<span class="art-credit">${literal(w.credit+' · '+w.license)}</span>`:''}</button>`;
 }
@@ -45,22 +44,34 @@ function sample(items){
   return items[Math.floor(Math.random()*items.length)];
 }
 
-export async function loadMuseums(data,actions){
-  try{
-    const response=await fetch('data/museums.json');
-    if(!response.ok)throw Error(response.status);
-    data.art=gallery(collection(await response.json(),data.centres),actions);
-  }catch(error){
-    (data.missing??=[]).push('museums.json');
-    console.warn('Museums',error);
-  }
+export async function loadGalleries(data,actions){
+  data.galleries={};
+  await Promise.all(Object.keys(galleryTitles).map(async lens=>{
+    try{
+      const response=await fetch('data/'+lens+'.json');
+      if(!response.ok)throw Error(response.status);
+      data.galleries[lens]=gallery(collection(await response.json(),data.centres,lens),actions);
+    }catch(error){
+      (data.missing??=[]).push(lens+'.json');
+      console.warn(lens,error);
+    }
+  }));
 }
 
-function gallery(model,{openModal,requestDraw,update,reset,switchLens}){
+function gallery(model,{openModal,requestDraw,update,reset,switchLens,locate}){
   const modal=document.getElementById('modal');
-  const {works,venues,index,artists,select,groups}=model;
+  const {works,venues,index,artists,select,groups,sites,lens}=model;
+  const architecture=lens==='brutalism';
+  const storageKey='serbia-civ.'+(sites?lens:'art')+'.v1';
+  const fields=sites?{region:'All regions',city:'All cities',artist:architecture?'All architects':'All designers',
+    era:'All decades',type:architecture?'All uses':'All themes',...(architecture?{style:'All styles'}:{})}:artFields;
+  const quizButton=sites?'':'<button data-action="quiz">Art quiz</button>';
+  const savedLabel=sites?'Saved places':'Saved works';
+  const caption=architecture?'Includes related modernist buildings. Filter by style to narrow the selection.':
+    sites?'Dates and designer credits refer to the featured monument or complex.':
+    'Collection records · Check with the museum before visiting.';
   const listings=[...venues.values()];
-  const authors=unique(works.map(w=>w.artist));
+  const authors=unique(works.flatMap(model.authors));
   const images=new Map();
   let saved=new Set(),persistent=true;
   try{saved=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]').filter(id=>index.has(id)));}
@@ -76,23 +87,24 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens}){
   function image(id){
     if(!images.has(id)){
       const img=new Image();
-      img.onload=requestDraw;img.src=imgUrl(id);
+      img.onload=requestDraw;img.src=imgUrl(index.get(id));
       images.set(id,img);
     }
     return images.get(id);
   }
   function draw(ctx,options){
     const detail=options.scale>=3;
-    drawGalleryMap(ctx,detail?museums:cities,{...options,image,detail,label:named});
+    drawGalleryMap(ctx,detail||lens==='memorials'?museums:cities,{...options,image,detail,label:named});
   }
   function preview(city){
     const local=works.filter(w=>w.city===city);
     if(!local.length)return '';
-    return `<section class="art-preview"><h3>Museums &amp; Art</h3>
+    return `<section class="art-preview" data-collection="${lens}"><h3>${galleryTitles[lens]}</h3>
       <div>${local.slice(0,3).map(w=>card(w,true)).join('')}</div>
       <button class="pr-link" data-gallery="${esc(city)}"><span>Browse collection</span> (${local.length}) ↗</button></section>`;
   }
   function options(key){
+    if(sites&&['type','style','era'].includes(key))return unique(works.map(w=>w[key])).map(k=>[k,k]);
     if(key==='era')return Object.entries(periods);
     if(key==='type')return Object.entries(types);
     if(key==='artist')return authors.map(a=>[a,a]);
@@ -108,24 +120,24 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens}){
       ${options(key).map(([value,name])=>`<option value="${esc(value)}" ${filters[key]===value?'selected':''}>${esc(name)}</option>`).join('')}</select>`;
   }
   function counts(){
+    if(sites)return `<span class="art-stats">${rows.length} <span>${architecture?'buildings':'memorial sites'}</span> · ${cities.length} <span>cities and towns</span></span>`;
     return `<span class="art-stats">${rows.length} <span>artworks</span> · ${museums.length} <span>museums</span> · ${cities.length} <span>cities</span></span>`;
   }
   function heading(){
     return [filters.museum&&named(venues.get(filters.museum)),filters.city&&placeName(filters.city),
-      filters.region&&translate(areaLabels[filters.region]),filters.artist,filters.type&&translate(types[filters.type]),
-      filters.era&&translate(periods[filters.era]),filters.saved&&translate('Saved works')].filter(Boolean);
+      filters.region&&translate(areaLabels[filters.region]),filters.artist,filters.type&&translate(types[filters.type]||filters.type),
+      filters.style&&translate(filters.style),filters.era&&translate(periods[filters.era]||filters.era),filters.saved&&translate(savedLabel)].filter(Boolean);
   }
   function mount(root){
     root.innerHTML=`<div class="art-key">${counts()}
       ${heading().length?`<strong>${literal(heading().join(' · '))}</strong>`:''}
       <button class="art-primary" data-action="browse">Browse collection</button>
-      <div><button data-action="quiz">Art quiz</button>
-      <button data-action="${heading().length?'reset':'saved'}">${heading().length?'Clear filters':'Saved works'}</button></div></div>`;
+      <div>${quizButton}
+      <button data-action="${heading().length?'reset':'saved'}">${heading().length?'Clear filters':savedLabel}</button></div></div>`;
     root.querySelector('.art-key').onclick=click;
   }
   function sync(){
-    mount(document.getElementById('lens-controls'));
-    update();
+    update(lens);
   }
   function render(content){
     openModal(`<div class="art-gallery">${content}</div>`);
@@ -146,32 +158,33 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens}){
     current=null;mode='gallery';
     const last=Math.max(0,Math.ceil(rows.length/pageSize)-1);
     page=Math.min(last,page);
-    const venue=museums.length===1?museums[0].place:null;
-    const title=venue?named(venue):heading()[0]||translate('Museums & Art');
+    const venue=!sites&&museums.length===1?museums[0].place:null;
+    const title=venue?named(venue):heading()[0]||translate(galleryTitles[lens]);
     const pager=last?`<div class="art-pager"><button data-action="prev" aria-label="Previous page" ${page?'':'disabled'}>←</button>
       ${page+1} / ${last+1}<button data-action="next" aria-label="Next page" ${page===last?'disabled':''}>→</button></div>`:'';
-    render(`<div class="art-header"><div><div class="eyebrow">Serbia Civ · <span>Museum collections</span></div>
+    render(`<div class="art-header"><div><div class="eyebrow">Serbia Civ · <span>${sites?'Places':'Museum collections'}</span></div>
       <h2>${literal(title)}</h2>${counts()}${venue?venueLinks(venue):''}</div>
-      <div class="art-actions"><button data-action="quiz">Art quiz</button>
-      <button data-action="saved" aria-pressed="${!!filters.saved}"><span>Saved works</span> · ${saved.size}</button>
+      <div class="art-actions">${quizButton}
+      <button data-action="saved" aria-pressed="${!!filters.saved}"><span>${savedLabel}</span> · ${saved.size}</button>
       <button data-action="map" class="art-primary" ${rows.length?'':'disabled'}>Show on map</button></div></div>
-      <div class="art-filters">${Object.keys(fields).map(selector).join('')}</div>
-      <div class="art-bar"><span>Collection records · Check with the museum before visiting.</span>
+      <div class="art-filters ${lens}">${Object.keys(fields).map(selector).join('')}</div>
+      <div class="art-bar"><span>${caption}</span>
       ${heading().length?'<button data-action="reset">Clear filters</button>':''}${pager}</div>
       ${rows.length?`<div class="art-grid">${rows.slice(page*pageSize,(page+1)*pageSize).map(w=>card(w)).join('')}</div>`:
-        `<p class="art-empty">${filters.saved&&!saved.size?'Save a work from its detail page to see it here.':'No works match these filters.'}</p>`}
-      <div class="art-bar"><small>Wikimedia Commons · <span>Open a work for image credits and licensing.</span></small>${pager}</div>`);
+        `<p class="art-empty">${sites?'No places match these filters.':filters.saved&&!saved.size?'Save a work from its detail page to see it here.':'No works match these filters.'}</p>`}
+      <div class="art-bar"><small>Wikimedia Commons · <span>Open a record for image credits and licensing.</span></small>${pager}</div>`);
   }
   function back(){
     return '<button data-action="browse">← <span>Collection</span></button>';
   }
   function saveLabel(){
-    return saved.has(current.id)?'★ <span>Saved</span>':'☆ <span>Save work</span>';
+    return saved.has(current.id)?'★ <span>Saved</span>':'☆ <span>'+(sites?'Save place':'Save work')+'</span>';
   }
   function view(w){
     current=w;mode='work';
     const pos=rows.indexOf(w),v=venues.get(w.museum);
     page=Math.max(0,Math.floor(pos/pageSize));
+    if(sites){viewSite(w,pos);return;}
     const places=w.artist?unique(works.filter(r=>r.artist===w.artist).map(r=>r.city)):[];
     const bio=artists[w.artist];
     const [birthplace,entity]=model.birthplaces[w.artist]||[];
@@ -199,6 +212,28 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens}){
       </section></article>`);
   }
 
+  function viewSite(w,pos){
+    const note=named({title:w.note,sr:w.noteSr});
+    const mapUrl='https://www.openstreetmap.org/?mlat='+w.lat+'&mlon='+w.lon+'#map=17/'+w.lat+'/'+w.lon;
+    const nav=rows.length>1?`<div class="art-pager">
+      <button data-action="prev" aria-label="Previous place">←</button>${pos+1} / ${rows.length}
+      <button data-action="next" aria-label="Next place">→</button></div>`:'';
+    render(`<div class="art-nav">${back()}${nav}</div>
+      <article class="art-feature">${figure(w)}
+      <section><div class="eyebrow">${placeName(w.city)} · <span>${areaLabels[w.region]}</span></div>
+        <h2>${literal(named(w))}</h2>
+        <div class="art-by"><span>${w.type}</span> · ${literal(year(w.date))}</div>
+        ${w.style?`<p><span>${w.style}</span></p>`:''}
+        <div class="art-holder">
+        ${w.artist?`<small><span>${architecture?'Architecture':'Design'}</span> · ${literal(w.artist)}</small>`:''}
+        <p>${literal(note)}</p>
+        <div class="art-links">${link(w.url,architecture?'Building reference':'Memorial history')}${link(mapUrl,'OpenStreetMap')}</div></div>
+        <div class="art-actions"><button data-action="save" aria-pressed="${saved.has(w.id)}">${saveLabel()}</button>
+        ${model.authors(w).map(name=>`<button data-action="artist" data-author="${esc(name)}"><span>Map this designer</span>${name===w.artist?'':' · '+literal(name)}</button>`).join('')}
+        <button class="art-primary" data-action="locate">Locate on map</button></div>
+        <small class="art-storage" ${persistent?'hidden':''}>Saved for this session only.</small>
+      </section></article>`);
+  }
   function quiz(){
     current=null;mode='quiz';
     const pool=works.filter(w=>w.artist&&w.type==='P');
@@ -248,7 +283,11 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens}){
         }
         browse();break;
       case 'map':map(filters);break;
-      case 'artist':map({artist:current.artist});break;
+      case 'locate':{
+        const place=current;
+        map({});locate(place);break;
+      }
+      case 'artist':map({artist:b.dataset.author||current.artist});break;
       case 'venue':filter({museum:current.museum});browse();break;
       case 'reset':if(mode){filter({});browse();}else map({});break;
       case 'saved':filter(filters.saved?{}:{saved:true});browse();break;
@@ -277,20 +316,25 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens}){
     e.preventDefault();move(e.key==='ArrowRight'?1:-1);
   });
   function open(place,fromMap=false){
-    switchLens('museums');
+    switchLens(lens);
+    if(sites&&place.kind!=='art-city'){
+      if(!fromMap)filter({});
+      view(index.get(place.id));return;
+    }
     if(place.kind==='artwork'){
       filter({});view(place);return;
     }
     const next=fromMap?{...mapFilters}:{};
     if(place.kind==='museum')next.museum=place.id;
     else next.city=place.city;
-    filter(next);browse();
+    filter(next);
+    if(sites&&rows.length===1)view(rows[0]);else browse();
   }
   function write(params){
     for(const key of Object.keys(fields))if(filters[key])params.set('art-'+key,filters[key]);
     if(filters.saved)params.set('art-saved','1');
     if(mode==='gallery')params.set('gallery','1');
-    if(current)params.set('art',current.id);
+    if(current)params.set(sites?'site':'art',current.id);
   }
   function restore(params){
     const next={};
@@ -300,7 +344,7 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens}){
     }
     if(params.has('art-saved')&&saved.size)next.saved=true;
     filter(next);
-    const work=index.get(Number(params.get('art')));
+    const work=index.get(Number(params.get(sites?'site':'art')));
     if(work){
       if(!rows.includes(work))filter({});
       view(work);
@@ -312,5 +356,5 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens}){
     }
   }
   return {venues:listings,works,draw,preview,open,mount,write,restore,browse,
-    fromCity:(city,id)=>{switchLens('museums');filter({city});if(id)view(index.get(+id));else browse();}};
+    fromCity:(city,id)=>{switchLens(lens);filter({city});if(id)view(index.get(+id));else browse();}};
 }

@@ -32,3 +32,41 @@ for(const w of works){
 assert(!files.size);
 for(const url of Object.values(artists))assert.match(url,/^https:\/\/(en|sr)\.wikipedia\.org\/\?curid=\d+$/);
 console.log('Verified '+works.length+' attributed files and '+venues.length+' museum locations.');
+
+const {collection,licenseUrl,periodOf}=await import('../dist/art-collection.js');
+assert.equal(licenseUrl('CC BY-SA 3.0 rs'),'https://creativecommons.org/licenses/by-sa/3.0/rs/');
+assert.equal(periodOf('XVIII–XIX'),'modern');
+assert.equal(periodOf('~1890'),'nineteenth');
+assert.equal(periodOf('II–III'),'ancient');
+for(const w of works)if(w.date)assert.notEqual(periodOf(w.date),'unknown',w.date);
+const art=collection({venues,works,artists},seats);
+assert.equal(art.groups(art.works,true).length,29);
+assert.equal(art.groups(art.works,false).length,35);
+assert.equal(art.select({artist:'Sava Šumanović'}).length,8);
+assert.equal(art.select({saved:true},new Set([23599441])).length,1);
+const photos=new Set(await readdir(dist('places')));
+for(const lens of ['brutalism','memorials']){
+  const records=JSON.parse(await readFile(dist('data/'+lens+'.json')));
+  const catalogue=collection(records,seats,lens);
+  assert.equal(catalogue.index.size,records.length);
+  assert.equal(catalogue.groups(catalogue.works,false).length,records.length);
+  assert(records.length>=16);
+  for(const w of records){
+    assert(w.sr&&w.title&&w.note&&w.noteSr&&w.credit&&w.type&&w.city);
+    assert.match(w.license,/^(Public domain|CC BY(-SA)? [234]\.0)$/);
+    assert.equal(new URL(w.url).protocol,'https:');
+    assert(Number.isInteger(w.id)&&photos.delete(w.id+'.webp'));
+    const bytes=await readFile(dist('places/'+w.id+'.webp'));
+    assert.equal(bytes.toString('ascii',8,12),'WEBP');
+    assert.equal(bytes.readUInt32LE(4)+8,bytes.length);
+    assert(w.lat>42&&w.lat<46.3&&w.lon>18.8&&w.lon<23.1);
+    const seat=seats.find(s=>s.name===w.city);
+    if(w.city!=='Sopot')assert(seat&&Math.hypot((seat.lon-w.lon)*80,(seat.lat-w.lat)*111)<24,w.city);
+    if(lens==='memorials')assert(w.artist&&Number(w.date)>=1945);
+    else assert(['Brutalism','Related modernism'].includes(w.style));
+  }
+  if(lens==='memorials')assert.equal(catalogue.select({artist:'Miodrag Živković'}).length,3);
+  else assert.equal(catalogue.select({style:'Brutalism'}).length,13);
+  console.log('Checked '+records.length+' '+lens+' locations, references, metadata and local images.');
+}
+assert.equal(photos.size,0);
