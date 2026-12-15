@@ -128,8 +128,10 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens,locate}){
       ${options(key).map(([value,name])=>`<option value="${esc(value)}" ${filters[key]===value?'selected':''}>${esc(name)}</option>`).join('')}</select>`;
   }
   function counts(){
-    if(sites)return `<span class="art-stats">${rows.length} <span>${architecture?'buildings':'memorial sites'}</span> · ${cities.length} <span>cities and towns</span></span>`;
-    return `<span class="art-stats">${rows.length} <span>artworks</span> · ${museums.length} <span>museums</span> · ${cities.length} <span>locations</span></span>`;
+    const count=(n,singular,plural)=>`${n} <span>${n===1?singular:plural}</span>`;
+    const items=sites?(architecture?count(rows.length,'building','buildings'):count(rows.length,'memorial site','memorial sites')):
+      count(rows.length,'artwork','artworks')+' · '+count(museums.length,'museum','museums');
+    return `<span class="art-stats">${items} · ${count(cities.length,'location','locations')}</span>`;
   }
   function heading(){
     return [filters.museum&&named(venues.get(filters.museum)),filters.city&&placeName(filters.city),
@@ -148,7 +150,7 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens,locate}){
     update(lens);
   }
   function render(content){
-    openModal(`<div class="art-gallery">${content}</div>`);
+    openModal(`<div class="art-gallery" data-gallery-lens="${lens}">${content}</div>`);
     const body=modal.querySelector('.art-gallery');
     body.onclick=click;
     body.onchange=e=>{
@@ -320,7 +322,8 @@ function gallery(model,{openModal,requestDraw,update,reset,switchLens,locate}){
   }
 
   modal.addEventListener('close',()=>{
-    if(!mode)return;
+    // A previous dialog's queued close can arrive after search reopens this gallery.
+    if(!mode||(modal.open&&modal.querySelector('.art-gallery')?.dataset.galleryLens===lens))return;
     mode='';current=null;
     filter(mapFilters);
     if(!rows.length)filter(mapFilters={});

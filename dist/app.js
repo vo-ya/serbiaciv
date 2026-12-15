@@ -378,7 +378,19 @@ if(['settlement','plant','mine'].includes(p.kind)){
   navigate('#place='+encodeURIComponent(p.name)+'&lens='+lens+'&kind='+p.kind);
   requestDraw();return;
 }
-if(p.kind==='wonder'&&lens!=='heritage')setLens('heritage');if(p.kind==='city'&&['heritage','industry','employment'].includes(lens))setLens('cities');const [x,y]=project(p.lon,p.lat);selected=grid.cellAt(x,y);if(fly){cam.s=Math.max(cam.s,2);cam.x=(W<600?W*.5:W*.53)-x*cam.s;cam.y=H*.38-y*cam.s;}showDetail(`<div class="tag">${p.kind==='wonder'?(p.designation==='landmark'?'CULTURAL LANDMARK':p.designation==='tentative'?'UNESCO TENTATIVE LIST':'WORLD HERITAGE'):'CITY OF SERBIA'}</div><h2>${esc(p.name)}</h2>${p.kind==='wonder'?`<span class="pill">${esc(p.tag)}</span><p>${esc(p.description)}</p><a href="${p.url}" target="_blank" rel="noreferrer">Read the source record ↗</a>`:`<div class="value">${fmt(p.population)}</div><small>${esc(p.source)}</small><a class="source-link" href="${p.sourceUrl}" target="_blank" rel="noreferrer">View RZS source ↗</a><div class="population-bar"><i style="width:${p.men/p.population*100}%"></i></div><div class="sex-labels"><span>Men ${fmt(p.men)}</span><span>Women ${fmt(p.women)}</span></div><hr><div class="tag">THE LAND BENEATH THE CITY</div><p>${relief(data.cells[selected]?.e||0)} · ${fmt(data.cells[selected]?.e)} m at hex center</p>`}<hr><small>${p.lat.toFixed(3)}° N · ${p.lon.toFixed(3)}° E<br>Locations are points; statistics describe the source's geographic unit.</small>${p.kind==='city'&&municipality?municipalDetails(municipality):''}`);navigate(`#place=${encodeURIComponent(p.name)}&lens=${lens}`);requestDraw();}
+if(p.kind==='wonder'&&lens!=='heritage')setLens('heritage');if(p.kind==='city'&&['heritage','industry','employment'].includes(lens))setLens('cities');const [x,y]=project(p.lon,p.lat);selected=grid.cellAt(x,y);if(fly){cam.s=Math.max(cam.s,2);cam.x=(W<600?W*.5:W*.53)-x*cam.s;cam.y=H*.38-y*cam.s;}showDetail(`<div class="tag">${p.kind==='wonder'?(p.designation==='landmark'?'CULTURAL LANDMARK':p.designation==='tentative'?'UNESCO TENTATIVE LIST':'WORLD HERITAGE'):'CITY OF SERBIA'}</div><h2>${esc(p.name)}</h2>${p.kind==='wonder'?`<span class="pill">${esc(p.tag)}</span><p>${esc(p.description)}</p><a href="${p.url}" target="_blank" rel="noreferrer">Read the source record ↗</a>`:`<div class="value">${fmt(p.population)}</div><small>${esc(p.source)}</small><a class="source-link" href="${p.sourceUrl}" target="_blank" rel="noreferrer">View RZS source ↗</a><div class="population-bar"><i style="width:${p.men/p.population*100}%"></i></div><div class="sex-labels"><span>Men ${fmt(p.men)}</span><span>Women ${fmt(p.women)}</span></div><hr><div class="tag">THE LAND BENEATH THE CITY</div><p>${relief(data.cells[selected]?.e||0)} · ${fmt(data.cells[selected]?.e)} m at hex center</p>`}<hr><small>${p.lat.toFixed(3)}° N · ${p.lon.toFixed(3)}° E<br>Locations are points; statistics describe the source's geographic unit.</small>${p.kind==='city'&&municipality?municipalDetails(municipality):''}`);
+  if(p.kind==='wonder'){
+    const gallery=data.galleries?.museums;
+    const museum=gallery?.venues.find(v=>v.heritage===p.name);
+    if(museum){
+      const button=document.createElement('button');
+      button.className='city-link';
+      button.textContent='Explore museum';
+      button.onclick=()=>gallery.open(museum);
+      $('#detail a').after(button);
+    }
+  }
+  navigate(`#place=${encodeURIComponent(p.name)}&lens=${lens}`);requestDraw();}
 function showRegion(p){
   const metric=municipalLenses[lens];
   const city=data.centres.find(c=>c.region===p);

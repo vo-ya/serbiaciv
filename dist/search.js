@@ -18,6 +18,7 @@ export function resultsFor(places,input){
     const variants=[name,...aliases[name]||[]];
     if(p.sr)variants.push(normalize(p.sr));
     if(p.artist)variants.push(normalize(p.artist));
+    if(p.heritage)variants.push(normalize(p.heritage));
     if(p.cyrillic)variants.push(normalize(p.cyrillic));
     if(name.startsWith('grad'))variants.push(name.slice(4));
     const score=Math.min(...variants.map(v=>v===query?0:v.startsWith(query)?1:v.includes(query)?2:Infinity));

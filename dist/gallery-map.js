@@ -1,5 +1,11 @@
 import {placeName} from './language.js';
 
+// Search the whole grid in order of distance so dense groups can fill the
+// spaces between spokes and stay on screen near the edge of a phone.
+const offsets=[];
+for(let x=-6;x<=6;x++)for(let y=-6;y<=6;y++)offsets.push([x,y]);
+offsets.sort(([x,y],[u,v])=>x*x+y*y-u*u-v*v);
+
 // At overview scale, one frame represents a city. Spread neighbouring frames
 // in screen space, retaining a fine line to the original location.
 export function drawGalleryMap(ctx,groups,{point,image,label,width,height,markers,occupied,detail}){
@@ -8,30 +14,45 @@ export function drawGalleryMap(ctx,groups,{point,image,label,width,height,marker
   ctx.fillRect(0,0,width,height);
   const size=detail?46:width<600?26:34,half=size/2;
   const frames=[];
-  for(const group of groups){
-    const {place}=group;
-    const [ax,ay]=point(place);
-    if(ax < -80 || ax>width+80 || ay < -80 || ay>height+80)continue;
-    let x=ax,y=ay;
-    for(let i=0;i<48;i++){
-      if(!frames.some(f=>Math.abs(f.x-x)<size+5&&Math.abs(f.y-y)<size+5))break;
-      const a=i*Math.PI/4,r=(1+Math.floor(i/8))*(size+6);
-      x=ax+Math.cos(a)*r;y=ay+Math.sin(a)*r;
+  const gap=size+6,edge=half+4;
+  function position(ax,ay){
+    for(const [dx,dy] of offsets){
+      const x=Math.round(ax+dx*gap),y=Math.round(ay+dy*gap);
+      if(x<edge||x>width-edge||y<edge||y>height-edge)continue;
+      if(!frames.some(f=>Math.abs(f.x-x)<gap&&Math.abs(f.y-y)<gap))return {x,y};
     }
-    if(x!==ax||y!==ay){
+  }
+  // Locate on map centres the requested site. Give it the first frame
+  // before neighbouring photos can occupy its tap target.
+  const visible=[];
+  for(const group of groups){
+    const [ax,ay]=point(group.place);
+    if(ax<0||ax>width||ay<0||ay>height)continue;
+    const centred=detail&&Math.hypot(ax-width/2,ay-height/2)<1;
+    if(centred)visible.unshift({group,ax,ay,centred});
+    else visible.push({group,ax,ay,centred});
+  }
+  for(const {group,ax,ay,centred} of visible){
+    const frame=position(ax,ay);
+    if(!frame)continue;
+    const {x,y}=frame;
+    if(Math.abs(x-ax)>1||Math.abs(y-ay)>1){
       ctx.strokeStyle='#302319';ctx.lineWidth=2;
       ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(x,y);ctx.stroke();
       ctx.fillStyle='#ffdd92';ctx.beginPath();ctx.arc(ax,ay,3,0,Math.PI*2);ctx.fill();ctx.stroke();
     }
-    frames.push({...group,x:Math.round(x),y:Math.round(y)});
+    frames.push({...group,x,y,centred});
   }
   ctx.textAlign='center';ctx.textBaseline='middle';
-  for(const {x,y,place,image:id,museums} of frames){
+  for(const {x,y,place,image:id,museums,centred} of frames){
     const left=x-half,top=y-half;
     ctx.shadowColor='#17130d';ctx.shadowBlur=5;ctx.shadowOffsetY=2;
     ctx.fillStyle='#101923';ctx.fillRect(left-2,top-2,size+4,size+4);
     ctx.shadowBlur=ctx.shadowOffsetY=0;
     ctx.lineWidth=2;ctx.strokeStyle='#f3cf83';ctx.strokeRect(left,top,size,size);
+    if(centred){
+      ctx.strokeStyle='#fff8d8';ctx.strokeRect(left-3,top-3,size+6,size+6);
+    }
     const img=image(id);
     if(img.naturalWidth){
       const m=Math.min(img.naturalWidth,img.naturalHeight);
