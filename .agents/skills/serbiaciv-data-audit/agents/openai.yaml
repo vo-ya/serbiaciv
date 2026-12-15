@@ -1,0 +1,4 @@
+interface:
+  display_name: "Serbia Civ Data Audit"
+  short_description: "Audit coverage, sources and duplicate records"
+  default_prompt: "Use $serbiaciv-data-audit to audit the requested Serbia Civ dataset and report verified gaps and review candidates."
