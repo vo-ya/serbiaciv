@@ -1,6 +1,84 @@
 // One English message and its Serbian Latin translation per line. Cyrillic
 // uses the same wording. Keep dataset identifiers and brand names intact.
 export const messages = `
+Museums & Art|Muzeji i umetnost
+Museum collections|Muzejske zbirke
+artworks|umetnička dela
+museums|muzeji
+Select a frame to browse a city. Zoom in for individual museums.|Izaberite sliku za zbirke u gradu. Uvećajte kartu za pojedinačne muzeje.
+Numbers show museums in each city.|Brojevi označavaju broj muzeja u gradu.
+Browse collection|Pregled zbirke
+Saved works|Sačuvana dela
+Art quiz|Kviz o umetnosti
+Show on map|Prikaži na karti
+Clear filters|Ukloni filtere
+All regions|Svi regioni
+All cities|Svi gradovi
+All museums|Svi muzeji
+All artists|Svi umetnici
+All periods|Svi periodi
+All categories|Sve kategorije
+Belgrade region|Beogradski region
+Vojvodina|Vojvodina
+Southern and Eastern Serbia|Južna i Istočna Srbija
+Šumadija and Western Serbia|Šumadija i Zapadna Srbija
+Collection records|Podaci o zbirkama
+Check with the museum before visiting.|Proverite u muzeju pre posete.
+Save a work from its detail page to see it here.|Sačuvajte delo na stranici sa detaljima da biste ga ovde videli.
+No works match these filters.|Nema dela za izabrane filtere.
+Open a work for image credits and licensing.|Otvorite delo za podatke o autoru fotografije i licenci.
+Previous page|Prethodna stranica
+Next page|Sledeća stranica
+Previous work|Prethodno delo
+Next work|Sledeće delo
+Museum catalogue unavailable|Katalog muzeja nije dostupan
+Museum website|Sajt muzeja
+Virtual tour|Virtuelna poseta
+Quiz artwork|Delo za kviz
+Artist unrecorded|Autor nije naveden
+Artist on Wikipedia|Autor na Vikipediji
+Born in|Mesto rođenja
+Works by this artist|Dela ovog autora
+Medium|Tehnika
+Oil painting|Ulje
+Oil on canvas|Ulje na platnu
+Tempera on wood|Tempera na drvetu
+Bronze|Bronza
+Marble|Mermer
+Painting|Slika
+Sculpture and relief|Skulptura i reljef
+Icon|Ikona
+Textiles|Tekstil
+Decorative arts|Primenjena umetnost
+Drawings and prints|Crteži i grafike
+Ceramics|Keramika
+Fresco|Freska
+Mosaic|Mozaik
+Photograph|Fotografija
+century|vek
+Prehistory|Praistorija
+Neolithic|Neolit
+Eneolithic|Eneolit
+Bronze Age|Bronzano doba
+Antiquity|Antika
+Middle Ages|Srednji vek
+1900 onwards|Od 1900.
+Undated|Bez datuma
+WebP conversion|Pretvoreno u format WebP
+Documented permanent exhibition. Confirm availability before visiting.|Zabeleženo u stalnoj postavci. Proverite dostupnost pre posete.
+In the collection. Current display is unconfirmed.|Deo zbirke. Nije potvrđeno da je delo trenutno izloženo.
+Approximate location at the town centre.|Približna lokacija u centru grada.
+Save work|Sačuvaj delo
+Saved|Sačuvano
+Map this artist|Autor na karti
+Explore museum|Istraži muzej
+Saved for this session only.|Sačuvano samo tokom ove posete.
+Who painted this?|Ko je naslikao ovo delo?
+The artist is|Autor je
+View artwork|Pogledaj delo
+Next question|Sledeće pitanje
+Miličević softened the bright colours with a thin layer of paint. Look for the original tones near the tree and the church entrance.|Miličević je tankim slojem boje ublažio jarke tonove. Potražite prvobitne nijanse kod drveta i ulaza u crkvu.
+Mihajlo Pupin bought this painting from Predić and donated it to the National Museum in 1923.|Mihajlo Pupin je kupio sliku od Predića i poklonio je Narodnom muzeju 1923. godine.
 site|dobro
 night|noćenje
 point|bod

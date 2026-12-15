@@ -7,7 +7,7 @@ export function normalize(name){
 }
 const labels={city:'Cities',town:'Towns',municipality:'Municipalities','local-unit':'City municipalities',
   'census-settlement':'Census settlements',settlement:'Settlements',farm:'Farm resources',
-  wonder:'Heritage',park:'Natural wonders',mine:'Mines',plant:'Power stations'};
+  museum:'Museums & Art',artwork:'Artworks',wonder:'Heritage',park:'Natural wonders',mine:'Mines',plant:'Power stations'};
 const aliases={nis:['nish'],novisad:['neusatz','ujvidek'],pristina:['prishtina'],subotica:['szabadka']};
 export function resultsFor(places,input){
   const query=normalize(input);
@@ -16,6 +16,8 @@ export function resultsFor(places,input){
   for(const p of places){
     const name=normalize(p.name);
     const variants=[name,...aliases[name]||[]];
+    if(p.sr)variants.push(normalize(p.sr));
+    if(p.artist)variants.push(normalize(p.artist));
     if(p.cyrillic)variants.push(normalize(p.cyrillic));
     if(name.startsWith('grad'))variants.push(name.slice(4));
     const score=Math.min(...variants.map(v=>v===query?0:v.startsWith(query)?1:v.includes(query)?2:Infinity));

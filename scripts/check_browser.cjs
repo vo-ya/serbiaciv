@@ -35,7 +35,7 @@ const base=process.env.ATLAS_URL||'http://127.0.0.1:4173/';
   await check('#map-key');
   const ids=await p.locator('#lens-catalogue [data-lens]').evaluateAll(bs=>bs.map(b=>b.dataset.lens));
   const {indicators}=await import('../dist/indicators.js');
-  assert.equal(ids.length,25+Object.keys(indicators).length);
+  assert.equal(ids.length,26+Object.keys(indicators).length);
   assert(Object.keys(indicators).every(id=>ids.includes(id)));
   for(const id of ids)await lens(id);
   await click('#lenses-button');

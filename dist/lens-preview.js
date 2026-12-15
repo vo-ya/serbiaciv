@@ -6,7 +6,7 @@ export const hints={
   employment:'Jobs by workplace','salary-growth':'Change in net pay','employment-growth':'Change in employed residents',
   workplace:'Jobs vs working residents',manufacturing:'Factory job share',agriculture:'Skilled farm occupations',
   professionals:'Professional occupations',specialization:'Strongest industry cluster',farms:'Signature farm products',
-  industry:'Power plants and mines',heritage:'Monuments and sites',parks:'National parks',tourism:'Monthly overnight stays',
+  museums:'Museum collections',industry:'Power plants and mines',heritage:'Monuments and sites',parks:'National parks',tourism:'Monthly overnight stays',
   census:'Residents by census',migration:'Internal net migration','population-change':'Growth and decline',
   'pay-history':'Monthly net pay','employment-history':'Employed residents'
 };
@@ -39,7 +39,7 @@ export function previewMaps(container,data,{borders,cover,project}){
       }
     }else{
       cover.paint(ctx,{scale},id!=='landcover',null,false);
-      const points={cities:data.centres,population:data.centres,industry:data.industry,heritage:data.wonders,parks:data.parks,
+      const points={cities:data.centres,population:data.centres,industry:data.industry,heritage:data.wonders,parks:data.parks,museums:data.art?.venues,
         farms:data.farms,'city-detail':data.centres.filter(p=>data.previewCities.includes(p.name))}[id]||[];
       ctx.fillStyle='#4b221d';
       for(const p of points){

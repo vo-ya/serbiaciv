@@ -33,6 +33,7 @@ const groups=[
     ['industry','Power & mines','r-coal_mine',['#b99a56','#728585','#73604b']]
   ]],
   ['Culture & travel','y-culture',[
+    ['museums','Museums & Art','y-culture',['#b88f53','#92503e','#58747d']],
     ['heritage','Heritage','w-landmark',['#dec999','#b99458','#8f705c']],
     ['parks','Natural wonders','w-park',['#d7cf95','#7a9a68','#49695c']],
     ['tourism','Seasonal tourism','i-accommodation']
@@ -124,14 +125,15 @@ export function createAtlasMenu({shareView,preview,chooseLens,showEconomy,showEx
     const fromCatalogue=catalogue.contains(button);
     chooseLens(button.dataset.lens);
     // Choosing the current lens still dismisses the picker.
-    keyWanted=active!=='terrain';closeMenus();
+    keyWanted=defaultKey(active);closeMenus();
     if(fromCatalogue)q('#lenses-button').focus({preventScroll:true});
     else quick.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
   }
   quick.onclick=tiles.onclick=pick;
+  function defaultKey(id){return id!=='terrain'&&!(id==='museums'&&media.matches);}
   function setLens(id){
     if(!items.has(id)||active===id)return;
-    keyWanted=id!=='terrain';manualKey=false;
+    keyWanted=defaultKey(id);manualKey=false;
     active=id;
     if(id!=='terrain' && recent[0]!==id){
       recent=[id,...recent.filter(x=>x!==id)].slice(0,3);
@@ -184,7 +186,7 @@ export function createAtlasMenu({shareView,preview,chooseLens,showEconomy,showEx
     q('#overview-toggle').setAttribute('aria-expanded',String(overviewVisible));
   }
   q('#overview-toggle').onclick=()=>{overviewVisible=!overviewVisible;overviewVisibility();};
-  media.addEventListener('change',()=>{overviewVisible=!media.matches;overviewVisibility();});
+  media.addEventListener('change',()=>{overviewVisible=!media.matches;overviewVisibility();if(active==='museums'&&!manualKey){keyWanted=defaultKey(active);showPanel(key,keyWanted);}});
   overviewVisibility();drawQuick();drawCatalogue();
   function enable(data){
     ready=true;

@@ -1,8 +1,9 @@
 {
-  "version": "0e8bdb7d9a1d4f6d",
-  "bytes": 30528994,
+  "version": "13eca762e2f71665",
+  "bytes": 30563405,
   "files": [
     "app.js",
+    "art-collection.js",
     "art/103184011.webp",
     "art/103184017.webp",
     "art/103184060.webp",
@@ -455,6 +456,7 @@
     "economy.js",
     "export.js",
     "farm-resources.js",
+    "gallery-map.js",
     "growth-explorer.js",
     "index.html",
     "indicators.js",
@@ -471,6 +473,8 @@
     "map-renderer.js",
     "municipal-economy.js",
     "municipal-lenses.js",
+    "museums.css",
+    "museums.js",
     "natural-wonders.js",
     "navigation.js",
     "novi-sad-grid.js",

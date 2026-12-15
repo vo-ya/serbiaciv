@@ -1,0 +1,90 @@
+/* Museum key and city miniatures */
+.art-key,.art-choices { display:grid; gap:8px; }
+.art-key>div,.art-preview>div { display:flex; gap:8px; }
+.art-key>div button { flex:1; }
+.art-key strong { font:17px/1.25 Georgia,serif; }
+.art-stats { font:13px/1.5 system-ui,sans-serif; color:#ded4bc; }
+#modal .art-gallery button,#map-key #lens-controls .art-key button {
+  border:1px solid #b594566e; border-radius:4px; color:#f2dfb5; background:#142230; padding:8px 12px;
+  cursor:pointer; font:500 13px/1.3 system-ui,sans-serif;
+}
+#modal .art-gallery button:is(:hover,[aria-pressed=true],.correct),#map-key #lens-controls .art-key button:hover {
+  color:#fff1ca; border-color:#f1cb7e; background:#483d2b;
+}
+#modal .art-gallery button:disabled { opacity:.5; cursor:default; }
+#modal .art-gallery button.correct { opacity:1; }
+#modal .art-gallery button.art-primary,#map-key #lens-controls .art-key .art-primary {
+  color:#1d2225; border-color:#e4c581; background:#e4c581; font-weight:650;
+}
+#modal .art-gallery button.art-primary:hover,#map-key #lens-controls .art-key .art-primary:hover { background:#f9dfa5; }
+.art-preview .art-card { width:31%; padding:3px; background:#0a151e; color:#d9cbae; border:1px solid #a58348; }
+.art-preview .art-card:hover { border-color:#ffda8e; }
+.art-preview .pr-link { margin-block:5px; }
+
+/* Collection, artwork page and quiz */
+#modal:has(.art-gallery) { width:min(1090px,96vw); max-height:93dvh; padding:26px; overflow:auto; }
+.art-gallery { font:14px/1.4 system-ui,sans-serif; }
+#modal .art-gallery h2 { font-size:clamp(28px,3vw,40px); margin:.15em 0; }
+.art-header,.art-bar,.art-nav,.art-pager,.art-actions,.art-links {
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+}
+.art-header,.art-nav,.art-bar { justify-content:space-between; }
+.art-header,.art-nav { margin-right:34px; }
+.art-header>div:first-child { flex:1; min-width:min(280px,100%); }
+.art-filters { display:grid; grid-template-columns:1fr 1fr 1.35fr 1.25fr 1fr 1.05fr; gap:7px; margin:18px 0 8px; }
+#modal .art-filters select { width:100%; min-width:0; margin:0; padding:8px 5px; font-size:13px; text-overflow:ellipsis; }
+.art-bar { color:var(--ink-dim); margin:10px 0; font-size:13px; }
+.art-pager { flex-wrap:nowrap; font-size:13px; font-variant-numeric:tabular-nums; }
+#modal .art-pager button { font-size:18px; line-height:1; padding:6px 10px; }
+.art-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+#modal button.art-card { padding:10px 10px 13px; display:flex; flex-direction:column; text-align:left; overflow-wrap:anywhere; }
+#modal button.art-card:hover { background:#263546; }
+.art-frame {
+  display:grid; place-items:center; width:100%; aspect-ratio:1.22; background:radial-gradient(#24313a,#0a1119);
+  border:1px solid #c9a45c69; position:relative;
+}
+.art-frame img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:5px; }
+.art-title { margin:10px 3px 4px; font:18px/1.14 var(--serif); color:var(--ink); }
+.art-line { margin:0 3px; font-size:12px; color:var(--ink-dim); }
+.art-city { margin:6px 3px 0; font-size:11px; color:var(--gold-bright); letter-spacing:.07em; text-transform:uppercase; }
+.art-credit { display:block; margin:4px 2px 0; color:#b8b3a6; font:10px/1.25 system-ui; overflow-wrap:anywhere; }
+.art-empty { text-align:center; padding:9vh 0; }
+.art-feature { display:grid; grid-template-columns:1.25fr 1fr; align-items:center; gap:26px; margin-top:18px; }
+.art-feature figure { min-width:0; margin:0; }
+.art-feature figure img {
+  display:block; width:100%; height:clamp(310px,59dvh,610px); object-fit:contain;
+  border:1px solid var(--line); background:radial-gradient(#26313e,#080e14); padding:14px;
+}
+.art-feature figcaption { margin-top:8px; color:var(--ink-dim); font-size:11px; text-align:center; overflow-wrap:anywhere; }
+.art-by { font:22px/1.24 var(--serif); }
+#modal .art-links { margin:8px 0; gap:6px 18px; font-size:13px; }
+#modal .art-links a { color:var(--gold-bright); text-underline-offset:3px; }
+#modal .art-holder { border-block:1px solid var(--rule); margin:18px 0 12px; padding:16px 0 10px; }
+#modal .art-holder h3 { font:22px/1.2 var(--serif); color:var(--ink); margin:6px 0; letter-spacing:0; text-transform:none; }
+#modal .art-feature p { line-height:1.55; margin:8px 0; }
+.art-feature .art-actions,.art-choices { margin-top:16px; }
+@media (max-width:900px) {
+  .art-filters,.art-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .art-feature { grid-template-columns:1fr 1fr; gap:18px; }
+}
+@media (max-width:700px) {
+  #modal:has(.art-gallery) { padding:15px 12px; max-height:96dvh; }
+  .art-header { margin-right:0; }
+  .art-header>div:first-child { min-width:0; flex-basis:100%; padding-right:30px; }
+  .art-filters,.art-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+  .art-feature { grid-template-columns:100%; gap:12px; margin-top:10px; }
+  .art-feature figure img { height:37dvh; padding:6px; }
+  .art-nav { margin-right:38px; }
+  #modal .art-gallery button { padding:8px; font-size:12px; min-height:38px; }
+  #modal .art-pager button { font-size:17px; }
+  #modal button.art-card { padding:5px; }
+  .art-title { font-size:16px; }
+  .art-actions { gap:5px; }
+  .art-bar { font-size:12px; }
+}
+#gallery-button { display:none; }
+@media (max-width:700px) {
+  #lens-catalogue[hidden] ~ #map-key[hidden] ~ #gallery-button:not([hidden]) {
+    display:block; align-self:flex-end; margin-right:7px; padding:9px 15px; color:#fde3a2; min-height:40px;
+  }
+}

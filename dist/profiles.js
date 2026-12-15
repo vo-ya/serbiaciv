@@ -126,6 +126,7 @@ export function bindProfile(model,data,actions) {
       <button class="hud-button" data-ranking="net">Rankings</button></div>
     ${observations(model,data.provinces)}
     ${cityIndicators(p,data.provinces)}
+    ${data.art?.preview(model.place.name)||''}
     ${indicatorSummary(p)}
     <h3>Regional trend</h3>
     <div class="pr-actions"><button class="hud-button" data-trend="net">Net pay</button>
@@ -148,6 +149,7 @@ export function bindProfile(model,data,actions) {
   root.onclick=event=>{
     const b=event.target.closest('button');
     if(!b)return;
+    if(b.dataset.art||b.dataset.gallery)data.art.fromCity(model.place.name,b.dataset.art);
     if(b.dataset.map)actions.switchLens(b.dataset.map);
     if(b.dataset.trend)setTrend(b.dataset.trend);
     if(b.dataset.ranking)openRankings(data,actions,b.dataset.ranking,p);
